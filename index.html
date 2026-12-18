@@ -13,20 +13,31 @@
 <style>
 body{margin:0;background:#F5F6F3}
 a{color:#0F5A4E}a:hover{color:#0A3F37}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
-@media (max-width: 900px){.hero{grid-template-columns:minmax(0,1fr)}.hero-img{max-width:560px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 img,video{max-width:100%}
 [id]{scroll-margin-top:16px}
 @media (max-width: 760px){
-  h1{font-size:34px !important;letter-spacing:-0.8px !important}
-  h2{font-size:26px !important}
-  section > div, header > div, footer > div{padding-left:20px !important;padding-right:20px !important}
-  section > div{padding-top:48px !important;padding-bottom:48px !important}
-  nav[aria-label="주 메뉴"]{font-size:13px !important}
-  nav[aria-label="주 메뉴"] a{padding:8px 7px !important}
+  h1{font-size:32px !important;letter-spacing:-0.8px !important}
+  h2{font-size:24px !important}
+  header > div{padding:12px 16px 8px !important;gap:6px !important}
+  header > div > a span:last-child{font-size:10.5px !important}
+  nav[aria-label="주 메뉴"]{flex-wrap:nowrap !important;overflow-x:auto;width:100%;font-size:13px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav[aria-label="주 메뉴"]::-webkit-scrollbar{display:none}
+  nav[aria-label="주 메뉴"] a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}
+  section > div, footer > div{padding-left:18px !important;padding-right:18px !important}
+  section > div{padding-top:36px !important;padding-bottom:36px !important}
+  section[style*="padding"]{padding:32px 18px !important}
+  a[href="#offer"] > div{padding:10px 16px !important}
+  [style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"],[style*="gap: 36px"],[style*="gap: 32px"],[style*="gap: 28px"]{row-gap:18px !important}
+  [style*="padding: 40px;"],[style*="padding: 36px;"],[style*="padding: 32px;"],[style*="padding: 30px;"],[style*="padding: 28px;"],[style*="padding: 26px;"]{padding:20px !important}
+  [style*="padding: 32px 0"]{padding-top:22px !important;padding-bottom:22px !important}
+  [style*="padding: 18px 0"]{padding-top:14px !important;padding-bottom:14px !important}
+  .hero{gap:24px !important}
+  .hero-img{max-width:none !important}
   table{font-size:13px}
 }
 </style>
@@ -62,7 +73,7 @@ img,video{max-width:100%}
 <a href="people.html" style="padding: 14px 22px; border: 1px solid #16211C; color: #16211C; text-decoration: none; border-radius: 8px; font-weight: 500">구성원 소개</a>
 </div>
 </div>
-<div class="hero-img" style="min-width: 0"><img src="assets/hero-city.jpg" alt="데이터와 AI로 연결된 스마트 도시를 표현한 일러스트" style="display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 18px 40px rgba(16, 37, 66, 0.28)"></div>
+<div class="hero-img" style="min-width: 0"><img src="assets/hero-ai-city-v2.jpg" alt="AI와 데이터 기반 도시 해법(왼쪽)과 사람 중심의 포용적 공동체(오른쪽)를 나란히 표현한 도시 일러스트" style="display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 18px 40px rgba(16, 37, 66, 0.28)"></div>
 </section>
 
 <section id="research" style="background: #FFFFFF; border-top: 1px solid #E1E5E0; border-bottom: 1px solid #E1E5E0">
