@@ -41,6 +41,7 @@ img,video{max-width:100%}
   .hero{gap:24px !important}
   .hero-img{max-width:none !important}
   table{font-size:13px}
+  .site-logo{height:34px !important}
 }
 </style>
 </head>
@@ -49,9 +50,12 @@ img,video{max-width:100%}
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
 <div style="max-width: 1376px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" style="display: flex; flex-direction: column; text-decoration: none; color: #16211C">
+<a href="index.html" aria-label="EUS Lab 홈" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #16211C">
+<img class="site-logo" src="assets/eus-logo.png" alt="EUS Lab 로고" style="display: block; height: 44px; width: auto">
+<span style="display: flex; flex-direction: column">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">EUS Lab</span>
-<span style="font-size: 12px; color: #56625C">Everyday Urban Solutions Lab · Korea National University of Transportation</span>
+<span style="font-size: 12px; line-height: 1.4; color: #56625C">Everyday Urban Solutions Lab ·<br>Korea National University of Transportation</span>
+</span>
 </a>
 <nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14.5px">
 <a href="people.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">구성원</a>
