@@ -17,6 +17,7 @@ a{color:#0F5A4E}a:hover{color:#0A3F37}
 .t th,.t td{border-bottom:1px solid #E1E5E0;padding:14px 18px;text-align:left;vertical-align:top;line-height:1.6}
 .t thead th{background:#F0F3EF;font-size:13px;color:#56625C;font-weight:700}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+@media (max-width: 760px){header{position:relative}.lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}.hdr-right{width:100%;min-width:0}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -43,7 +44,9 @@ img,video{max-width:100%}
   table{font-size:13px}
   .site-logo{height:34px !important}
   header{position:relative}
-  .lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF}
+  .lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}
+  .hdr-right{width:100%;min-width:0}
+  .hdr-right > nav{flex:1 1 auto;min-width:0}
 }
 </style>
 </head>
@@ -59,14 +62,16 @@ img,video{max-width:100%}
 <span style="font-size: 12px; line-height: 1.4; color: #56625C">Everyday Urban Solutions Lab ·<br>Korea National University of Transportation</span>
 </span>
 </a>
+<div class="hdr-right" style="display: flex; align-items: center; gap: 8px; min-width: 0">
 <nav aria-label="Main menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 14.5px">
 <a href="people.html" aria-current="page" style="padding: 12px 10px; text-decoration: none; color: #0F5A4E; font-weight: 700">People</a>
 <a href="index.html#research" style="padding: 12px 10px; text-decoration: none; color: #2A3430">Research</a>
 <a href="projects.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">Projects</a>
 <a href="publications.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">Publications</a>
 <a href="index.html#join" style="padding: 12px 14px; text-decoration: none; color: #2A3430; background: #ECEEEA; border-radius: 8px">Join us</a>
-<a class="lang-switch" href="../people.html" lang="ko" title="한국어" style="margin-left: 8px; padding: 6px 10px; border: 1px solid #C9D2CD; border-radius: 6px; text-decoration: none; color: #2A3430; font-size: 13px; font-weight: 700">KO</a>
 </nav>
+<a class="lang-switch" href="../people.html" lang="ko" title="한국어" style="padding: 6px 10px; border: 1px solid #C9D2CD; border-radius: 6px; text-decoration: none; color: #2A3430; font-size: 13px; font-weight: 700">KO</a>
+</div>
 </div>
 </header>
 
