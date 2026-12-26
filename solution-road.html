@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 로드세이프 | EUS Lab</title>
+<meta name="description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:title" content="AI 로드세이프 | EUS Lab">
+<meta property="og:description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F3}
+a{color:#0F5A4E}a:hover{color:#0A3F37}
+input,textarea{font:inherit}
+@media (max-width: 760px){header{position:relative}.lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}.hdr-right{width:100%;min-width:0}}
+
+/*nav-dd*/.nav-dd{position:relative}.nav-dd-menu{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:260px;padding:8px;background:#FFFFFF;border:1px solid #E1E5E0;border-radius:12px;box-shadow:0 12px 32px rgba(22,33,28,0.14);flex-direction:column;gap:2px}.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex}.nav-dd-menu a:hover{background:#F2F5F3}@media (max-width: 760px){.nav-dd{display:contents}.nav-dd-btn{display:none !important}.nav-dd-menu{display:contents !important}.nav-dd-menu a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}.nav-dd-menu a span.dd-sub{display:none !important}.nav-dd-menu a span{font-size:13px !important;font-weight:inherit !important}}/*/nav-dd*/
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+[id]{scroll-margin-top:16px}
+@media (max-width: 760px){
+  h1{font-size:32px !important;letter-spacing:-0.8px !important}
+  h2{font-size:24px !important}
+  header > div{padding:12px 16px 8px !important;gap:6px !important}
+  header > div > a span:last-child{font-size:10.5px !important}
+  header nav{flex-wrap:nowrap !important;overflow-x:auto;width:100%;font-size:13px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}
+  section > div, footer > div{padding-left:18px !important;padding-right:18px !important}
+  section > div{padding-top:36px !important;padding-bottom:36px !important}
+  section[style*="padding"]{padding:32px 18px !important}
+  a[href="#offer"] > div{padding:10px 16px !important}
+  [style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"],[style*="gap: 36px"],[style*="gap: 32px"],[style*="gap: 28px"]{row-gap:18px !important}
+  [style*="padding: 40px;"],[style*="padding: 36px;"],[style*="padding: 32px;"],[style*="padding: 30px;"],[style*="padding: 28px;"],[style*="padding: 26px;"]{padding:20px !important}
+  [style*="padding: 32px 0"]{padding-top:22px !important;padding-bottom:22px !important}
+  [style*="padding: 18px 0"]{padding-top:14px !important;padding-bottom:14px !important}
+  .hero{gap:24px !important}
+  .hero-img{max-width:none !important}
+  table{font-size:13px}
+  .site-logo{height:34px !important}
+  header{position:relative}
+  .lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}
+  .hdr-right{width:100%;min-width:0}
+  .hdr-right > nav{flex:1 1 auto;min-width:0}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #16211C; background: #F5F6F3; word-break: keep-all">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1376px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="EUS Lab 홈" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #16211C">
+<img class="site-logo" src="assets/eus-logo.png" alt="EUS Lab 로고" style="display: block; height: 44px; width: auto">
+<span style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">EUS Lab</span>
+<span style="font-size: 12px; line-height: 1.4; color: #56625C">Everyday Urban Solutions Lab ·<br>Korea National University of Transportation</span>
+</span>
+</a>
+<div class="hdr-right" style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 14.5px">
+<a href="people.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">구성원</a>
+<a href="index.html#research" style="padding: 12px 10px; text-decoration: none; color: #2A3430">연구분야</a>
+<a href="index.html#news" style="padding: 12px 10px; text-decoration: none; color: #2A3430">논문·소식</a>
+<a href="projects.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">프로젝트</a>
+<div class="nav-dd">
+<a class="nav-dd-btn" href="index.html#solutions" aria-haspopup="true" style="padding: 12px 10px; text-decoration: none; color: #0F5A4E; font-weight: 700">AI Solution <span aria-hidden="true" style="font-size: 10px">▾</span></a>
+<div class="nav-dd-menu">
+<a href="solution-public.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: B2C</span><span class="dd-sub" style="font-size: 12px; color: #56625C">공공기관 · 지방공기업용</span></a>
+<a href="solution-local.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: Civic</span><span class="dd-sub" style="font-size: 12px; color: #56625C">시·군·구 지방정부용</span></a>
+<a href="solution-edge.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 온사이트 세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">건설현장 · 시설물 안전관리용</span></a>
+<a href="solution-road.html" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0F5A4E"><span style="font-size: 14.5px; font-weight: 700">AI 로드세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">보호구역·사고다발지역 진단용 · 개발 중</span></a>
+</div>
+</div>
+<a href="index.html#join" style="padding: 12px 14px; text-decoration: none; color: #2A3430; background: #ECEEEA; border-radius: 8px">학생 모집</a>
+</nav>
+<a class="lang-switch" href="en/index.html" lang="en" title="English" style="padding: 6px 10px; border: 1px solid #C9D2CD; border-radius: 6px; text-decoration: none; color: #2A3430; font-size: 13px; font-weight: 700">EN</a>
+</div>
+</div>
+</header>
+
+<section style="background: #2B2F4A; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #F5CF6B"><span>보호구역·사고다발지역 교통안전 진단용 AI 솔루션</span><span style="padding: 4px 12px; background: #F5CF6B; color: #2B2F4A; border-radius: 999px; font-size: 13px">개발 중</span></p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 50px; line-height: 1.25; letter-spacing: -1.5px">AI 로드세이프</h1>
+<p lang="en" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #D9DCEC">AI RoadSafe</p>
+</div>
+<p style="margin: 0; font-size: 24px; line-height: 1.5; font-weight: 700; color: #F5CF6B; letter-spacing: -0.3px">“사고가 난 뒤가 아니라, 위험이 보이지 않는 순간을 먼저 진단합니다.”</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; color: #FFFFFF">시선추적 데이터 기반 도시 교통안전 진단 시스템</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #D9DCEC">실측 시선추적(Eye-Tracking) 데이터와 전국 로드뷰 영상을 결합해, 어린이보호구역·노인보호구역·고령운전자 사고다발지역의 위험 인지 방해요인을 자동으로 추출하고 맞춤형 가로환경 개선 대안을 제시하는 지능형 도시안전 진단 플랫폼입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="#target" style="padding: 15px 24px; border: 1px solid #A3A8C6; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">진단 대상</a>
+<a href="#pipeline" style="padding: 15px 24px; border: 1px solid #A3A8C6; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">시스템 구성</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+<figure style="grid-column: 1 / -1; margin: 0; display: flex; flex-direction: column; gap: 8px"><a href="assets/roadsafe-detect.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/roadsafe-detect.jpg" alt="어린이보호구역 거리 영상에서 불법 주정차 트럭, 가로수, 입간판, 횡단보도, 보행자를 상자로 표시한 화면" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #4A4F72"></a><figcaption style="font-size: 13px; color: #C3C7DD">로드뷰 영상 객체 인식</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><a href="assets/roadsafe-occlusion.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/roadsafe-occlusion.jpg" alt="횡단보도 앞에 선 어린이의 시선이 주차 차량에 가려 접근 차량을 볼 수 없는 구역을 붉게 표시한 화면" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #4A4F72"></a><figcaption style="font-size: 13px; color: #C3C7DD">가시선 차폐 분석</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><a href="assets/roadsafe-heatmap.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/roadsafe-heatmap.jpg" alt="운전석에서 본 어린이보호구역 거리에 운전자 시선이 머문 보행자, 신호등, 앞 차량을 색으로 표시하고 오른쪽 위에 안경을 쓴 운전자의 눈을 보여 주는 화면" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #4A4F72"></a><figcaption style="font-size: 13px; color: #C3C7DD">운전자 시선 히트맵</figcaption></figure>
+<p style="grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.6; color: #C3C7DD">화면은 이해를 돕기 위해 AI로 만든 예시이며, 표시된 수치는 실제 측정값이 아닙니다. 누르면 크게 볼 수 있습니다.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">사후 대응에서 사전 예방으로</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4843; max-width: 860px">AI 로드세이프는 사람의 시선(눈높이, 유효시야각, 인지 지연)을 핵심 분석 기준으로 삼습니다. 물리적 도로 환경이 보행자와 운전자의 위험 인지를 어떻게 방해하는지 전국 단위로 정량화하고, 사전 예방형 개선 대안을 도출합니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 13px; font-weight: 700; color: #56625C">기존 교통안전 진단</p><h3 style="margin: 0; font-size: 20px">사고 이력에 의존하는 사후 대응</h3><ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #3D4843"><li>과거 사고 데이터를 중심으로 위험 구간을 판단합니다.</li><li>현장 인력이 보행로와 교차로를 직접 점검합니다.</li><li>전국의 보호구역과 위험 구간을 상시·객관적으로 관리하기 어렵습니다.</li></ul></div>
+<div style="padding: 30px; background: #FFF6DC; border: 1px solid #F0DDA0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 13px; font-weight: 700; color: #7A5600">AI 로드세이프</p><h3 style="margin: 0; font-size: 20px">보이지 않는 위험을 찾는 사전 예방</h3><ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #16211C"><li>사람이 위험을 보고 인지하는 과정을 기준으로 진단합니다.</li><li>로드뷰 영상으로 전국의 보호구역과 위험 구간을 분석합니다.</li><li>사고가 나기 전에 방해요인을 찾아 개선 대안을 제시합니다.</li></ul></div>
+</div>
+</section>
+
+<section id="target" style="background: #FFFFFF; border-top: 1px solid #E1E5E0; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">핵심 진단 대상</h2>
+<div style="overflow-x: auto; border: 1px solid #E1E5E0; border-radius: 14px">
+<table class="t" style="width: 100%; border-collapse: separate; border-spacing: 0; min-width: 860px">
+<thead><tr><th scope="col" style="width: 17%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #16211C; background: #F5F6F3">진단 권역</th><th scope="col" style="width: 23%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #16211C; background: #F5F6F3">분석 주체와 시선 특성</th><th scope="col" style="width: 30%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #16211C; background: #F5F6F3">주요 위험 인지 방해요인</th><th scope="col" style="width: 30%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #FFFFFF; background: #2B2F4A">대표 개선 대안</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C; border-bottom: 1px solid #E1E5E0;">어린이보호구역</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;"><b style="color: #16211C">어린이 보행자</b><br>낮은 시선고, 돌발 행동, 주의 분산</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;">불법 주정차 차량, 화단·수목 차폐, 횡단보도 시인성 저하, 우회전 사각지대</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FFF6DC; border-bottom: 1px solid #E1E5E0;">보행자 시선 기준 차폐 제거, 내민보도(Curb Extension), 고원식 횡단보도, 우회전 시거 확보</td></tr>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C; border-bottom: 1px solid #E1E5E0;">노인보호구역</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;"><b style="color: #16211C">고령 보행자</b><br>좁은 유효시야, 보행속도 저하, 인지 전환 지연</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;">보도 단차·불량 포장, 다중 간판·신호 시각 혼잡, 야간·역광 눈부심</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FFF6DC; border-bottom: 1px solid #E1E5E0;">보행 동선 단순화, 연속 쉼터 및 조명 개선, 대비 강화 노면표시·표지</td></tr>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C;">고령운전자 사고다발지역</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843;"><b style="color: #16211C">고령 운전자</b><br>주사 빈도 저하, 복합 교차로 판단 지연</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843;">상업용 간판·현수막 과밀, 차선·정지선 마모, 합류부·회전교차로 시거 차단</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FFF6DC;">시거 삼각형 확보, 정보 계층화(간판 정비), 선형·조명 유도시설 보강</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="pipeline" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">5단계 자동 진단 시스템</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4843; max-width: 860px">데이터 수집부터 개선 대안 제시까지 다섯 단계로 이어집니다. 현재 개발 중이며, 아래는 개발 목표로 하는 구성입니다.</p>
+</div>
+<figure style="margin: 0; padding: 16px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px">
+<a href="assets/roadsafe-overview.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/roadsafe-overview.jpg" alt="AI 로드세이프 5단계 구성도: 데이터 및 로드뷰 수집, 비전 및 차폐·위험요인 추출, 시선추적 위험 인지 엔진, 위험도 및 우선순위 평가, 가로환경 개선 대안 제시" style="display: block; width: 100%; height: auto; border-radius: 10px"></a>
+<figcaption style="padding-top: 10px; font-size: 13px; color: #56625C">AI 로드세이프 시스템 구성도 (누르면 크게 볼 수 있습니다)</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 40px">
+<div style="display: flex; gap: 18px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2B2F4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">1</span><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 19px">데이터 및 로드뷰 수집</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">전국 보호구역·사고다발지역 공간정보(GIS)와 정밀도로망을 매칭해 다각도·다시기 로드뷰 프레임을 자동 수집합니다. 연구실이 축적한 주체별 시선추적 원시 데이터(AOI, Fixation, Saccade, TTFF)도 표준화해 연동합니다.</p></div></div>
+<div style="display: flex; gap: 18px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2B2F4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">2</span><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 19px">비전 및 차폐·위험요인 추출</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">세그멘테이션·객체탐지·깊이 추정 모델로 불법 주정차, 수목, 가로시설물, 표지판 가시성을 구조화하고, 주체별 눈높이를 기준으로 가시선(Line-of-Sight) 차폐율을 산출합니다.</p></div></div>
+<div style="display: flex; gap: 18px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2B2F4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">3</span><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 19px">시선추적 위험 인지 엔진</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">실측 시선추적 데이터로 학습한 주의분배·인지부하 예측 모델을 로드뷰 환경에 투영해 가상 시선 히트맵, 인지 지연 점수, 핵심 위험 구역 누락률(Missed Hazard Rate)을 도출합니다.</p></div></div>
+<div style="display: flex; gap: 18px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2B2F4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">4</span><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 19px">위험도 및 우선순위 평가</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">차폐·시인성 결함, 인지 지연·누락 강도, 노출량·사고 이력을 결합해 구간별 위험지수를 산출하고, 정비 우선순위를 자동으로 분류합니다.</p></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px; padding: 30px; background: #FFF6DC; border: 1px solid #F0DDA0; border-radius: 18px">
+<div style="display: flex; gap: 18px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2B2F4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700">5</span><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 19px">가로환경 개선 대안 제시</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">탐지된 방해요인 유형에 맞는 물리적·운영적 대안을 자동으로 연결합니다. 개선 전·후 비교 시뮬레이션 뷰와 지자체 심의에 바로 활용할 수 있는 설계 근거 리포트를 생성합니다.</p></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><a href="assets/roadsafe-redesign.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/roadsafe-redesign.jpg" alt="어린이보호구역 가로환경 개선 전과 후 비교. 개선 전에는 불법 입간판, 주정차 트럭, 높은 울타리가 어린이의 시야를 가리고, 개선 후에는 입간판과 주정차를 없애고 고원식 횡단보도와 낮은 투시형 안전 펜스를 설치해 시야를 확보함" style="display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #F0DDA0"></a><figcaption style="font-size: 13px; color: #56625C">개선 전·후 비교 예시 (AI로 만든 예시 화면이며, 누르면 크게 볼 수 있습니다)</figcaption></figure>
+</div>
+<div style="padding: 30px; background: #2B2F4A; color: #FFFFFF; border-radius: 18px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 20px">구간별 위험지수</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; font-weight: 700">
+<span style="flex: 1 1 200px; padding: 16px 18px; background: #3D4263; border-radius: 10px; text-align: center">차폐·시인성 결함</span><span aria-label="곱하기" style="color: #F5CF6B; font-size: 20px">×</span><span style="flex: 1 1 200px; padding: 16px 18px; background: #3D4263; border-radius: 10px; text-align: center">인지 지연·누락 강도</span><span aria-label="곱하기" style="color: #F5CF6B; font-size: 20px">×</span><span style="flex: 1 1 200px; padding: 16px 18px; background: #3D4263; border-radius: 10px; text-align: center">노출량·사고 이력</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D9DCEC">위험지수에 예산과 시공 난이도를 반영해 <b style="color: #F5CF6B">긴급 정비 / 중기 설계 / 단속·운영</b>으로 우선순위를 나눕니다.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">차별성과 기대 효과</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FFF6DC; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 style="margin: 0; font-size: 20px">인간 중심 정량 진단</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">시설물이 있는지 없는지만 점검하지 않고, 어린이·고령자·운전자의 실제 시지각 한계와 인지부하를 반영해 과학적으로 진단합니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FFF6DC; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.500 6-2.500V4l-6 2.500z"/><path d="M9 4v13M15 6.500v13"/></svg></span><h3 style="margin: 0; font-size: 20px">전국 단위 확장성</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">현장 조사 인력 의존도를 낮추고, 로드뷰를 기반으로 전국 보호구역과 사고다발지역을 신속하고 일관되게 스크리닝합니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FFF6DC; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h4M13 16l2 2 4-4"/></svg></span><h3 style="margin: 0; font-size: 20px">정책·실무 즉시 연계</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">원인 요소 추출부터 법정·설계 개선 대안, 우선순위 산정까지 한 번에 제공해 지자체 보호구역 개선사업과 교통안전심의 의사결정을 지원합니다.</p></div>
+</div>
+</section>
+
+<section id="record" style="background: #FFFFFF; border-top: 1px solid #E1E5E0; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">관련 논문</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #16211C">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2026</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">VR 아이트래킹 데이터를 활용한 보차혼용도로 내 고령 운전자 시각적 주의 특성 분석 방법론 제안 및 검증</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">남궁준형, 김용진. <i>Asia-pacific Journal of Convergent Research Interchange</i>, 12(9), 379–390.</span></div></div>
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2025.11</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">시지각 데이터를 활용한 어린이 보행환경의 도시설계적 개선 방안 연구: 차량진출로 및 횡단보도 인근을 중심으로</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">남다인, 남궁준형, 김용진. 한국산학기술학회 2025 추계학술대회 · 우수논문상</span></div></div>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">관련 특허</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #16211C">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2026.09</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">멀티모달 기반 보행자의 접근 차량 인지 상태 및 반응 충분성 판단 시스템 및 방법</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">특허 출원</span></div></div>
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2025.09</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">교통사고 위험요인 인지 정도에 기반한 개인 맞춤형 교육훈련 콘텐츠 제공 시스템</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">특허 출원</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">문의</h2>
+<p style="margin: 0; font-size: 16px"><b>김용진 교수</b> · yj-kim@ut.ac.kr</p>
+</div>
+<form data-mail="문의 (AI 로드세이프)" style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">소속기관<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">담당 부서·담당자<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">연락처(이메일)<input type="email" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">진단 대상 지역·문의 내용<textarea rows="4" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px; resize: vertical"></textarea></label>
+<button type="submit" style="grid-column: 1 / -1; padding: 15px; background: #2B2F4A; color: #FFFFFF; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">문의 보내기</button>
+</form>
+</section>
+
+<footer style="background: #16211C; color: #C9D2CD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; line-height: 1.8">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF">EUS Lab</span>
+<span>국립한국교통대학교 도시·교통공학과</span>
+<span>건설환경관 311호</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<span>지도교수 김용진</span>
+<span>yj-kim@ut.ac.kr · 043-841-5419</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var lines=[];
+    f.querySelectorAll('label').forEach(function(l){
+      var el=l.querySelector('input,textarea'); if(!el) return;
+      lines.push(l.firstChild.textContent.trim()+': '+el.value);
+    });
+    location.href='mailto:yj-kim@ut.ac.kr?subject='+encodeURIComponent(f.getAttribute('data-mail'))+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+});
+</script>
+</body>
+</html>
