@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Cogni-Safe | EUS Lab</title>
+<meta name="description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:title" content="AI Cogni-Safe | EUS Lab">
+<meta property="og:description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F3}
+a{color:#0F5A4E}a:hover{color:#0A3F37}
+input,textarea{font:inherit}
+@media (max-width: 760px){header{position:relative}.lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}.hdr-right{width:100%;min-width:0}}
+
+/*nav-dd*/.nav-dd{position:relative}.nav-dd-menu{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:260px;padding:8px;background:#FFFFFF;border:1px solid #E1E5E0;border-radius:12px;box-shadow:0 12px 32px rgba(22,33,28,0.14);flex-direction:column;gap:2px}.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex}.nav-dd-menu a:hover{background:#F2F5F3}@media (max-width: 760px){.nav-dd{display:contents}.nav-dd-btn{display:none !important}.nav-dd-menu{display:contents !important}.nav-dd-menu a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}.nav-dd-menu a span.dd-sub{display:none !important}.nav-dd-menu a span{font-size:13px !important;font-weight:inherit !important}}/*/nav-dd*/
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+[id]{scroll-margin-top:16px}
+@media (max-width: 760px){
+  h1{font-size:32px !important;letter-spacing:-0.8px !important}
+  h2{font-size:24px !important}
+  header > div{padding:12px 16px 8px !important;gap:6px !important}
+  header > div > a span:last-child{font-size:10.5px !important}
+  header nav{flex-wrap:nowrap !important;overflow-x:auto;width:100%;font-size:13px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}
+  section > div, footer > div{padding-left:18px !important;padding-right:18px !important}
+  section > div{padding-top:36px !important;padding-bottom:36px !important}
+  section[style*="padding"]{padding:32px 18px !important}
+  a[href="#offer"] > div{padding:10px 16px !important}
+  [style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"],[style*="gap: 36px"],[style*="gap: 32px"],[style*="gap: 28px"]{row-gap:18px !important}
+  [style*="padding: 40px;"],[style*="padding: 36px;"],[style*="padding: 32px;"],[style*="padding: 30px;"],[style*="padding: 28px;"],[style*="padding: 26px;"]{padding:20px !important}
+  [style*="padding: 32px 0"]{padding-top:22px !important;padding-bottom:22px !important}
+  [style*="padding: 18px 0"]{padding-top:14px !important;padding-bottom:14px !important}
+  .hero{gap:24px !important}
+  .hero-img{max-width:none !important}
+  table{font-size:13px}
+  .site-logo{height:34px !important}
+  header{position:relative}
+  .lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}
+  .hdr-right{width:100%;min-width:0}
+  .hdr-right > nav{flex:1 1 auto;min-width:0}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #16211C; background: #F5F6F3; word-break: keep-all">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1376px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="EUS Lab 홈" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #16211C">
+<img class="site-logo" src="assets/eus-logo.png" alt="EUS Lab 로고" style="display: block; height: 44px; width: auto">
+<span style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">EUS Lab</span>
+<span style="font-size: 12px; line-height: 1.4; color: #56625C">Everyday Urban Solutions Lab ·<br>Korea National University of Transportation</span>
+</span>
+</a>
+<div class="hdr-right" style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 14.5px">
+<a href="people.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">구성원</a>
+<a href="index.html#research" style="padding: 12px 10px; text-decoration: none; color: #2A3430">연구분야</a>
+<a href="index.html#news" style="padding: 12px 10px; text-decoration: none; color: #2A3430">논문·소식</a>
+<a href="projects.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">프로젝트</a>
+<div class="nav-dd">
+<a class="nav-dd-btn" href="index.html#solutions" aria-haspopup="true" style="padding: 12px 10px; text-decoration: none; color: #0F5A4E; font-weight: 700">AI Solution <span aria-hidden="true" style="font-size: 10px">▾</span></a>
+<div class="nav-dd-menu">
+<a href="solution-public.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: B2C</span><span class="dd-sub" style="font-size: 12px; color: #56625C">공공기관 · 지방공기업용</span></a>
+<a href="solution-local.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: Civic</span><span class="dd-sub" style="font-size: 12px; color: #56625C">시·군·구 지방정부용</span></a>
+<a href="solution-edge.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 온사이트 세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">건설현장 · 시설물 안전관리용</span></a>
+<a href="solution-road.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 로드세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">보호구역·사고다발지역 진단용 · 개발 중</span></a>
+<a href="solution-cogni.html" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0F5A4E"><span style="font-size: 14.5px; font-weight: 700">AI Cogni-Safe</span><span class="dd-sub" style="font-size: 12px; color: #56625C">자율주행 보행자 안전용 · 개발 중</span></a>
+</div>
+</div>
+<a href="index.html#join" style="padding: 12px 14px; text-decoration: none; color: #2A3430; background: #ECEEEA; border-radius: 8px">학생 모집</a>
+</nav>
+<a class="lang-switch" href="en/index.html" lang="en" title="English" style="padding: 6px 10px; border: 1px solid #C9D2CD; border-radius: 6px; text-decoration: none; color: #2A3430; font-size: 13px; font-weight: 700">EN</a>
+</div>
+</div>
+</header>
+
+<section style="background: #17384F; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #F6BD94"><span>자율주행자동차·보행자 안전용 AI 솔루션</span><span style="padding: 4px 12px; background: #F6BD94; color: #17384F; border-radius: 999px; font-size: 13px">개발 중</span></p>
+<h1 lang="en" style="margin: 0; font-size: 50px; line-height: 1.25; letter-spacing: -1.5px">AI Cogni-Safe</h1>
+<p style="margin: 0; font-size: 24px; line-height: 1.5; font-weight: 700; color: #F6BD94; letter-spacing: -0.3px">“보행자가 차를 ‘봤다’고 가정하지 않습니다. 외부 행동만으로 ‘미인지’를 먼저 읽고 제동 마진을 확보합니다.”</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; color: #FFFFFF">보행자 행동 기반 차량 인지 예측 시스템</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #D5E0E8">시선추적기(Eye-Tracking)와 뇌파측정기(EEG)를 활용한 보행자 실험으로 접근 차량을 실제로 인지한 시점(<i>T</i><sub>notice</sub>)과 인지 전·후의 행동 변화를 규명합니다. 실제 도로에서는 웨어러블 없이 외부 행동 특성만으로 보행자의 차량 인지 여부를 사전에 판별해, 자율주행자동차와 보행자 사이의 엣지케이스 사고를 근본적으로 예방하는 지능형 안전 시스템입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="#edge-case" style="padding: 15px 24px; border: 1px solid #9DB4C3; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">엣지케이스란</a>
+<a href="#framework" style="padding: 15px 24px; border: 1px solid #9DB4C3; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">시스템 구성</a>
+</div>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/cogni-scene.jpg" alt="뇌파측정기, 시선추적 안경, 관성센서(IMU)를 착용하고 어린이보호구역 횡단보도를 건너는 보행자와, 다가오는 자율주행자동차를 그린 그림" style="display: block; width: 100%; height: auto; border-radius: 14px">
+<figcaption style="font-size: 13px; color: #BCCBD6">실험 개념도</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="edge-case" style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">자율주행에서 엣지케이스란</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4843; max-width: 860px">엣지케이스(Edge Case)는 학습·검증 데이터의 일반적인 분포 밖에 있어 발생 빈도는 낮지만, 사고가 나면 치명도가 극도로 높은 비정형 위험 상황을 뜻합니다.</p>
+<div style="overflow-x: auto; border: 1px solid #E1E5E0; border-radius: 14px">
+<table class="t" style="width: 100%; border-collapse: separate; border-spacing: 0; min-width: 720px">
+<thead><tr><th scope="col" style="width: 20%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #16211C; background: #F5F6F3">엣지케이스 유형</th><th scope="col" style="width: 42%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #16211C; background: #F5F6F3">주요 발생 상황</th><th scope="col" style="width: 38%; padding: 14px 18px; text-align: left; font-size: 14px; font-weight: 700; border-bottom: 1px solid #E1E5E0; color: #FFFFFF; background: #17384F">기존 자율주행의 한계</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C; border-bottom: 1px solid #E1E5E0;">물리·센서 차폐형</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;">불법 주정차, 가로수, 우회전 사각지대 등에서 보행자가 갑자기 나타나는 상황</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FDF0E6; border-bottom: 1px solid #E1E5E0;">시야를 확보한 직후에야 대응해 제동 거리 부족</td></tr>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C; border-bottom: 1px solid #E1E5E0;">인지·맥락 불확실성형</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843; border-bottom: 1px solid #E1E5E0;">스마트폰 응시, 고령 보행자의 시야 협착, 어린이의 돌발 정지·재출발</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FDF0E6; border-bottom: 1px solid #E1E5E0;">위치와 속도는 검출하지만 ‘차를 인지했는지’는 판별 불가</td></tr>
+<tr><th scope="row" style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; text-align: left; font-weight: 700; color: #16211C;">제어 반응 한계형</th><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #3D4843;">보행자가 차를 인지하지 못한 채 진입이 겹쳐 회피·급제동 여유시간을 잃는 상황</td><td style="padding: 16px 18px; font-size: 15px; line-height: 1.6; vertical-align: top; color: #16211C; font-weight: 500; background: #FDF0E6;">충돌 직전의 사후 회피(Reactive Braking)에 의존</td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 28px 30px; background: #FDF0E6; border: 1px solid #F3D5BC; border-radius: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px; line-height: 1.5">“보행자가 지금 내 차를 인지했는가?”</h3>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #3D4843">기존 자율주행 기술은 카메라·라이다 성능을 높여 ‘보이는 물체’를 더 정확히 검출하는 데 집중해 왔습니다. 그러나 보행자의 인지 여부(Aware vs. Unaware)라는 내적 상태를 놓치면, 센서가 보행자를 정상적으로 인식하더라도 위험 해석이 어긋나는 엣지케이스 사고는 반복될 수밖에 없습니다.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">왜 근본적인 해결책인가</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FDF0E6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17384F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span><h3 style="margin: 0; font-size: 20px">사후 회피에서 사전 인지 추론으로</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">보행자가 차도로 들어온 뒤 급제동하는 방식이 아닙니다. 진입 전의 미세한 행동 변화만으로 ‘미인지 가능성’을 일찍 위험 상태로 올려, 선제적 감속(Pre-Braking)과 안전 마진을 확보합니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FDF0E6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17384F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 11l4-2 4 2M9 21l3-7 3 7"/></svg></span><h3 style="margin: 0; font-size: 20px">웨어러블이 필요 없는 범용성</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">시선추적기와 뇌파측정기는 실험·학습 단계의 정답(Ground Truth) 라벨링에만 씁니다. 실제 운행에서는 머리 회전, 보행 속도의 미세 변화, 망설임 같은 외부 행동만으로 추론해 일반 도로의 불특정 다수 보행자에게 적용할 수 있습니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #FDF0E6; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#17384F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 style="margin: 0; font-size: 20px">취약군 중심의 안전 기준</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">평균적인 보행자를 가정하지 않습니다. 어린이·고령 보행자처럼 인지 지연과 행동 표현이 다른 집단의 실측 데이터를 반영해, 가장 치명적인 사각지대를 구조적으로 해소합니다.</p></div>
+</div>
+</section>
+
+<section id="framework" style="background: #FFFFFF; border-top: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">3단계 시스템 구성</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3D4843; max-width: 860px">보행자 실험에서 자율주행 제어까지 세 단계로 이어집니다. 현재 개발 중이며, 아래는 개발 목표로 하는 구성입니다.</p>
+</div>
+<figure style="margin: 0; padding: 16px; background: #F5F6F3; border: 1px solid #E1E5E0; border-radius: 18px">
+<a href="assets/cogni-overview.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/cogni-overview.jpg" alt="AI Cogni-Safe 3단계 구성도: 멀티모달 실험과 데이터 수집, 멀티모달 정렬과 행동 단독 추론, 자율주행 엣지케이스 예방과 선제 제동" style="display: block; width: 100%; height: auto; border-radius: 10px"></a>
+<figcaption style="padding-top: 10px; font-size: 13px; line-height: 1.6; color: #56625C">AI Cogni-Safe 시스템 구성도. 그림 속 수치(92%, +420ms, +2.4m)는 이해를 돕기 위한 예시입니다. 누르면 크게 볼 수 있습니다.</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="padding: 30px; background: #F5F6F3; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #9A4B12">STAGE 1</p><h3 style="margin: 0; font-size: 19px; line-height: 1.45">멀티모달 실험 및 인지 시점 DB 구축</h3><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.7; color: #3D4843"><li>시선추적기와 뇌파측정기를 착용한 보행자를 대상으로 접근 차량 실험을 수행합니다.</li><li>시선 고정·도약(Fixation/Saccade)과 뇌파의 사건관련전위(ERP)·인지부하 신호를 결합해 최초 인지 시점(<i>T</i><sub>notice</sub>)을 정밀하게 계측합니다.</li><li>인지 직전과 직후의 보행 속도, 보폭, 머리 각도, 상체 기울기 등 시계열 행동 변화 데이터를 축적합니다.</li></ul></div>
+<div style="padding: 30px; background: #F5F6F3; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #9A4B12">STAGE 2</p><h3 style="margin: 0; font-size: 19px; line-height: 1.45">멀티모달 정렬 및 행동 단독 추론 모델</h3><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.7; color: #3D4843"><li>시선·뇌파 신호는 학습 단계의 교사 정보(Privileged Information)로만 사용해 행동 특징에 내재화합니다.</li><li>딥러닝·트랜스포머 기반 크로스모달 정렬로, 외부 행동만으로 인지 여부를 분류하는 Behavioral-Only Inference Model을 구축합니다.</li><li>현장에서는 차량 외부 카메라·라이다로 관측한 행동만으로 미인지 확률 <i>P</i>(Unaware)와 선행 여유시간(<i>T</i><sub>advance</sub>)을 실시간 산출합니다.</li></ul></div>
+<div style="padding: 30px; background: #F5F6F3; border: 1px solid #E1E5E0; border-radius: 18px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #9A4B12">STAGE 3</p><h3 style="margin: 0; font-size: 19px; line-height: 1.45">자율주행 엣지케이스 선제 방어 제어</h3><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.7; color: #3D4843"><li>보행자가 차량을 인지하지 못한 상태(UNAWARE)로 판별되면 제어 계층이 즉시 방어 모드로 전환됩니다.</li><li>기존 반응형 제동보다 일찍 선제 감속(Pre-Braking)을 시작해 충분한 제동 안전 마진을 확보합니다.</li><li>필요하면 보행자 경고 신호·경음 등 상호작용 알림을 연계해 충돌 위험을 근본적으로 차단합니다.</li></ul></div>
+</div>
+<figure style="margin: 0; padding: 16px; background: #F5F6F3; border: 1px solid #E1E5E0; border-radius: 18px">
+<a href="assets/cogni-road.jpg" target="_blank" rel="noopener" title="크게 보기" style="display: block"><img src="assets/cogni-road.jpg" alt="차량 시점에서 횡단보도 앞 인도에 대기 중인 보행자 4명의 차량 인지 확률을 표시한 예시 화면: 1번 90% 안전, 2번 78% 주의, 3번 13% 미인지, 4번 어린이 7% 매우 위험" style="display: block; width: 100%; height: auto; border-radius: 10px"></a>
+<figcaption style="padding-top: 10px; font-size: 13px; line-height: 1.6; color: #56625C">보행자별 차량 인지 판별 화면 예시. 그림 속 확률은 이해를 돕기 위한 예시입니다. 누르면 크게 볼 수 있습니다.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="record" style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">관련 특허</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #16211C">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2026.09</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">멀티모달 기반 보행자의 접근 차량 인지 상태 및 반응 충분성 판단 시스템 및 방법</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">특허 출원</span></div></div>
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2025.09</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">교통사고 위험요인 인지 정도에 기반한 개인 맞춤형 교육훈련 콘텐츠 제공 시스템</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">특허 출원</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">문의</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3D4843">내용을 적고 버튼을 누르면 메일 작성 창이 열립니다.</p>
+</div>
+<form data-mail="문의 (AI Cogni-Safe)" style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">소속기관<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">담당 부서·담당자<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">연락처(이메일)<input type="email" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">적용 분야·문의 내용<textarea rows="4" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px; resize: vertical"></textarea></label>
+<button type="submit" style="grid-column: 1 / -1; padding: 15px; background: #17384F; color: #FFFFFF; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">문의 보내기</button>
+</form>
+</section>
+
+<footer style="background: #16211C; color: #C9D2CD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; line-height: 1.8">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF">EUS Lab</span>
+<span>국립한국교통대학교 도시·교통공학과</span>
+<span>건설환경관 311호</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<span>지도교수 김용진</span>
+<span>yj-kim@ut.ac.kr · 043-841-5419</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var lines=[];
+    f.querySelectorAll('label').forEach(function(l){
+      var el=l.querySelector('input,textarea'); if(!el) return;
+      lines.push(l.firstChild.textContent.trim()+': '+el.value);
+    });
+    location.href='mailto:yj-kim@ut.ac.kr?subject='+encodeURIComponent(f.getAttribute('data-mail'))+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+});
+</script>
+</body>
+</html>
