@@ -191,7 +191,7 @@ textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border-radius:1
 .apply a.btn,.apply button.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
 .code-warn{color:var(--news);font-weight:700}
 .codeok{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab) .lab-only,.codecard [hidden]{display:none!important}
+body.locked .need-code,body:not(.lab) .by-code,body:not(.lab) .lab-only,.codecard [hidden]{display:none!important}
 </style>
 <section class="card codecard" id="sec-code" aria-label="참여 코드">
   <div id="code-in">
@@ -250,14 +250,15 @@ body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab)
     <h3>우리 기관의 민원·VOC 넣기<span class="need">필수</span></h3>
     <p class="more">입력 자료가 많을수록 더 풍부하고 정확한 답변을 받을 수 있습니다.</p>
     <p class="guide">민원·VOC를 넣어야 사전 점검이 시작됩니다. 아래 두 방법 가운데 하나를 고르세요. 이름, 연락처 같은 개인정보와 보안 시설 정보는 넣지 않습니다.</p>
-    <ul class="notice org-only">
+    <p class="hint lab-only">연구실 코드로 넣은 내용은 저장하지 않습니다. 아래는 기관 코드에서 보이는 안내입니다.</p>
+    <ul class="notice">
       <li><b>모으는 것:</b> 고른 기관과 시설, 변경안, 아래에서 확인한 민원·VOC와 엑셀의 집계 값, 이용 횟수와 접속 구분값(접속 주소는 저장하지 않습니다)</li>
       <li><b>쓰는 곳:</b> 국립한국교통대학교 EUS Lab이 이 시스템의 개선과 연구에 씁니다. 다른 기관에는 보여 주지 않습니다.</li>
       <li><b>거치는 곳:</b> 결과를 만들 때 외부 AI 서비스(Claude)로 전달되고, 연구실이 쓰는 클라우드 서버(Cloudflare)에 저장됩니다. 본 분석에서 사용하는 자료는 개인정보를 삭제한 상태에서 공개정보에 해당합니다.</li>
       <li><b>보관 기간:</b> 저장한 날부터 2년이며, 지나면 자동으로 지웁니다.</li>
       <li><b>그 전에 지우려면:</b> 저장이 끝나면 나오는 접수번호를 페이지 맨 아래 연락처로 알려 주세요.</li>
     </ul>
-    <label class="chk" for="agree"><input type="checkbox" id="agree"> <span class="lab-only">넣는 자료에 개인정보가 없음을 확인했습니다.</span><span class="org-only"><b id="agree-org"></b>의 자료를 위 내용대로 모으고 쓰는 데 동의하며, 넣는 자료에 개인정보가 없음을 확인했습니다.</span></label>
+    <label class="chk" for="agree"><input type="checkbox" id="agree"> <span><b id="agree-org"></b>의 자료를 위 내용대로 모으고 쓰는 데 동의하며, 넣는 자료에 개인정보가 없음을 확인했습니다.</span></label>
     <div class="way voc">
       <b>방법 1. 민원 내용 붙여 넣기 또는 파일에서 불러오기 (5건 이상)</b>
       <label for="voc-text">① 한 줄에 한 건씩 넣습니다. 최대 5,000건, 한 건에 200자까지입니다. 300건이 넘으면 300건을 유형별로 고르게 골라 분석하고, 전체의 유형별 건수를 함께 봅니다. 이 칸의 원문은 전송하지 않습니다.</label>
@@ -869,12 +870,12 @@ function vocRows(){return orgData&&orgData.vocs?orgData.vocs.filter(function(r){
 function lacking(){
   if(!RELAY)return '아직 AI와 연결되지 않아 사전 점검을 시작할 수 없습니다. 아래의 예시만 볼 수 있습니다.';
   if(state.fac==='custom'&&!S($('fac-custom').value,30))return '직접 입력할 시설이나 분야를 적어 주세요.';
-  if(!$('agree').checked)return (lab?'자료 확인란에 체크하고':'자료 제공에 동의하고')+' 민원·VOC를 넣으면 시작할 수 있습니다.';
+  if(!$('agree').checked)return '자료 제공에 동의하고 민원·VOC를 넣으면 시작할 수 있습니다.';
   if((vocLines||[]).length>=MIN_LINES||vocRows()>=MIN_ROWS)return '';
   if($('voc-out').hidden&&$('voc-text').value.trim())return '붙여 넣은 내용에서 "개인정보 가리기"를 눌러 주세요.';
   return '민원·VOC를 5건 이상 붙여 넣거나, 엑셀 양식의 "민원 유형"을 3줄 이상 채워 올려 주세요.';
 }
-function gateGo(){var w=lacking();$('btn-go').disabled=running||!!repBusy||!!w;if(!running)$('go-hint').textContent=w||'시작할 수 있습니다. 정리하는 데 1~3분쯤 걸립니다.'+(lab?'':' 결과가 나오면 넣은 자료가 저장됩니다.');}
+function gateGo(){var w=lacking();$('btn-go').disabled=running||!!repBusy||!!w;if(!running)$('go-hint').textContent=w||'시작할 수 있습니다. 정리하는 데 1~3분쯤 걸립니다.'+(lab?' 기관 코드에서는':'')+' 결과가 나오면 넣은 자료가 저장됩니다.';}
 function showData(){
   var ul=$('data-sum');ul.textContent='';
   if(orgData){
@@ -1239,7 +1240,7 @@ function ask(path,c,extra,shape){
     if(!res.ok)return res.json().catch(function(){return {};}).then(function(e){why=Object.prototype.hasOwnProperty.call(WHY,e.error)?e.error:'fail';why0=e.error||String(res.status);return null;});
     return readStream(res,beat).then(function(r){
       var d=r.ok?parse(r.text):null;if(d&&d.reject===true){why='reject';return null;}
-      if(r.receipt!==null)noteSaved(r.receipt);
+      if(lab)$('data-note').textContent='기관 코드에서는 이 자리에 저장 안내와 접수번호가 나옵니다.';else if(r.receipt!==null)noteSaved(r.receipt);
       if(r.receipt&&r.ticket)sendRest(r.receipt,r.ticket,{voc:c.ask.voc},{voc:c.vocAll});
       var o=shape(d);if(!o){why='fail';why0='answer';}else if(shape===norm){o.voices=r.voices;o.more=r.more;}return o;});
   }).catch(function(){why=late?'slow':'fail';why0=late?'':'network';return null;}).then(function(o){clearTimeout(timer);clearTimeout(hard);return o;});
