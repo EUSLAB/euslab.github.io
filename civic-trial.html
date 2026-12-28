@@ -185,6 +185,7 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 .ghost{display:inline-block;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;font-size:.88rem}
 .ghost:disabled,.ghost.off{opacity:.5;cursor:default}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.nudge{margin:0;padding:10px 12px;border-radius:10px;border:2px solid #C2410C;background:#FFF4ED;color:#9A3412;font-size:.95rem;font-weight:700;scroll-margin-top:90px}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;font-weight:700}
 .chk input{margin-top:4px;accent-color:var(--accent)}
 .data [hidden]{display:none}
@@ -750,7 +751,7 @@ function countFor(){
 }
 var GIST_EG=$('gist').placeholder;
 function syncPick(){
-  buildAgenda();state.n=countFor();$('btn-go').disabled=running||repBusy||!$('agree').checked;$('agree').disabled=running;$('agree-org').textContent=regionName();
+  buildAgenda();state.n=countFor();$('btn-go').disabled=running||repBusy;$('agree').disabled=running;$('agree-org').textContent=regionName();
   $('unit-sido').setAttribute('aria-pressed',String(state.unit==='sido'));$('unit-sgg').setAttribute('aria-pressed',String(state.unit==='sgg'));
   $('unit-sido').disabled=running;$('unit-sgg').disabled=running;
   pressAll('ag-plan',state.agenda);pressAll('ag-proj',state.agenda);pressAll('stages',state.stage);$('stage-hint').textContent=state.stage==='eval'?'사후 평가: 시행된 계획이나 준공된 사업에 대해 주민이 겪는 불편과 다음 계획에 반영할 사항을 봅니다. 위의 관련 시설이나 상황 칸에 운영 현황이나 민원 내용을 적으면 더 구체적으로 나옵니다.':'계획 수립: 안건의 요지를 비워 두면 주민의 니즈와 불편을 파악하고, 계획안의 내용을 적으면 그 안에 대한 반응을 함께 봅니다.';
@@ -1217,9 +1218,14 @@ function context(){
   return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:data,ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataRead(data),totals:dataTotals(data),code:code,consent:$('agree').checked}};
 }
 function savedText(){return lab?' 기관 코드에서는 이 자리에 저장 안내와 접수번호가 나옵니다.':receipt===null?'':receipt?' '+savedNote(receipt):' 넣은 자료는 저장하지 못했습니다.';}
+/* 시작하기를 눌렀는데 빠진 것이 있으면, 그 자리로 옮겨 가 바로 위에 무엇이 남았는지 적는다 */
+var nudgeEl=null;
+function nudge(at,t){unnudge();nudgeEl=el('p','nudge',t);nudgeEl.setAttribute('role','alert');at.parentNode.insertBefore(nudgeEl,at);nudgeEl.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
+function unnudge(){if(nudgeEl)nudgeEl.remove();nudgeEl=null;}
 function run(){
-  if(running||repBusy)return;
-  if(state.agenda==='custom'&&!S($('ag-custom').value,30)){$('go-hint').className='hint warn';$('go-hint').textContent='점검할 안건을 적어 주세요.';$('ag-custom').focus();return;}
+  if(running||repBusy)return;unnudge();
+  if(state.agenda==='custom'&&!S($('ag-custom').value,30)){nudge($('ag-custom'),'점검할 안건을 적어 주세요.');return;}
+  if(!$('agree').checked){nudge($('agree').parentNode,'여기에 체크해 주세요.');return;}
   if(dataText())maskAll(); // 가리기를 누르지 않았어도 가린 내용만 보낸다
   $('go-hint').className='hint';$('go-hint').textContent=RELAY?'정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.':'지금은 고른 안건과 관계없이 미리 넣어 둔 예시가 나옵니다.';
   running=true;var btn=$('btn-go');btn.disabled=true;btn.textContent='점검하는 중…';syncPick();
@@ -1235,8 +1241,9 @@ function run(){
   });
 }
 $('btn-go').addEventListener('click',run);
+$('ag-custom').addEventListener('input',unnudge);
 function readyHint(){$('go-hint').className='hint';$('go-hint').textContent=!$('agree').checked?'자료 제공에 동의하면 시작할 수 있습니다.':'시작할 수 있습니다.'+(lab?' 기관 코드에서는':'')+' 결과가 나오면 적은 내용과 넣은 자료가 저장됩니다.';}
-$('agree').addEventListener('change',function(){readyHint();syncPick();});
+$('agree').addEventListener('change',function(){unnudge();readyHint();syncPick();});
 
 /* ---------- 첫 화면: 고정 예시로 채워 둠 ---------- */
 syncPick();
