@@ -216,9 +216,10 @@ body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab)
 <section class="card pick need-code" aria-label="대상 고르기">
   <div class="field by-code">
     <span class="lab" id="kind-lab">기관 유형</span>
-    <div class="seg" role="group" aria-labelledby="kind-lab">
+    <div class="seg" role="group" aria-labelledby="kind-lab" style="grid-template-columns:repeat(3,1fr)">
       <button type="button" id="kind-fac" aria-pressed="true">시설관리공단</button>
       <button type="button" id="kind-tour" aria-pressed="false">관광공사</button>
+      <button type="button" id="kind-tr" aria-pressed="false">교통공사</button>
     </div>
   </div>
   <div class="field by-code" id="unit-field">
@@ -510,7 +511,7 @@ function areaRows(){ // 관할 지역의 하위 구역과 인구: 기초는 읍�
 }
 function areaWord(){return state.unit==='sido'&&Object.keys(POP[state.sido]||{}).length>1?'시·군·구':'읍·면·동';}
 function manText(p){return p>=10000?(Math.round(p/1000)/10)+'만':p>=1000?(Math.round(p/100)/10)+'천':String(p);}
-function popLine(){var r=areaRows();return r.length?(state.kind==='tour'?'지역 인구 ':'관할 인구 ')+fmt(sumA(r.map(function(x){return x[1];})))+'명 · '+areaWord()+' '+r.length+'곳 ('+POP_SRC+(state.sido==='세종특별자치시'?', 새로 생긴 동 1곳은 추정해 나눔':'')+')':'';}
+function popLine(){var r=areaRows();return r.length?(state.kind!=='fac'?'지역 인구 ':'관할 인구 ')+fmt(sumA(r.map(function(x){return x[1];})))+'명 · '+areaWord()+' '+r.length+'곳 ('+POP_SRC+(state.sido==='세종특별자치시'?', 새로 생긴 동 1곳은 추정해 나눔':'')+')':'';}
 
 /* ---------- 청취 대상 세 집단, 시설 종류 ---------- */
 var GROUPS_FAC=[
@@ -619,6 +620,57 @@ meet:[
  {group:'관광지 인근 주민과 상인',question:'관광객이 몰리는 날 가장 불편한 것과 기대하는 것은 무엇입니까?'}]
 };
 
+/* 교통공사 (지방공기업 경영평가 도시철도 평가군 6곳). 분야는 2026-12 보도와 시 누리집에서 확인한 범위이며 운영자가 확인해 고친다. 바꾸면 서버의 b2c-data.js도 함께 고친다 */
+var TRANS={'서울특별시':'서울교통공사','부산광역시':'부산교통공사','대구광역시':'대구교통공사','인천광역시':'인천교통공사','전남광주통합특별시':'광주교통공사','대전광역시':'대전교통공사'};
+var TRFAC={'서울교통공사':'metro','부산교통공사':'metro','대구교통공사':'metro,drt','인천교통공사':'metro,para,tourrail','광주교통공사':'metro,newline','대전교통공사':'metro,para,bike,newline'};
+var GROUPS_TR=[
+{id:'cust',name:'이용 승객',def:'최근 1년 안에 이 공사의 교통 서비스를 이용한 사람',col:'#5CC8E8'},
+{id:'pot',name:'잠재 승객',def:'주로 자가용이나 다른 수단으로 이동하지만 조건이 맞으면 이용할 수 있는 사람',col:'#7EE0B8'},
+{id:'res',name:'교통약자',def:'고령자, 장애인, 영유아 동반자, 임산부 (이용 여부와 관계없이 따로 듣습니다)',col:'#F2B25C'}
+];
+var FACS_TR=[
+{id:'all',name:'교통 서비스 전반',scope:''},
+{id:'metro',name:'도시철도 이용 편의',scope:'역사 편의시설, 승강기와 에스컬레이터, 환승 동선, 열차와 승강장 혼잡, 냉난방, 안내 표지와 방송, 역 직원 응대'},
+{id:'para',name:'교통약자 이동지원',scope:'장애인콜택시 등 특별교통수단의 접수, 배차와 대기, 이용 대상, 운전원 응대'},
+{id:'drt',name:'수요응답형 교통(DRT)',scope:'호출 방식, 운행 지역과 시간, 정류장, 도시철도와의 연결'},
+{id:'bike',name:'공공자전거',scope:'대여소 위치, 자전거 상태, 앱 이용, 도시철도역과의 연결'},
+{id:'tourrail',name:'관광형 교통',scope:'관광용 열차의 이용 편의, 요금에 대한 느낌, 주변 볼거리와의 연결, 안내'},
+{id:'newline',name:'신규 노선 개통 준비',scope:'개통을 앞둔 노선의 이용 의향, 역 접근, 환승, 무인 운영에 대한 걱정, 공사 기간의 불편'},
+{id:'custom',name:'직접 입력',scope:''}
+];
+var EGS_TR=['무인 역사 확대','환승 안내 표지 전면 교체','혼잡 시간대 승강장 안전요원 확대','역사 화장실과 수유실 개선'];
+var FALLBACK_TR={
+groups:{
+cust:{summary:'정시에 다니는 점은 만족하지만 환승과 혼잡에서 불편을 느낍니다',voice:'시간은 잘 맞는데, 갈아타러 가는 길이 너무 깁니다.',items:[
+ {title:'정해진 시간에 다니는 점',detail:'막히지 않고 시간을 가늠할 수 있어 출퇴근에 믿고 탄다는 이야기가 많았습니다.',who:'통근하는 30·40대',tone:'good',known:false},
+ {title:'환승 동선과 안내',detail:'환승 통로가 길고 표지가 눈에 잘 띄지 않아 처음 가는 역에서는 헤맨다고 합니다.',who:'환승역 이용 승객',tone:'bad',known:false},
+ {title:'출퇴근 시간의 혼잡',detail:'승강장과 열차가 붐벼 한두 대를 보내고 타는 일이 있다고 합니다.',who:'출근 시간대 승객',tone:'bad',known:false}]},
+pot:{summary:'역까지 가는 길과 갈아타는 번거로움 때문에 자가용을 고릅니다',voice:'역까지만 편하게 갈 수 있으면 차를 두고 다니겠어요.',items:[
+ {title:'집에서 역까지의 거리',detail:'역까지 걸어가기에는 멀고 연결되는 교통편이 마땅치 않다고 합니다.',who:'역에서 떨어진 주거지의 주민',tone:'why',known:false},
+ {title:'갈아타는 번거로움',detail:'목적지까지 두 번 이상 갈아타야 해서 차로 가는 편이 빠르다고 느낍니다.',who:'자가용으로 통근하는 40대',tone:'why',known:false},
+ {title:'짐과 아이를 데리고 타기 어려움',detail:'유아차나 장 본 짐이 있으면 계단과 혼잡이 걱정돼 차를 탄다고 합니다.',who:'영유아 부모',tone:'why',known:false}]},
+res:{summary:'승강기와 안내, 직원의 도움을 구하기 어려운 점이 가장 큽니다',voice:'엘리베이터가 어디 있는지 찾다가 한참을 돌았습니다.',items:[
+ {title:'승강기 위치와 고장 안내',detail:'승강기가 출구 한쪽에만 있거나 고장일 때 미리 알 방법이 없어 돌아가야 했다고 합니다.',who:'휠체어 이용자, 유아차를 미는 부모',tone:'bad',known:false},
+ {title:'무인 기기와 작은 글씨',detail:'발매기와 안내 화면의 글씨가 작고 절차가 복잡해 도움을 청할 사람을 찾게 된다고 합니다.',who:'70대 이상 승객',tone:'bad',known:false},
+ {title:'도움을 청할 직원',detail:'역에 사람이 보이지 않을 때 누구에게 물어야 할지 몰라 불안하다고 합니다.',who:'시각장애인, 고령 승객',tone:'bad',known:false}]}
+},
+conflicts:[],
+keywords:[{t:'환승 동선',w:5,g:'cust'},{t:'역까지 가는 길',w:5,g:'pot'},{t:'승강기',w:5,g:'res'},{t:'출퇴근 혼잡',w:4,g:'cust'},{t:'갈아타기',w:4,g:'pot'},{t:'작은 글씨',w:4,g:'res'},{t:'정시 운행',w:3,g:'cust'},{t:'유아차',w:3,g:'pot'},{t:'도와줄 직원',w:3,g:'res'}],
+voices:[
+ {g:'cust',s:'[이용 승객 · 통근] 시간은 믿을 수 있어서 계속 탑니다'},
+ {g:'pot',s:'[잠재 승객 · 자가용 통근] 역까지 가는 버스가 자주 오면 바꿔 보겠습니다'},
+ {g:'res',s:'[교통약자 · 휠체어 이용] 승강기가 고장이면 미리 알려 주면 좋겠습니다'},
+ {g:'cust',s:'[이용 승객 · 환승] 갈아타는 길 표시가 바닥에도 있으면 좋겠습니다'},
+ {g:'pot',s:'[잠재 승객 · 영유아 부모] 유아차로 다닐 수 있는 길이 한눈에 보였으면 합니다'},
+ {g:'res',s:'[교통약자 · 70대] 기계 앞에서 뒷사람 눈치가 보여 그냥 나온 적이 있습니다'}],
+actions:{cust:[{need:'환승 통로에서 길을 찾기 어렵습니다',action:'환승 동선의 바닥·벽 안내 표지를 눈에 잘 띄게 고치는 방안을 검토합니다'},{need:'출퇴근 시간에 승강장이 붐빕니다',action:'혼잡 시간대 안전요원 배치와 혼잡도 안내를 검토합니다'}],pot:[{need:'집에서 역까지 가는 수단이 마땅치 않습니다',action:'역과 주거지를 잇는 연계 교통편과 자전거 이용 여건을 검토합니다'},{need:'아이와 짐이 있으면 이용이 망설여집니다',action:'유아차와 짐을 가지고 다닐 수 있는 경로 안내를 만드는 방안을 검토합니다'}]},
+meet:[
+ {group:'환승역을 자주 이용하는 통근 승객',question:'갈아탈 때 가장 헷갈리거나 오래 걸리는 곳은 어디입니까?'},
+ {group:'자가용으로 통근하는 역세권 밖 주민',question:'어떤 조건이 바뀌면 도시철도로 바꾸시겠습니까?'},
+ {group:'휠체어 이용자와 시각장애인',question:'역에 들어와서 열차를 탈 때까지 어느 단계가 가장 어렵습니까?'},
+ {group:'70대 이상 승객',question:'기기와 안내 화면을 쓸 때 어디에서 멈추게 됩니까?'}]
+};
+
 /* ---------- 상태와 요소 ---------- */
 var $=function(id){return document.getElementById(id);};
 var state={kind:'fac',unit:'sgg',sido:'서울특별시',sgg:'강남구',n:1000,fac:'all'};
@@ -636,8 +688,9 @@ function download(name,blob){var a=el('a');a.href=URL.createObjectURL(blob);a.do
 
 /* ---------- 대상 고르기 ---------- */
 var selSido=$('sel-sido'),selSgg=$('sel-sgg');
+function kmap(){return state.kind==='tour'?TOUR:state.kind==='tr'?TRANS:null;}
 function fillSido(){
-  var list=ORGS.filter(function(o){return state.kind==='tour'?!!TOUR[o.sido]:state.unit==='sido'?!!o.metro:o.local.length>0;});
+  var list=ORGS.filter(function(o){return kmap()?!!kmap()[o.sido]:state.unit==='sido'?!!o.metro:o.local.length>0;});
   selSido.textContent='';list.forEach(function(o){var op=el('option',null,o.sido);op.value=o.sido;selSido.appendChild(op);});
   if(!list.some(function(o){return o.sido===state.sido;}))state.sido=list[0].sido;
   selSido.value=state.sido;fillSgg();applyRange();
@@ -649,18 +702,17 @@ function fillSgg(){
   if(!loc.some(function(x){return x[0]===state.sgg;}))state.sgg=loc.length?loc[0][0]:'';
   selSgg.value=state.sgg;
 }
-function orgName(){var o=orgOf(state.sido);if(state.kind==='tour')return TOUR[state.sido]||'';if(state.unit==='sido')return o.metro||'';var m=o.local.filter(function(x){return x[0]===state.sgg;})[0];return m?m[1]:'';}
+function orgName(){var o=orgOf(state.sido);if(kmap())return kmap()[state.sido]||'';if(state.unit==='sido')return o.metro||'';var m=o.local.filter(function(x){return x[0]===state.sgg;})[0];return m?m[1]:'';}
 fillSido();
-function orgInfo(){return state.kind==='tour'?null:(FACINFO[orgName()]||null);}
+function orgInfo(){if(state.kind==='tr'){var t=TRFAC[orgName()];return t?{c:t,m:''}:null;}return state.kind==='tour'?null:(FACINFO[orgName()]||null);}
 var facsFor='';
 function buildFacs(){ // 고른 기관이 운영하는 시설 영역만 보여 준다
   var nm=state.kind+orgName();if(nm===facsFor)return;facsFor=nm;
   var inf=orgInfo(),have=inf?inf.c.split(',').filter(Boolean):null,box=$('facs');box.textContent='';
   FACS.filter(function(f){return f.id==='all'||f.id==='custom'||!have||have.indexOf(f.id)>=0;}).forEach(function(f){var b=el('button',null,f.name);b.type='button';b.dataset.id=f.id;b.addEventListener('click',function(){if(running)return;state.fac=f.id;syncPick();if(f.id==='custom')$('fac-custom').focus();});box.appendChild(b);});
   if(state.fac!=='custom'&&have&&state.fac!=='all'&&have.indexOf(state.fac)<0)state.fac='all';
-  $('fac-main').textContent=state.kind==='tour'?'관광공사의 사업 분야 기준입니다. 기관별 운영 시설 정보는 아직 넣지 않아, 결과는 지역의 일반적인 관광 여건을 바탕으로 합니다.':inf?('주요 관리시설: '+inf.m):'이 기관의 운영 시설 정보가 없어 시설 영역 전체를 보여 줍니다.';
+  $('fac-main').textContent=KIND[state.kind].main||(inf?('주요 관리시설: '+inf.m):'이 기관의 운영 시설 정보가 없어 시설 영역 전체를 보여 줍니다.');
 }
-buildFacs();
 function buildEgs(){$('egs').textContent='';EGS.forEach(function(t){var b=el('button',null,t);b.type='button';b.addEventListener('click',function(){if(running)return;$('change').value=t;});$('egs').appendChild(b);});}
 buildEgs();
 $('fac-custom').addEventListener('input',function(){if(!running)$('stage-title').textContent=stageTitle();});
@@ -675,7 +727,7 @@ function groupCounts(){var T=state.n/10,c=[0,0,0];for(var t=0;t<T;t++)c[Math.min
 function renderLegend(){var L=$('legend'),c=groupCounts();L.textContent='';GROUPS.forEach(function(gp,i){var sp=el('span'),d=el('i');d.style.background=gp.col;sp.appendChild(d);sp.appendChild(document.createTextNode(gp.name+' '+fmt(c[i])+'명'));L.appendChild(sp);});L.appendChild(el('span',null,'집단 × 연령대 층화추출 (화면용 배분)'));}
 function syncPick(){
   buildFacs();
-  $('kind-fac').setAttribute('aria-pressed',String(state.kind==='fac'));$('kind-tour').setAttribute('aria-pressed',String(state.kind==='tour'));$('kind-fac').disabled=running;$('kind-tour').disabled=running;
+  $('kind-fac').setAttribute('aria-pressed',String(state.kind==='fac'));$('kind-tour').setAttribute('aria-pressed',String(state.kind==='tour'));$('kind-tr').setAttribute('aria-pressed',String(state.kind==='tr'));['kind-fac','kind-tour','kind-tr'].forEach(function(id){$(id).disabled=running;});
   $('unit-sido').setAttribute('aria-pressed',String(state.unit==='sido'));$('unit-sgg').setAttribute('aria-pressed',String(state.unit==='sgg'));
   var bs=$('facs').children,i;for(i=0;i<bs.length;i++){bs[i].setAttribute('aria-pressed',String(bs[i].dataset.id===state.fac));bs[i].disabled=running;}
   var eg=$('egs').children;for(i=0;i<eg.length;i++)eg[i].disabled=running;
@@ -689,23 +741,23 @@ $('unit-sido').addEventListener('click',function(){if(running)return;state.unit=
 $('unit-sgg').addEventListener('click',function(){if(running)return;state.unit='sgg';fillSido();syncPick();});
 selSido.addEventListener('change',function(){state.sido=selSido.value;fillSgg();syncPick();});
 selSgg.addEventListener('change',function(){state.sgg=selSgg.value;syncPick();});
-var prevFac=null,WAY2=$('way2').textContent,WAY2_TOUR='민원 유형과 건수를 정리해 올립니다. 방문·소비 추이, 방문자 거주지, 요일별 방문까지 채우면 보고서에 그래프가 실립니다. 방법 1과 함께 써도 됩니다.';
+var prevFac=null;
 function setKind(k){
-  if(running||state.kind===k)return;state.kind=k;var t=k==='tour';
-  GROUPS=t?GROUPS_TOUR:GROUPS_FAC;SHEETS=t?SHEETS_TOUR:SHEETS_FAC;BASIS=basisOf(SHEETS);FACS=t?FACS_TOUR:FACS_FAC;EGS=t?EGS_TOUR:EGS_FAC;state.fac='all';facsFor='';
-  if(t){prevFac={unit:state.unit,sido:state.sido,sgg:state.sgg};state.unit='sido';}else if(prevFac){state.unit=prevFac.unit;state.sido=prevFac.sido;state.sgg=prevFac.sgg;}
-  $('unit-field').style.display=t?'none':'';$('sgg-field').style.display=t?'none':'';$('report-title').textContent=t?'지역 관광활성화 AI 진단보고서':'AI 고객 진단 보고서';$('way2').textContent=t?WAY2_TOUR:WAY2;
-  $('fac-lab').textContent=t?'의견을 들을 분야':'의견을 들을 시설';
-  $('fac-custom').placeholder=t?'분야를 직접 입력 (예: 야간 관광)':'시설을 직접 입력 (예: 시립 빙상장)';
-  $('change').placeholder=t?'예: 대표 축제 기간 연장':'예: 수영장 이용료 10% 인상';$('change').value='';$('fac-custom').value='';
-  $('org-hint').textContent=t?'광역 관광공사(지방공기업) 이름 기준입니다. 결과는 해당 기관을 실제로 조사한 내용이 아닙니다.':'기관 이름과 운영 시설은 클린아이(지방공기업 경영정보 공개시스템) 공시를 바탕으로 정리한 자료 기준입니다. 결과는 해당 기관을 실제로 조사한 내용이 아닙니다.';
-  document.querySelector('label[for="sel-sido"]').textContent=t?'광역 관광공사가 있는 시·도':'광역 시·도';
+  if(running||state.kind===k)return;var was=state.kind,t=k!=='fac',K=KIND[k];state.kind=k;
+  GROUPS=K.G;SHEETS=K.S;BASIS=basisOf(SHEETS);FACS=K.F;EGS=K.E;state.fac='all';facsFor='';
+  if(t){if(was==='fac')prevFac={unit:state.unit,sido:state.sido,sgg:state.sgg};state.unit='sido';}else if(prevFac){state.unit=prevFac.unit;state.sido=prevFac.sido;state.sgg=prevFac.sgg;}
+  $('unit-field').style.display=t?'none':'';$('sgg-field').style.display=t?'none':'';$('report-title').textContent=K.report;$('way2').textContent=K.way2;
+  $('fac-lab').textContent=K.facLab;$('fac-custom').placeholder=K.facPh;
+  $('change').placeholder=K.chPh;$('change').value='';$('fac-custom').value='';$('voc-text').placeholder=K.vocPh;
+  $('org-hint').textContent=K.hint;
+  document.querySelector('label[for="sel-sido"]').textContent=K.sido;
   fillSido();buildEgs();syncPick();
-  render({kind:k,org:orgName(),region:regionName(),n:state.n,nowText:'',ran:false},t?FALLBACK_TOUR:FALLBACK,false);
+  render({kind:k,org:orgName(),region:regionName(),n:state.n,nowText:'',ran:false},K.FB,false);
   $('res-meta').textContent='예시 화면 · 참여 코드를 넣고 시작하면 새로 정리합니다';
 }
 $('kind-fac').addEventListener('click',function(){setKind('fac');});
 $('kind-tour').addEventListener('click',function(){setKind('tour');});
+$('kind-tr').addEventListener('click',function(){setKind('tr');});
 
 /* ---------- 기관 자료 (선택): 엑셀 읽기, 가상 예시, 민원 가림 ---------- */
 var SHEETS_FAC=[
@@ -724,10 +776,25 @@ var SHEETS_TOUR=[
 {key:'sat',match:'만족',name:'만족도',cols:['분야','항목','점수(100점)'],eg:['(예시) 이동·안내','안내판과 지도',71]},
 {key:'works',match:'사업',name:'추진 중인 사업',cols:['사업 이름','내용','시기'],eg:['(예시) 야간 관광 활성화','해변 산책로 조명과 소규모 공연','2027년 상반기']}
 ];
+/* 교통공사용 양식. 바꾸면 서버의 TR_SHEETS도 함께 고친다 */
+var SHEETS_TR=[
+{key:'vocs',match:'민원',name:'민원 유형',cols:['민원 유형','주로 생긴 역이나 장소','최근 1년 건수','지속 기간','요약(개인정보 없이 한 문장)'],eg:['(예시) 승강기 고장 안내','환승역',46,'여러 해 반복','승강기가 고장일 때 미리 알 수 없어 돌아가야 한다는 불만']},
+{key:'usage',match:'이용현황',name:'이용 현황',cols:['분야','역이나 노선(선택)','월평균 이용 인원','가장 붐비는 시간대','가장 한산한 시간대'],eg:['(예시) 도시철도','도심 환승역',310000,'평일 07~09시','평일 13~15시']},
+{key:'users',match:'구성',name:'이용자 구성',cols:['구분','항목','비율(%)'],eg:['(예시) 연령대','65세 이상',21]},
+{key:'sat',match:'만족',name:'만족도',cols:['분야','항목','점수(100점)'],eg:['(예시) 도시철도','환승 안내',74]},
+{key:'works',match:'사업',name:'추진 중인 사업',cols:['사업 이름','내용','시기'],eg:['(예시) 환승 안내 개선','바닥 유도선과 큰 글씨 표지 설치','2027년 상반기']}
+];
 var SHEETS=SHEETS_FAC,BASIS=basisOf(SHEETS);
 function basisOf(sh){return sh.map(function(x){return x.name;}).concat('민원 내용');}
 var GUIDE_TOUR='나머지 시트를 채우면 보고서에 그래프가 실립니다. "방문·소비 추이", "방문자 거주지", "요일별 방문"은 한국관광 데이터랩이나 공사의 통계에서 옮겨 적으면 됩니다. "민원 유형"에 장소를 적으면 장소별 불편 지도가 나옵니다.';
 var GUIDE=['기관 자료 입력 양식 (시설관리공단)','','[필수] "민원 유형" 시트를 3줄 이상 채워 주세요. 나머지 시트는 선택입니다.','','각 시트의 3행부터 입력합니다. 2행의 "(예시)" 줄은 읽을 때 건너뜁니다.','시트 이름과 1행의 열 이름은 바꾸지 마세요. 필수 시트 말고는 채울 수 있는 것만 채워도 됩니다.','이름, 전화번호, 이메일, 주소, 회원번호는 넣지 마세요. 건수가 5건 미만인 칸은 "5 미만"으로 적거나 비워 둡니다.','기관의 민감 정보와 보안상 문제가 될 수 있는 정보(보안 설비, 출입 통제 방식 등)도 넣지 마세요.'];
+var GUIDE_TR='나머지 시트를 채우면 결과가 더 구체적입니다. "민원 유형"에 역이나 장소를 적으면 보고서에 역·장소별 불편 지도가 나옵니다. 사고 조사 중인 내용이나 승객 개인의 사정은 넣지 마세요.';
+/* 기관 유형마다 달라지는 목록과 글. ex는 예시 화면의 기관 이름, why는 잠재 고객 의견에 붙는 표시 */
+var KIND={
+fac:{G:GROUPS_FAC,F:FACS_FAC,E:EGS_FAC,S:SHEETS_FAC,FB:FALLBACK,ex:'00구도시관리공단',report:'AI 고객 진단 보고서',way2:$('way2').textContent,vocPh:$('voc-text').placeholder,facLab:'의견을 들을 시설',facPh:'시설을 직접 입력 (예: 시립 빙상장)',chPh:'예: 수영장 이용료 10% 인상',hint:$('org-hint').textContent,sido:'광역 시·도',guide:GUIDE,file:'민원 VOC 자료 입력 양식.xlsx'},
+tour:{G:GROUPS_TOUR,F:FACS_TOUR,E:EGS_TOUR,S:SHEETS_TOUR,FB:FALLBACK_TOUR,ex:'00관광공사',report:'지역 관광활성화 AI 진단보고서',way2:'민원 유형과 건수를 정리해 올립니다. 방문·소비 추이, 방문자 거주지, 요일별 방문까지 채우면 보고서에 그래프가 실립니다. 방법 1과 함께 써도 됩니다.',vocPh:$('voc-text').placeholder,facLab:'의견을 들을 분야',facPh:'분야를 직접 입력 (예: 야간 관광)',chPh:'예: 대표 축제 기간 연장',hint:'광역 관광공사(지방공기업) 이름 기준입니다. 결과는 해당 기관을 실제로 조사한 내용이 아닙니다.',sido:'광역 관광공사가 있는 시·도',why:'찾지 않는 이유',main:'관광공사의 사업 분야 기준입니다. 기관별 운영 시설 정보는 아직 넣지 않아, 결과는 지역의 일반적인 관광 여건을 바탕으로 합니다.',guide:['기관 자료 입력 양식 (관광공사)'].concat(GUIDE.slice(1,3),GUIDE_TOUR,GUIDE.slice(3)),file:'관광공사 자료 입력 양식.xlsx'},
+tr:{G:GROUPS_TR,F:FACS_TR,E:EGS_TR,S:SHEETS_TR,FB:FALLBACK_TR,ex:'00교통공사',report:'AI 고객 진단 보고서',way2:'민원 유형과 건수를 정리해 올립니다. 역이나 장소까지 적으면 보고서에 역·장소별 불편 지도가 실립니다. 방법 1과 함께 써도 됩니다.',vocPh:'예)\n환승 통로 안내 표지가 눈에 잘 안 띄어요.\n승강기가 고장인데 미리 알 수가 없었습니다.',facLab:'의견을 들을 분야',facPh:'분야를 직접 입력 (예: 역사 상가)',chPh:'예: 무인 역사 확대',hint:'지방공기업 경영평가 도시철도 평가군의 교통공사 6곳 이름 기준입니다. 결과는 해당 기관을 실제로 조사한 내용이 아닙니다.',sido:'교통공사가 있는 시·도',why:'이용하지 않는 이유',main:'기관별 분야는 2026년 12월 보도와 시 누리집에서 확인한 범위입니다. 요금과 노선은 지방자치단체가 정하는 사항이어서 공사가 바꿀 수 있는 서비스에 초점을 둡니다.',guide:['기관 자료 입력 양식 (교통공사)'].concat(GUIDE.slice(1,3),GUIDE_TR,GUIDE.slice(3)),file:'교통공사 자료 입력 양식.xlsx'}
+};
 var DEFAULT_NOTE=$('data-note').textContent;
 var orgData=null,orgKind='',dropped=0,vocLines=null,vocCounts=null,receipt='';
 var HARD=[/\d{6}\s*-\s*[1-8]\d{6}/,/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/,/0\d{1,2}[-.)\s]\s?\d{3,4}[-.\s]\d{4}/,/[\w.+-]+@[\w-]+\.[\w.-]+/];
@@ -802,10 +869,10 @@ $('agree').addEventListener('change',function(){
 $('btn-clear').addEventListener('click',function(){if(!running)clearData();});
 $('btn-tpl').addEventListener('click',function(){
   try{
-    var wb=XLSX.utils.book_new(),t=state.kind==='tour',guide=t?['기관 자료 입력 양식 (관광공사)'].concat(GUIDE.slice(1,3),GUIDE_TOUR,GUIDE.slice(3)):GUIDE;
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(guide.map(function(x){return [x];})),'작성 안내');
+    var wb=XLSX.utils.book_new(),K=KIND[state.kind];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(K.guide.map(function(x){return [x];})),'작성 안내');
     SHEETS.forEach(function(sh){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([sh.cols,sh.eg]),sh.name);});
-    download(t?'관광공사 자료 입력 양식.xlsx':'민원 VOC 자료 입력 양식.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]));
+    download(K.file,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]));
   }catch(e){$('data-note').textContent='양식 파일을 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.';}
 });
 
@@ -822,6 +889,8 @@ var VCATS=[
 ['관광 안내·이동',['관광','안내판','안내소','지도','외국어','영어','버스','셔틀','택시','시티투어']],
 ['숙박·음식·가격',['숙박','숙소','호텔','음식','식당','바가지','물가']],
 ['행사·혼잡',['축제','행사','혼잡','붐비','줄이','대기줄']],
+['역·열차·환승',['환승','승강장','열차','지하철','도시철도','개찰구','배차','에스컬레이터','노선']],
+['교통약자 이동',['승강기','엘리베이터','휠체어','유아차','점자','경사로','콜택시','저상','교통약자']],
 ['안전',['사고','미끄','위험','안전','다쳤','부상','넘어','CCTV']]
 ];
 function maskLine(t){
@@ -1073,7 +1142,7 @@ function splitTerms(t){var out=[];String(t||'').split(/[,，、\/·\n]|\s및\s/)
 var GENERIC=/^(공영주차장|거주자우선주차|노상주차장|노외주차장|부설주차장|구립청사|청사|구청사|동주민센터|주민센터|시설관리|관리|생활폐기물|재활용품|재활용선별장|작은도서관|구립어린이집|어린이집|보육시설|근린공원|공원|체육시설|공공시설|장애인콜택시|국민체육센터|청소년수련관|구민회관|문화센터)( .*)?$/;
 function knownNames(c){var a=[];splitTerms(c.main).forEach(function(x){if(x.length>=3&&!GENERIC.test(x)&&!/^\d/.test(x))a.push(x);});(c.area||[]).forEach(function(r){var n=String(r[0]).split(' ').pop();if(n)a.push(n);});splitTerms(c.change).forEach(function(x){if(x.length>=3)a.push(x);});return a;}
 function render(c,data,live){
-  $('res-title').textContent=live?c.org+' 의견 정리'+((c.fac&&!c.fac.all)?' · '+c.fac.name:''):(c.kind==='tour'?'00관광공사':'00구도시관리공단')+' 의견 정리'; // 예시에는 실제 기관 이름을 쓰지 않는다
+  $('res-title').textContent=live?c.org+' 의견 정리'+((c.fac&&!c.fac.all)?' · '+c.fac.name:''):KIND[c.kind||'fac'].ex+' 의견 정리'; // 예시에는 실제 기관 이름을 쓰지 않는다
   $('res-meta').textContent='페르소나 '+fmt(c.n)+'명 · 1단계 LLM 기반 사전 점검'+(live?' · '+c.nowText+' 정리':c.ran?' · '+whyText()+' 미리 넣어 둔 예시를 보여 줍니다':'');
   var bd=$('res-badge');bd.textContent=live?'방금 정리':'예시';bd.className='badge'+(live?' live':'');
   var cs=$('change-strip');cs.textContent='';
@@ -1086,7 +1155,7 @@ function render(c,data,live){
     card.appendChild(el('h3',null,gp.name));card.appendChild(el('p','def',gp.def));
     if(d.summary)card.appendChild(el('p','sum',d.summary));
     var ul=el('ul','items');
-    d.items.forEach(function(it){var li=el('li');li.appendChild(el('div','t',it.title));li.appendChild(el('p','d',it.detail));var tg=el('div','tags');if(c.kind==='tour'){if(it.tone)tg.appendChild(el('span',it.tone==='good'?'kn':'hid',it.tone==='good'?'만족':it.tone==='why'?'찾지 않는 이유':'불만족'));if(live&&it.known)tg.appendChild(el('span','kn','기관 민원과 겹침'));}else tg.appendChild(el('span',it.known?'kn':'hid',it.known?(c.hasVoc&&live?'기관 민원과 겹침':'민원으로 드러나는 의견'):(c.hasVoc&&live?'기관 민원에 없는 의견':'민원에 잘 안 나오는 의견')));if(it.basis&&live)tg.appendChild(el('span',null,'근거: '+it.basis));if(it.who)tg.appendChild(el('span',null,it.who));li.appendChild(tg);ul.appendChild(li);});
+    d.items.forEach(function(it){var li=el('li');li.appendChild(el('div','t',it.title));li.appendChild(el('p','d',it.detail));var tg=el('div','tags');if(c.kind&&c.kind!=='fac'){if(it.tone)tg.appendChild(el('span',it.tone==='good'?'kn':'hid',it.tone==='good'?'만족':it.tone==='why'?KIND[c.kind].why:'불만족'));if(live&&it.known)tg.appendChild(el('span','kn','기관 민원과 겹침'));}else tg.appendChild(el('span',it.known?'kn':'hid',it.known?(c.hasVoc&&live?'기관 민원과 겹침':'민원으로 드러나는 의견'):(c.hasVoc&&live?'기관 민원에 없는 의견':'민원에 잘 안 나오는 의견')));if(it.basis&&live)tg.appendChild(el('span',null,'근거: '+it.basis));if(it.who)tg.appendChild(el('span',null,it.who));li.appendChild(tg);ul.appendChild(li);});
     card.appendChild(ul);
     if(d.voice)card.appendChild(el('p','quote','“'+d.voice.replace(/^["“]|["”]$/g,'')+'”'));
     gc.appendChild(card);
@@ -1096,7 +1165,7 @@ function render(c,data,live){
     var list=A[p[0]]||[];if(!list.length)return;var box=el('div'),ul=el('ul');box.appendChild(el('h4',null,p[1]));
     list.forEach(function(x){var li=el('li');if(x.need)li.appendChild(el('div','nd','니즈: '+x.need));li.appendChild(el('div','ac',x.action));ul.appendChild(li);});
     box.appendChild(ul);ab.appendChild(box);});
-  $('sec-actions').hidden=!ab.children.length;$('sec-conf').hidden=c.kind==='tour'||!data.conflicts.length;
+  $('sec-actions').hidden=!ab.children.length;$('sec-conf').hidden=!data.conflicts.length;
   var cf=$('conf');cf.textContent='';
   data.conflicts.forEach(function(x){var li=el('li');li.appendChild(el('div','is',x.issue));
     GROUPS.forEach(function(gp){if(!x[gp.id])return;var ln=el('div','ln'),gn=el('span','gn'),dot=el('span','dot');dot.style.background=gp.col;gn.appendChild(dot);gn.appendChild(document.createTextNode(gp.name));ln.appendChild(gn);ln.appendChild(el('span',null,x[gp.id]));li.appendChild(ln);});
@@ -1130,6 +1199,7 @@ function loadDocx(){
   return docxP;
 }
 var RSEC={cust:[['needs','니즈'],['pains','불편사항'],['asks','건의사항']],pot:[['needs','니즈'],['barriers','이용하지 않는 이유'],['conditions','이용하게 될 조건']],res:[['views','공단에 대한 인식'],['worries','우려'],['hopes','기대와 요구']]};
+var RSEC_TR={cust:RSEC.cust,pot:RSEC.pot,res:[['views','이용할 때 겪는 어려움'],['worries','걱정'],['hopes','바라는 지원']]};
 function normReport(d){
   if(!d||typeof d!=='object')return null;
   var o={},ok=true;
@@ -1140,6 +1210,7 @@ function normReport(d){
 }
 function buildReportDoc(D,c,rep,model,figs){
   figs=figs||{};
+  var tr=c.kind==='tr',SEC=tr?RSEC_TR:RSEC,G3=tr?GROUPS_TR:GROUPS_FAC,WHO=tr?'승객과 시민을':'고객과 주민을',no=3,nConf=rep.conflicts.length?'3.'+(++no):'',nMeet=rep.meet.length?'3.'+(++no):'',nAct='3.'+(no+1);
   var F='맑은 고딕',W=9026,AC='1F6F8B',SOFT='E8F1F4',LN='B8C4CA';
   function run(t,o){o=o||{};return new D.TextRun({text:String(t==null?'':t),font:F,size:o.size||22,bold:!!o.bold,color:o.color});}
   function P(t,o){o=o||{};return new D.Paragraph({spacing:{after:120,line:340},keepNext:!!o.keep,children:[run(t,o)]});}
@@ -1156,7 +1227,7 @@ function buildReportDoc(D,c,rep,model,figs){
   function split(n){var w=Math.floor(W/n),a=[],i;for(i=0;i<n;i++)a.push(w);a[n-1]=W-w*(n-1);return a;}
   function grid(cols,rows){var ws=split(cols.length),sz=cols.length>5?16:18;return table(ws,[cols.map(function(t,i){return cell(t,ws[i],{fill:AC,bold:true,color:'FFFFFF',center:true,size:sz});})].concat(rows.map(function(r){return cols.map(function(_,i){return cell(r[i],ws[i],{size:sz});});})));}
   function opinions(gid){var w=[1500,4926,2600],rows=[[head('구분',w[0]),head('의견',w[1]),head('말할 법한 사람',w[2])]];
-    RSEC[gid].forEach(function(sc){var items=rep[gid][sc[0]];items.forEach(function(it,i){var r=[];if(i===0)r.push(cell(sc[1],w[0],{fill:SOFT,bold:true,span:items.length,mid:true,center:true}));r.push(cell(it.t+(it.basis?' (근거: '+it.basis+')':''),w[1]),cell(it.who,w[2]));rows.push(r);});});
+    SEC[gid].forEach(function(sc){var items=rep[gid][sc[0]];items.forEach(function(it,i){var r=[];if(i===0)r.push(cell(sc[1],w[0],{fill:SOFT,bold:true,span:items.length,mid:true,center:true}));r.push(cell(it.t+(it.basis?' (근거: '+it.basis+')':''),w[1]),cell(it.who,w[2]));rows.push(r);});});
     return table(w,rows);}
   var warn={style:D.BorderStyle.SINGLE,size:6,color:'E0B84C'};
   function callout(title,lines){return new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:[W],rows:[new D.TableRow({children:[new D.TableCell({width:{size:W,type:D.WidthType.DXA},borders:{top:warn,bottom:warn,left:warn,right:warn},shading:{type:D.ShadingType.CLEAR,fill:'FFF4D6',color:'auto'},margins:{top:140,bottom:140,left:180,right:180},
@@ -1165,37 +1236,37 @@ function buildReportDoc(D,c,rep,model,figs){
   ch.push(new D.Paragraph({spacing:{before:1800,after:200},children:[run('AI 페르소나 인사이트 : B2C (베타)',{size:24,color:AC,bold:true})]}),
     new D.Paragraph({spacing:{after:80},children:[run(c.org,{size:36,bold:true,color:AC})]}),
     new D.Paragraph({spacing:{after:600},border:{bottom:{style:D.BorderStyle.SINGLE,size:12,color:AC,space:8}},children:[run('AI 고객 진단 보고서',{size:48,bold:true})]}),
-    callout('AI 시뮬레이션 보고서입니다',['기관이 넣은 자료와 대규모 언어모델로 만든 사전 점검 자료입니다.','고객과 주민을 실제로 조사한 결과가 아니며, 설문조사나 법정 의견청취 절차를 대신하지 않습니다.','찬반 비율이나 만족도 같은 여론 수치는 담지 않았습니다.','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 포함하지 않았습니다.']),
+    callout('AI 시뮬레이션 보고서입니다',['기관이 넣은 자료와 대규모 언어모델로 만든 사전 점검 자료입니다.',WHO+' 실제로 조사한 결과가 아니며, 설문조사나 법정 의견청취 절차를 대신하지 않습니다.','찬반 비율이나 만족도 같은 여론 수치는 담지 않았습니다.','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 포함하지 않았습니다.']),
     new D.Paragraph({spacing:{before:600,after:60},children:[run('작성 일시: '+c.nowText,{size:20,color:'5A6670'})]}),
     new D.Paragraph({children:[run('사용 모델: '+model,{size:20,color:'5A6670'})]}));
-  var ov=[['기관명',c.org+' ('+c.region+', '+c.unitLabel+' 지방공단)'],['점검 시설',c.fac.name]];
+  var ov=[['기관명',c.org+' ('+c.region+(tr?')':', '+c.unitLabel+' 지방공단)')],[tr?'점검 분야':'점검 시설',c.fac.name]];
   if(c.main)ov.push(['운영 시설 영역',c.cats],['주요 관리시설',c.main+' (클린아이 공시를 바탕으로 정리한 자료 기준)']);
   if(c.change)ov.push(['검토 중인 변경안',c.change]);
-  ov.push(['의견을 나눈 집단','이용 고객, 잠재 고객(이용하지 않는 주민), 일반 주민'],['반영한 기관 자료',c.dataSummary||'없음'],['사용 모델',model],['개인정보와 민감 정보','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 이 보고서에 포함하지 않았습니다. 기관이 넣은 자료만 사용했고, 개인정보로 보이는 부분은 자동으로 가리거나 뺐습니다. 자동 처리는 규칙에 따른 것이므로 2장의 기관 자료는 배포 전에 한 번 더 확인해 주시기 바랍니다.'],['작성 방식','베타 버전 방식. 대규모 언어모델의 일반 지식에 기관이 넣은 자료를 더해 작성']);
+  ov.push(['의견을 나눈 집단',tr?'이용 승객, 잠재 승객(주로 다른 수단으로 이동하는 사람), 교통약자(고령자, 장애인, 영유아 동반자, 임산부)':'이용 고객, 잠재 고객(이용하지 않는 주민), 일반 주민'],['반영한 기관 자료',c.dataSummary||'없음'],['사용 모델',model],['개인정보와 민감 정보','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 이 보고서에 포함하지 않았습니다. 기관이 넣은 자료만 사용했고, 개인정보로 보이는 부분은 자동으로 가리거나 뺐습니다. 자동 처리는 규칙에 따른 것이므로 2장의 기관 자료는 배포 전에 한 번 더 확인해 주시기 바랍니다.'],['작성 방식','베타 버전 방식. 대규모 언어모델의 일반 지식에 기관이 넣은 자료를 더해 작성']);
   ch.push(H1('1. 보고서 개요',true),kv(ov),gap());
   ch.push(H1('2. 기관이 넣은 자료'),P('기관이 넣은 자료를 정리했습니다. 붙여 넣은 민원은 유형별 건수만 싣고 내용은 옮기지 않았습니다.'));
-  SHEETS.forEach(function(sh){var r=c.orgCopy&&c.orgCopy[sh.key];if(!r||!r.length)return;ch.push(H2(sh.name));if(sh.key==='vocs')['voc','heat'].forEach(function(k){if(figs[k])ch.push(EUSReport.picture(D,figs[k],k==='voc'?'민원 유형별 건수':'시설별 불편 지도'));});ch.push(grid(sh.cols,r),gap());});
+  SHEETS.forEach(function(sh){var r=c.orgCopy&&c.orgCopy[sh.key];if(!r||!r.length)return;ch.push(H2(sh.name));if(sh.key==='vocs')['voc','heat'].forEach(function(k){if(figs[k])ch.push(EUSReport.picture(D,figs[k],k==='voc'?'민원 유형별 건수':tr?'역·장소별 불편 지도':'시설별 불편 지도'));});ch.push(grid(sh.cols,r),gap());});
   if(c.vocCopy&&c.vocCopy.length){
     ch.push(H2('붙여 넣은 민원의 유형별 건수'));if(figs.voc&&!(c.orgCopy&&c.orgCopy.vocs))ch.push(EUSReport.picture(D,figs.voc,'민원 유형별 건수'));
     ch.push(grid(['민원 유형','건수'],c.vocCopy.map(function(x){return [x[0],x[1]<5?'5 미만':String(x[1])];})),gap());}
   if(c.area&&c.area.length){
-    ch.push(H2('관할 지역 인구'),P(c.region+'의 '+c.areaWord+'별 주민등록인구입니다. 전체 '+fmt(c.areaTotal)+'명입니다. 의견을 만들 때 지역의 규모와 성격을 가늠하는 데 썼습니다.'));
+    ch.push(H2(tr?'지역 인구':'관할 지역 인구'),P(c.region+'의 '+c.areaWord+'별 주민등록인구입니다. 전체 '+fmt(c.areaTotal)+'명입니다. 의견을 만들 때 지역의 규모와 성격을 가늠하는 데 썼습니다.'));
     var half=Math.ceil(c.area.length/2),ar=[];for(var ai=0;ai<half;ai++){var L2=c.area[ai],R2=c.area[ai+half];ar.push([L2[0],fmt(L2[1]),R2?R2[0]:'',R2?fmt(R2[1]):'']);}
     ch.push(grid([c.areaWord,'인구(명)',c.areaWord,'인구(명)'],ar),new D.Paragraph({spacing:{before:80,after:160,line:300},children:[run('출처: 행정안전부 「주민등록인구현황」(KOSIS 행정구역(읍면동)별/5세별 주민등록인구), 2025년. 행정구역 이름은 2026년 10월 기준이며, 그 사이 새로 생긴 동 일부는 인구를 추정했습니다.',{size:18,color:'5A6670'})]}));
   }
   ch.push(new D.Paragraph({spacing:{after:160,line:300},children:[run('기관 현황은 베타 버전의 보고서에 넣지 않았습니다. ver 2.0에서 공개 자료를 반영할 예정입니다.',{size:19,color:'5A6670'})]}));
   ch.push(H1('3. 분석 결과',true),P('아래 의견은 AI가 세 집단의 입장에서 만들어 낸 것입니다. 민원으로는 잘 드러나지 않는 의견도 함께 담았고, 비율이나 순위는 매기지 않았습니다.'),
-    H2('3.1 이용 고객'),opinions('cust'),H2('3.2 잠재 고객',true),opinions('pot'),H2('3.3 일반 주민',true),opinions('res'));
-  if(rep.conflicts.length)ch.push(H2('3.4 집단 사이에 엇갈리는 지점',true),table([2500,6526],[[head('쟁점',2500),head('엇갈리는 내용',6526)]].concat(rep.conflicts.map(function(x){return [cell(x.issue,2500,{fill:SOFT,bold:true}),cell(x.detail,6526)];}))),gap());
-  if(rep.meet.length)ch.push(H2('3.5 실제로 만나 확인할 집단과 질문',!rep.conflicts.length),table([3300,5726],[[head('만날 집단',3300),head('물어볼 것',5726)]].concat(rep.meet.map(function(x){return [cell(x.group,3300),cell(x.question,5726)];}))),gap());
-  var act=[];[['cust','이용 고객: 반영할 사항'],['pot','잠재 고객: 고객 확보 방안']].forEach(function(p){(rep.actions[p[0]]||[]).forEach(function(x){act.push([cell(p[1],2300,{fill:SOFT,bold:true}),cell(x.need,3226),cell(x.action,3500)]);});});
-  if(act.length)ch.push(H2('3.6 반영할 사항과 고객 확보 방안'),table([2300,3226,3500],[[head('구분',2300),head('니즈',3226),head('검토할 방안',3500)]].concat(act)),gap());
+    H2('3.1 '+G3[0].name),opinions('cust'),H2('3.2 '+G3[1].name,true),opinions('pot'),H2('3.3 '+G3[2].name,true),opinions('res'));
+  if(rep.conflicts.length)ch.push(H2(nConf+' 집단 사이에 엇갈리는 지점',true),table([2500,6526],[[head('쟁점',2500),head('엇갈리는 내용',6526)]].concat(rep.conflicts.map(function(x){return [cell(x.issue,2500,{fill:SOFT,bold:true}),cell(x.detail,6526)];}))),gap());
+  if(rep.meet.length)ch.push(H2(nMeet+' 실제로 만나 확인할 집단과 질문',!rep.conflicts.length),table([3300,5726],[[head('만날 집단',3300),head('물어볼 것',5726)]].concat(rep.meet.map(function(x){return [cell(x.group,3300),cell(x.question,5726)];}))),gap());
+  var act=[];[['cust',G3[0].name+': 반영할 사항'],['pot',G3[1].name+(tr?': 승객 확보 방안':': 고객 확보 방안')]].forEach(function(p){(rep.actions[p[0]]||[]).forEach(function(x){act.push([cell(p[1],2300,{fill:SOFT,bold:true}),cell(x.need,3226),cell(x.action,3500)]);});});
+  if(act.length)ch.push(H2(nAct+(tr?' 반영할 사항과 승객 확보 방안':' 반영할 사항과 고객 확보 방안')),table([2300,3226,3500],[[head('구분',2300),head('니즈',3226),head('검토할 방안',3500)]].concat(act)),gap());
   ch.push(H1('4. 활용 방법과 한계'),P('이 보고서는 조사를 대신하는 것이 아니라 조사를 좁히는 데 씁니다.',{bold:true,keep:true}),
     bullet('설문 문항을 정할 때 3장의 의견을 후보 문항으로 삼고, 실제로 얼마나 많은 사람이 그렇게 생각하는지는 설문으로 확인합니다.'),
-    bullet('간담회와 면담 대상은 3.5의 집단에서 먼저 고릅니다.'),
-    bullet('제도를 바꾸기 전에 3.4의 쟁점별로 어느 집단이 불리해지는지 미리 점검합니다.'),gap(),
+    bullet(nMeet?'간담회와 면담 대상은 '+nMeet+'의 집단에서 먼저 고릅니다.':'간담회와 면담 대상은 3장의 "말할 법한 사람"에서 먼저 고릅니다.'),
+    bullet(nConf?'제도를 바꾸기 전에 '+nConf+'의 쟁점별로 어느 집단이 불리해지는지 미리 점검합니다.':'서비스를 바꾸기 전에 3장의 집단별 의견을 견주어 어느 집단이 불리해지는지 미리 점검합니다.'),gap(),
     P('한계는 다음과 같습니다.',{bold:true,keep:true}),
-    bullet('3장은 AI가 만든 내용이며, 고객과 주민을 실제로 조사한 결과가 아닙니다.'),
+    bullet('3장은 AI가 만든 내용이며, '+WHO+' 실제로 조사한 결과가 아닙니다.'),
     bullet('의견의 많고 적음을 알 수 없습니다. 비율과 순위는 실제 조사로만 확인할 수 있습니다.'),
     bullet('기관이 넣은 자료의 범위 안에서만 기관의 사정을 반영했습니다. 넣지 않은 시설과 항목은 일반적인 특성으로 썼습니다.'),
     bullet('같은 자료로 다시 만들면 의견의 표현과 구성이 달라질 수 있습니다.'));
@@ -1227,7 +1298,7 @@ $('btn-report').addEventListener('click',function(){
 
 /* ---------- 실행 ---------- */
 function context(){
-  var c=context0();c.kind=state.kind;if(state.kind==='tour'){c.main='';c.cats='';}
+  var c=context0();c.kind=state.kind;if(state.kind!=='fac'){c.main='';c.cats='';}
   c.ask={kind:state.kind,unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',fac:state.fac,facText:state.fac==='custom'?S($('fac-custom').value,30):'',change:c.change,code:code,consent:$('agree').checked,sheets:orgData||{},voc:vocLines||[]};
   return c;
 }
@@ -1244,7 +1315,7 @@ function run(){
   $('st-line').textContent=GROUPS.map(function(x){return x.name;}).join(', ')+'을 연령대별로 나눠 뽑고 있습니다.';
   var llmP=askLLM(c);
   animate(llmP).then(function(){return llmP;}).then(function(d){
-    setStep(4);render(c,d||(c.kind==='tour'?FALLBACK_TOUR:FALLBACK),!!d);$('st-line').textContent=d?'정리를 마쳤습니다. 다시 누르면 새로 추출합니다.':whyText()+' 결과를 만들지 못했습니다. 아래는 미리 넣어 둔 예시입니다.';
+    setStep(4);render(c,d||KIND[c.kind].FB,!!d);$('st-line').textContent=d?'정리를 마쳤습니다. 다시 누르면 새로 추출합니다.':whyText()+' 결과를 만들지 못했습니다. 아래는 미리 넣어 둔 예시입니다.';
     running=false;btn.disabled=false;btn.textContent='다시 시작하기';syncPick();
     if(!d)$('go-hint').textContent=whyText()+' 결과를 만들지 못했습니다. 넣은 자료는 '+(receipt?'저장되어 있습니다.':'저장하지 않았습니다.')+(why==='reject'?' 실제 민원 내용을 넣어 주세요.':'');
     var res=$('result');if(res.scrollIntoView)res.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});

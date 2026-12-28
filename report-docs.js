@@ -63,7 +63,7 @@ function vocFig(c,what){
   a=a.slice(0,7);if(a.length<2||a[0][1]<5)return null; // 모두 5건 미만이면 막대로 견줄 것이 없다
   return hbars(what+' 유형별 건수',small(a),'건',null,note);
 }
-function facFigs(c){var v=arr((c.orgCopy||{}).vocs);return {voc:vocFig(c,'민원'),heat:heat('시설별 불편 지도 (민원 건수)',v)};}
+function facFigs(c){var v=arr((c.orgCopy||{}).vocs);return {voc:vocFig(c,'민원'),heat:heat((c.kind==='tr'?'역·장소별':'시설별')+' 불편 지도 (민원 건수)',v)};}
 
 function pct(vals){var t=0,any=false;vals.forEach(function(v){if(v!=null){t+=v;any=true;}});return any&&t<=1.05?vals.map(function(v){return v==null?null:v*100;}):vals;} // 엑셀의 % 서식은 0.38처럼 읽힌다
 var TREND=[['방문자 수','는','만 명'],['숙박방문자 비율','은','%'],['평균 체류시간','은','시간'],['관광소비','는','억 원']];
