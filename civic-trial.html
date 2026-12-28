@@ -225,7 +225,7 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
   <div class="data" id="data-box">
     <h3>우리 지역의 자료 넣기<span class="opt">선택</span></h3>
     <p class="more">입력 자료가 많을수록 더 풍부하고 정확한 답변을 받을 수 있습니다.</p>
-    <p class="guide">넣지 않아도 시작할 수 있습니다. 넣으면 AI가 그 내용을 먼저 살펴 의견에 반영합니다. 한 줄에 한 건씩, 칸마다 100건, 한 건에 200자까지 읽습니다. 고른 지역과 안건에 관련된 자료일수록 좋습니다.</p>
+    <p class="guide">넣지 않아도 시작할 수 있습니다. 넣으면 AI가 그 내용을 먼저 살펴 의견에 반영합니다. 한 줄에 한 건씩, 칸마다 5,000건, 한 건에 200자까지 넣을 수 있습니다. 300건이 넘으면 AI는 300건을 고르게 골라 읽습니다. 고른 지역과 안건에 관련된 자료일수록 좋습니다.</p>
     <div class="src">
       <div class="src-head"><label for="d-voc">민원 내용</label><label class="ghost" id="l-voc" tabindex="0">파일에서 불러오기<input type="file" id="f-voc" accept=".xlsx,.xls,.csv,.txt" aria-label="민원 내용 파일" hidden></label></div>
       <textarea id="d-voc" rows="3" placeholder="예)&#10;출근 시간에 버스가 만차라 그냥 지나갑니다.&#10;정류장에 그늘이 없어 여름에 기다리기 힘듭니다."></textarea>
@@ -941,7 +941,7 @@ input:'안건을 적지 않았거나 읽을 수 없어서',
 reject:'적은 내용이 지자체의 계획이나 사업으로 보기 어려워서',
 slow:'AI의 답이 늦어져서',
 fail:'AI와 연결이 잠시 원활하지 않아서'};
-var receipt=null,why='',why0='',live={v:[]};
+var receipt=null,ticket='',why='',why0='',live={v:[]};
 /* 한 줄에 하나씩 온 목소리: [구역 · 특성] 한 문장 */
 function readVoices(t){var seen={},out=[];t.split('\n').forEach(function(l){var m=/^[\s\-*\d.)]*(\[[^\]]{1,50}\])\s*(.{4,})$/.exec(l);if(!m)return;var v=S(m[1]+' '+m[2].replace(/^["“]|["”]\s*$/g,''),160);if(seen[v]||out.length>=110)return;seen[v]=1;out.push(v);});return out;}
 /* 중계 서버가 흘려보내는 답(SSE)을 끝까지 모은다. 의견 정리와 목소리가 섞여 온다 */
@@ -953,7 +953,7 @@ function readStream(res,beat){
     else if(d.type==='message_delta'&&d.delta)stop=d.delta.stop_reason||stop;
     else if(d.type==='voices'){vtext+=d.text;if(d.text.indexOf('\n')>=0)live.v=readVoices(vtext.slice(0,vtext.lastIndexOf('\n')));}
     else if(d.type==='message_stop')done=true;
-    else if(d.type==='receipt')receipt=d.id;
+    else if(d.type==='receipt'){receipt=d.id;ticket=d.ticket||'';}
     else if(d.type==='error')bad=true;});}
   return rd.read().then(function next(r){
     if(r.done){take(buf);return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn'};}
@@ -964,9 +964,9 @@ function readStream(res,beat){
   });
 }
 function whyText(){return (WHY[why]||WHY.fail)+(why==='fail'&&why0?' (확인용 코드: '+why0+')':'');}
-function askLLM(c){return ask('/run',c.ask,function(d){return norm(d,isIdea(c),c.subs2);},true);}
-function ask(path,body,shape,voiced){
-  why='';why0='';receipt=null;
+function askLLM(c){return ask('/run',c.ask,function(d){return norm(d,isIdea(c),c.subs2);},true,c.data);}
+function ask(path,body,shape,voiced,all){
+  why='';why0='';receipt=null;ticket='';
   if(!RELAY){why='off';return Promise.resolve(null);}
   var ac=new AbortController(),late=false,timer=0,hard=setTimeout(stop,300000);
   function stop(){late=true;ac.abort();}
@@ -976,6 +976,7 @@ function ask(path,body,shape,voiced){
     if(!res.ok)return res.json().catch(function(){return {};}).then(function(e){why=Object.prototype.hasOwnProperty.call(WHY,e.error)?e.error:'fail';why0=e.error||String(res.status);return null;});
     return readStream(res,beat).then(function(r){
       var d=r.ok?parse(r.text):null;if(d&&d.reject===true){why='reject';return null;}
+      if(receipt&&ticket&&all)sendRest(receipt,ticket,body.data||{},all);
       var o=shape(d);if(!o){why='fail';why0='answer';}else if(voiced)o.voices=r.voices;return o;});
   }).catch(function(){why=late?'slow':'fail';why0=late?'':'network';return null;}).then(function(o){clearTimeout(timer);clearTimeout(hard);return o;});
 }
@@ -1087,7 +1088,7 @@ $('btn-report').addEventListener('click',function(){
   var c=lastRun.c,d=lastRun.data,b=this,n=shortRegion(c.ask);repBusy=true;syncPick();b.disabled=true;b.textContent='리포트를 만드는 중…';
   $('report-note').textContent='리포트를 만들고 있습니다. 1~2분쯤 걸립니다.';
   loadDocx().then(function(D){
-    return ask('/report',Object.assign({},c.ask,{seen:seenOf(d)}),EUSReport.normCivic).then(function(rep){
+    return ask('/report',Object.assign({},c.ask,{seen:seenOf(d)}),EUSReport.normCivic,false,c.data).then(function(rep){
       if(!rep)return whyText()+' 리포트를 만들지 못했습니다.';
       return EUSReport.civic(D,c,rep,{title:reportTitle(c.ask),people:peopleOf(n),must:mustOf(d),voices:d.voices.length?d.voices:d.areas.filter(function(x){return x.voice;}).map(function(x){return '['+x.name+'] '+x.voice;}),data:c.data?dataSummary(c.data):'',model:'생성형 AI(LLM)'})
         .then(function(r){return D.Packer.toBlob(r.doc).then(function(blob){download(r.name,blob);return '리포트를 내려받았습니다. 다시 누르면 새로 만듭니다.';});});
@@ -1114,12 +1115,37 @@ function maskLine(t){
   t=t.replace(/([가-힣]{2,4})\s?(씨|님)(?=$|[^가-힣]|[가는은이를을의에께도와과만])/g,function(m,a,b){for(var i=0;i<STOP.length;i++)if(a.indexOf(STOP[i])>=0)return m;n++;return '[이름] '+b;});
   return {text:t,n:n};
 }
-var SRC={voc:'민원 내용',budget:'주민참여예산',etc:'그 밖의 자료'},SKEYS=['voc','budget','etc'],MAXL=100;
-var PCOL=/(^|\s)(이름|성명|성함)$|신청인|신청자|작성자|제안자|민원인|연락처|전화|휴대|핸드폰|메일|주소|생년|주민등록/;
+var SRC={voc:'민원 내용',budget:'주민참여예산',etc:'그 밖의 자료'},SKEYS=['voc','budget','etc'],MAXL=5000,READL=300,PARTL=500; // 한 칸의 최대 건수, AI가 읽는 최대 건수(세 칸 합계), 나머지를 한 번에 보내는 건수. 서버와 같게
+var KCOL=/내용|의견|요지|제목|건의|제안|요구/,PCOL=/(^|\s)(이름|성명|성함)$|신청인|신청자|작성자|제안자|민원인|연락처|전화|휴대|핸드폰|메일|주소|생년|주민등록/;
 function dataText(){return SKEYS.some(function(k){return $('d-'+k).value.trim();});}
 function dataLines(k){var seen={};return $('d-'+k).value.split(/\n+/).map(function(x){return maskLine(S(x,200)).text;}).filter(function(x){if(x.length<6||seen[x])return false;return seen[x]=true;}).slice(0,MAXL);}
 function dataAsk(){var o={},any=false;SKEYS.forEach(function(k){var l=dataLines(k);if(l.length){o[k]=l;any=true;}});return any?o:null;}
-function dataSummary(d){return SKEYS.filter(function(k){return d[k];}).map(function(k){return SRC[k]+' '+d[k].length+'건';}).join(' · ');}
+function dataSummary(d){var n=0,t=SKEYS.filter(function(k){return d[k];}).map(function(k){n+=d[k].length;return SRC[k]+' '+d[k].length.toLocaleString('ko-KR')+'건';}).join(' · ');return t+(n>READL?' (AI는 이 가운데 '+READL+'건을 고르게 골라 읽음)':'');}
+function dataRead(d){if(!d)return undefined;var ks=SKEYS.filter(function(k){return d[k];}),g=shares(ks.map(function(k){return d[k].length;}),READL),o={};ks.forEach(function(k,i){o[k]=spread(d[k],g[i]);});return o;}
+function dataTotals(d){if(!d)return undefined;var o={};SKEYS.forEach(function(k){if(d[k])o[k]=d[k].length;});return o;}
+/* AI가 읽을 자료 고르기: 묶음(유형이나 칸)마다 고르게 자리를 나누고, 묶음 안에서는 처음부터 끝까지 같은 간격으로 고른다. 같은 자료면 늘 같은 줄을 고른다 */
+function shares(sizes,n){var got=sizes.map(function(){return 0;}),left=n,moved=true;while(left>0&&moved){moved=false;for(var i=0;i<sizes.length&&left>0;i++)if(got[i]<sizes[i]){got[i]++;left--;moved=true;}}return got;}
+function spread(list,k){if(k>=list.length)return list.slice();var out=[];for(var i=0;i<k;i++)out.push(list[Math.floor(i*list.length/k)]);return out;}
+/* 결과가 나와 접수번호를 받으면, AI가 읽지 않은 나머지 자료를 500건씩 나눠 서버에 저장한다. 이미 저장한 줄은 다시 보내지 않는다 */
+var sentLines={},restAt='',sendQ=Promise.resolve();
+function putPart(ticket,box,lines,tries){
+  return fetch(RELAY+'/more',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ticket:ticket,box:box,lines:lines})}).then(function(res){if(!res.ok){var e=new Error('more');e.stop=res.status<500;throw e;}})
+    .catch(function(e){if(e.stop||tries<=1)throw e;return new Promise(function(r){setTimeout(r,2000);}).then(function(){return putPart(ticket,box,lines,tries-1);});});
+}
+function sendRest(id,ticket,read,all){
+  sendQ=sendQ.then(function(){
+    Object.keys(read).forEach(function(k){read[k].forEach(function(x){sentLines[k+'|'+x]=1;});});
+    var parts=[],total=0,done=0,told=savedNote(id);
+    Object.keys(all).forEach(function(k){var l=all[k].filter(function(x){return !sentLines[k+'|'+x];});total+=l.length;for(var i=0;i<l.length;i+=PARTL)parts.push([k,l.slice(i,i+PARTL)]);});
+    if(!parts.length){$('data-note').textContent=told+(restAt&&restAt!==id?' 앞에서 저장한 나머지 자료는 '+restAt+'에 있습니다.':'');return;}
+    function tell(){$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건을 저장하고 있습니다('+done.toLocaleString('ko-KR')+'건 완료). 끝날 때까지 화면을 닫지 말아 주세요.';}
+    tell();
+    return parts.reduce(function(p,x){return p.then(function(){return putPart(ticket,x[0],x[1],3);}).then(function(){x[1].forEach(function(l){sentLines[x[0]+'|'+l]=1;});done+=x[1].length;tell();});},Promise.resolve())
+      .then(function(){restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건도 모두 저장했습니다.';},
+        function(){if(done)restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.';});
+  });
+}
+function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.';}
 function dataReset(){$('btn-clear').hidden=!dataText();}
 function maskAll(){
   if(!dataText()){$('data-note').textContent='넣은 자료가 없습니다. 자료 없이도 시작할 수 있습니다.';dataReset();return false;}
@@ -1127,16 +1153,19 @@ function maskAll(){
   SKEYS.forEach(function(k){var l=$('d-'+k).value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);if(l.length>MAXL)over+=l.length-MAXL;
     $('d-'+k).value=l.slice(0,MAXL).map(function(x){if(x.length>200)long++;var m=maskLine(x);n+=m.n;return S(m.text,200);}).join('\n');});
   $('btn-clear').hidden=false;
-  $('data-note').textContent=n+'곳을 가렸습니다.'+(over?' 칸마다 100건까지만 읽어 '+over+'건은 뺐습니다.':'')+(long?' 200자가 넘는 '+long+'건은 뒤를 잘랐습니다.':'');
+  $('data-note').textContent=n+'곳을 가렸습니다.'+(over?' 칸마다 5,000건까지만 넣을 수 있어 '+over.toLocaleString('ko-KR')+'건은 뺐습니다.':'')+(long?' 200자가 넘는 '+long+'건은 뒤를 잘랐습니다.':'');
   return true;
 }
+/* 제목 줄 찾기: 위에 문서 제목 같은 줄이 있을 수 있어 앞의 10줄에서 찾는다 */
+function headAt(rows){function ok(r){return r.filter(Boolean).length>=2&&r.every(function(x){return x.length<=20&&!/\d/.test(x);});}
+  for(var i=0;i<rows.length&&i<10;i++)if(ok(rows[i])&&rows[i].some(function(x){return PCOL.test(x)||KCOL.test(x);}))return i;return ok(rows[0])?0:-1;}
 function rowsToLines(rows){ // 표의 첫 줄이 제목이면 "제목: 값"으로 잇고, 개인정보로 보이는 열은 뺀다
   rows=rows.map(function(r){return r.map(function(v){return S(String(v==null?'':v),200);});}).filter(function(r){return r.join('');});
   if(!rows.length)return {lines:[],cut:[]};
-  var h=rows[0],w=h.filter(Boolean).length,head=w>=2&&h.every(function(x){return x.length<=20&&!/\d/.test(x);}),cut=[];
-  if(!head)return {lines:rows.map(function(r){return r.filter(Boolean).join(', ');}),cut:cut};
+  var at=headAt(rows),h=rows[at],cut=[];
+  if(at<0)return {lines:rows.map(function(r){return r.filter(Boolean).join(', ');}),cut:cut};
   h.forEach(function(x){if(PCOL.test(x))cut.push(x);});
-  return {lines:rows.slice(1).map(function(r){return r.map(function(v,i){return v&&!PCOL.test(h[i]||'')?(h[i]?h[i]+': ':'')+v:'';}).filter(Boolean).join(', ');}).filter(Boolean),cut:cut};
+  return {lines:rows.slice(at+1).map(function(r){return r.map(function(v,i){return v&&!PCOL.test(h[i]||'')?(h[i]?h[i]+': ':'')+v:'';}).filter(Boolean).join(', ');}).filter(Boolean),cut:cut};
 }
 function decode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){return new TextDecoder('euc-kr').decode(buf);}}
 function readFile(k,f){
@@ -1151,7 +1180,7 @@ function readFile(k,f){
     if(running)return;
     if(!out.lines.length){note('파일에서 읽을 내용을 찾지 못했습니다.');return;}
     var t=$('d-'+k);t.value=(t.value.trim()?t.value.trim()+'\n':'')+out.lines.join('\n');maskAll();
-    note(SRC[k]+' '+out.lines.length+'건을 읽었습니다.'+(out.cut.length?' 개인정보로 보이는 열('+out.cut.join(', ')+')은 뺐습니다.':'')+' '+$('data-note').textContent);
+    note(SRC[k]+' '+out.lines.length.toLocaleString('ko-KR')+'건을 읽었습니다.'+(out.cut.length?' 개인정보로 보이는 열('+out.cut.join(', ')+')은 뺐습니다.':'')+' '+$('data-note').textContent);
   }).catch(function(){note('파일을 읽지 못했습니다. xlsx, csv, txt 형식인지 확인해 주세요.');});
 }
 SKEYS.forEach(function(k){
@@ -1165,11 +1194,11 @@ function lockData(){SKEYS.forEach(function(k){$('d-'+k).disabled=running;$('f-'+
 
 /* ---------- 실행 ---------- */
 function context(){
-  var now=new Date(),s=sidoOf(state.sido);
+  var now=new Date(),s=sidoOf(state.sido),data=dataAsk();
   var nowText=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
-  return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:dataAsk(),ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataAsk()||undefined,code:code,consent:$('agree').checked}};
+  return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:data,ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataRead(data),totals:dataTotals(data),code:code,consent:$('agree').checked}};
 }
-function savedText(){return receipt===null?'':receipt?' 넣은 자료를 저장했습니다. 접수번호는 '+receipt+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.':' 넣은 자료는 저장하지 못했습니다.';}
+function savedText(){return receipt===null?'':receipt?' '+savedNote(receipt):' 넣은 자료는 저장하지 못했습니다.';}
 function run(){
   if(running||repBusy)return;
   if(state.agenda==='custom'&&!S($('ag-custom').value,30)){$('go-hint').className='hint warn';$('go-hint').textContent='점검할 안건을 적어 주세요.';$('ag-custom').focus();return;}
