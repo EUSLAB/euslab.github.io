@@ -1014,7 +1014,7 @@ function splitTerms(t){var out=[];String(t||'').split(/[,，、\/·\n]|\s및\s/)
 function normExtra(v){return (Array.isArray(v)?v:[]).map(function(x){x=x||{};return {t:S(x.t,90),d:S(x.d,240),who:S(x.who,50),ask:S(x.ask,160)};}).filter(function(x){return x.t;}).slice(0,6);}
 function drawExtra(list,names){
   var ul=$('extra-list');ul.textContent='';$('sec-extra').hidden=!!list&&!list.length;
-  $('extra-note').textContent=list?'위 결과에서 빠져 있던 의견을 더 찾았습니다. 노인, 장애인, 외국인처럼 목소리가 작은 주민의 의견을 함께 담았습니다.':'위 결과에 빠진 의견이 있는지 다시 살펴보고 있습니다.';
+  $('extra-note').textContent=list?'위 결과에서 빠져 있던 의견을 더 찾았습니다. 의견을 내기 어려운 주민 가운데 관련이 깊은 경우를 먼저 살폈습니다.':'위 결과에 빠진 의견이 있는지 다시 살펴보고 있습니다.';
   (list||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.t));if(x.d)li.appendChild(el('p','d',x.d));if(x.ask){var q=el('p','d');q.appendChild(el('b',null,'확인할 질문: '));q.appendChild(document.createTextNode(x.ask));li.appendChild(q);}if(x.who){var tg=el('div','tags');tg.appendChild(el('span',null,x.who));li.appendChild(tg);}ul.appendChild(li);});
   if(names)markNames([ul],names);
 }
