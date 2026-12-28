@@ -102,6 +102,7 @@ textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border-radius:1
 #voc-out{display:flex;flex-direction:column;gap:8px}
 #voc-out[hidden]{display:none}
 .voc-prev{max-height:150px;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:.85rem;display:flex;flex-direction:column;gap:6px}
+.nudge{margin:0;padding:10px 12px;border-radius:10px;border:2px solid #C2410C;background:#FFF4ED;color:#9A3412;font-size:.95rem;font-weight:700;scroll-margin-top:90px}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;font-weight:700}
 .chk input{margin-top:4px;accent-color:var(--accent)}
 .more{margin:0;padding:10px 14px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:.93rem;font-weight:800}
@@ -874,7 +875,12 @@ function lacking(){
   if($('voc-out').hidden&&$('voc-text').value.trim())return '붙여 넣은 내용에서 "개인정보 가리기"를 눌러 주세요.';
   return '민원·VOC를 5건 이상 붙여 넣거나, 엑셀 양식의 "민원 유형"을 3줄 이상 채워 올려 주세요.';
 }
-function gateGo(){var w=lacking();$('btn-go').disabled=running||!!repBusy||!!w;if(!running)$('go-hint').textContent=w||'시작할 수 있습니다. 정리하는 데 1~3분쯤 걸립니다.'+(lab?' 기관 코드에서는':'')+' 결과가 나오면 넣은 자료가 저장됩니다.';}
+/* 시작하기를 눌렀는데 빠진 것이 있으면, 그 자리로 옮겨 가 바로 위에 무엇이 남았는지 적는다 */
+var nudgeEl=null;
+function nudge(at,t){unnudge();nudgeEl=el('p','nudge',t);nudgeEl.setAttribute('role','alert');at.parentNode.insertBefore(nudgeEl,at);nudgeEl.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
+function unnudge(){if(nudgeEl)nudgeEl.remove();nudgeEl=null;}
+var nudgeFor='';
+function gateGo(){var w=lacking();$('btn-go').disabled=running||!!repBusy||!RELAY;if(w!==nudgeFor)unnudge();if(!running)$('go-hint').textContent=w||'시작할 수 있습니다. 정리하는 데 1~3분쯤 걸립니다.'+(lab?' 기관 코드에서는':'')+' 결과가 나오면 넣은 자료가 저장됩니다.';}
 function showData(){
   var ul=$('data-sum');ul.textContent='';
   if(orgData){
@@ -1468,9 +1474,18 @@ function context0(){
   var nowText=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
   return {orgCopy:orgData?JSON.parse(JSON.stringify(orgData)):null,vocCopy:vocCounts?JSON.parse(JSON.stringify(vocCounts)):null,hasVoc:true,dataSummary:dataSummary(),main:(orgInfo()||{}).m||'',cats:(function(){var i=orgInfo();if(!i)return '';return FACS.filter(function(f){return i.c.split(',').indexOf(f.id)>=0;}).map(function(f){return f.name;}).join(', ');})(),area:areaRows(),areaWord:areaWord(),areaTotal:sumA(areaRows().map(function(x){return x[1];})),org:orgName(),region:regionName(),unitLabel:state.unit==='sido'?'광역':'기초',fac:facInfo(),change:S($('change').value,60),n:state.n,nowText:nowText,ran:true};
 }
+function showLack(w){
+  if(!RELAY)return;
+  if(state.fac==='custom'&&!S($('fac-custom').value,30)){nudgeFor=w;nudge($('fac-custom'),w);return;}
+  if(!$('agree').checked){nudgeFor=w;nudge($('agree').parentNode,'여기에 체크해 주세요.');return;}
+  if($('voc-out').hidden&&$('voc-text').value.trim()){
+    $('btn-mask').click();w=lacking();nudgeFor=w;
+    nudge($('voc-out'),w||'개인정보를 가렸습니다. 아래 내용을 확인하고 시작하기를 한 번 더 눌러 주세요.');return;}
+  nudgeFor=w;nudge($('voc-out').hidden?$('voc-text'):$('voc-out'),w);
+}
 function run(){
   if(recount)recountNow();
-  if(running||repBusy||lacking())return;running=true;var btn=$('btn-go');btn.disabled=true;$('go-hint').textContent='정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.';btn.textContent='의견을 모으는 중…';syncPick();
+  if(running||repBusy)return;var w=lacking();if(w){showLack(w);return;}unnudge();running=true;var btn=$('btn-go');btn.disabled=true;$('go-hint').textContent='정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.';btn.textContent='의견을 모으는 중…';syncPick();
   updateReport();
   var c=context();
   $('stage-title').textContent=stageTitle();
