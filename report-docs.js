@@ -195,7 +195,8 @@ function kit(D,AC,SOFT,LINE){
   };
   return k;
 }
-var HEADER='AI 시뮬레이션 보고서 · 실제 조사 결과가 아님';
+/* 보고서 맨 앞에 한 번만 넣는 안내. 두 시작 화면의 안내 문구와 같게 */
+var NOTE1='AI 시뮬레이션 예시이며 실제 조사가 아닙니다.',NOTE2='시스템 분석 결과가 여론조사, 설문조사를 대체하지는 못합니다. 본 분석은 어떤 집단에게 무엇을 물어야 할지와 놓치기 쉬운 소외계층의 쟁점을 미리 파악해 줌으로써, 정확한 의견 청취 설계뿐만 아니라 실제 계획과 사업 운영 전반의 실효성을 높이는 데 기여합니다.';
 
 /* ---------- 관광공사: 지역 관광활성화 AI 진단보고서 ---------- */
 /* 답의 형식은 서버의 관광 보고서 형식과 같다 */
@@ -226,7 +227,7 @@ function tour(D,c,rep,model,must,extra){
     function groups(a){return a.filter(function(x){return x[1].length;});}
     add(new D.Paragraph({spacing:{before:1800,after:200},children:[k.run('AI 페르소나 인사이트 : B2C (베타)',{size:24,color:'1F6F8B',bold:true})]}),
       new D.Paragraph({spacing:{after:160},children:[k.run(c.org,{size:36,bold:true,color:'1F6F8B'})]}),k.rule('지역 관광활성화 AI 진단보고서',{size:50,bold:true,after:600}),
-      k.box('AI 시뮬레이션 보고서입니다',['의견은 AI 페르소나가 만들었고, 수치는 공사가 넣은 자료에서만 가져왔습니다.','관광객과 주민을 실제로 조사한 결과가 아니며, 찬반 비율이나 만족도 같은 여론 수치는 담지 않았습니다.','의견이 얼마나 많은지는 나타내지 않으므로, 7장의 질문으로 현장에서 확인하도록 구성했습니다.','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 포함하지 않았습니다.']),
+      k.box(NOTE1,[NOTE2,'수치는 공사가 넣은 자료에서만 가져왔습니다.','개인정보, 기관의 민감 정보, 보안상 문제가 될 수 있는 정보는 분석하지 않았고 포함하지 않았습니다.']),
       P('점검 분야: '+c.fac.name,{before:600,size:20,color:gray,after:60}),c.change?P('검토 중인 변경안: '+c.change,{size:20,color:gray,after:60}):null,
       P('의견을 나눈 집단: 당일 관광객, 숙박 관광객, 잠재 관광객, 지역 주민',{size:20,color:gray,after:60}),P('반영한 기관 자료: '+(c.dataSummary||'없음'),{size:20,color:gray,after:60}),P('작성 일시: '+c.nowText+' · 사용 모델: '+model,{size:20,color:gray}));
     // 요약
@@ -260,9 +261,9 @@ function tour(D,c,rep,model,must,extra){
     add(H1('6. 실행 과제',true),rep.tasklead?k.lead(rep.tasklead):null,fig('map','과제 지도'),k.table([600,2726,1100,1000,1500,2100],['번호','과제','근거','시기','맡을 곳','함께 살필 점'],rep.tasks.map(function(t,i){return [i+1,t.task,t.basis,WHEN[t.when],t.who,t.care];}),{size:18,center:[0,3]}));
     add(H1('7. 현장에서 확인할 질문',true),k.lead('과제를 정하기 전에 아래 집단을 만나 의견이 실제로 그러한지 확인합니다.'),k.table([2900,4726,1400],['만날 집단','물어볼 것','관련 과제'],rep.meet,{center:[2]}));
     if(arr(extra).length)add(H2('놓치기 쉬운 의견'),P('위 결과에서 빠져 있던 의견을 더 찾았습니다.'),k.table([3526,2000,3500],['의견','말할 법한 사람','확인할 질문'],extra.map(function(x){return [x.t,x.who,x.ask];})));
-    if(arr(must).length)add(H2('직접 확인이 필요한 의견'),P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([1700,4326,3000],['집단','의견','말할 법한 사람'],must));
+    if(arr(must).length)add(H2('직접 확인이 필요한 의견'),P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([1700,4326,3000],['집단','의견','말할 법한 사람'],must));
     add(H2('활용 방법'),k.bul('사업계획을 세울 때 6장의 과제를 후보로 놓고 예산과 시기를 정합니다.'),k.bul('만족도 조사를 할 때 2장부터 5장의 의견을 문항 후보로 씁니다.'),k.bul('같은 양식으로 해마다 만들면 VOC와 통계가 어떻게 달라졌는지 비교할 수 있습니다.'));
-    return {doc:k.doc('AI 페르소나 인사이트 : B2C (베타)',title,HEADER,{top:1440,bottom:1300,left:1440,right:1440},ch),name:title+'.docx'};
+    return {doc:k.doc('AI 페르소나 인사이트 : B2C (베타)',title,'AI 페르소나 인사이트 : B2C',{top:1440,bottom:1300,left:1440,right:1440},ch),name:title+'.docx'};
   });
 }
 
@@ -301,7 +302,7 @@ function civic(D,c,rep,o){
     function lead(t){return t?k.lead(t):null;}
     add(new D.Paragraph({spacing:{after:60},children:[k.run('AI 페르소나 인사이트 : Civic (베타)',{size:22,color:'17705F',bold:true})]}),new D.Paragraph({spacing:{after:80},children:[k.run(o.title,{size:48,bold:true})]}),
       k.rule(c.region+' · 안건: '+c.agenda.name+' · 추진 단계: '+c.stage.name,{size:21,color:gray,after:200}),
-      k.box(W+'의 반응을 미리 예측한 리포트입니다',['AI 페르소나의 의견을 정리한 것으로, 실제 '+W+'을 조사한 결과가 아닙니다. 찬반 비율은 담지 않았습니다.',c.gist?'안건의 요지: '+c.gist:mode==='idea'?'계획안이 정해지기 전이어서, 지금의 불편과 바람을 중심으로 예측했습니다.':'','넣은 자료: '+(o.data||'없음')+' · 작성 일시: '+c.nowText+' · 사용 모델: '+o.model].filter(Boolean)),
+      k.box(NOTE1,[NOTE2,c.gist?'안건의 요지: '+c.gist:mode==='idea'?'계획안이 정해지기 전이어서, 지금의 불편과 바람을 중심으로 예측했습니다.':'','넣은 자료: '+(o.data||'없음')+' · 작성 일시: '+c.nowText+' · 사용 모델: '+o.model].filter(Boolean)),
       H1('1. 한눈에 보기'),lead(rep.lead),k.table([4513,4513],['예상되는 핵심 반응','먼저 준비할 일'],rep.core,plain));
     var rows=[];rep.expect.items.forEach(function(g){g[1].forEach(function(t){rows.push([g[0],t.t,t.who]);});});
     add(H1('2. 예상되는 반응',true),lead(rep.expect.lead),fig('areas','구역별로 다르게 나타날 반응'),k.table([1300,4326,3400],['구분','예상되는 반응','말할 법한 '+W],rows,sz));
@@ -313,8 +314,8 @@ function civic(D,c,rep,o){
     if(rep.care.words.length)add(H2('피해야 할 표현과 바꿔 쓸 표현'),k.table([2700,3126,3200],['피해야 할 표현',W+'이 읽는 뜻','바꿔 쓸 표현'],rep.care.words,plain));
     add(H1('7. 의견청취 준비'),lead(rep.meet.lead),k.table([600,3000,5426],['순서','먼저 만날 집단','물어볼 질문'],rep.meet.items.map(function(x,i){return [i+1,x[0],x[1]];}),{size:19,center:[0]}));
     if(arr(o.extra).length)add(H2('놓치기 쉬운 의견'),k.P('위 결과에서 빠져 있던 의견을 더 찾았습니다.'),k.table([3526,2000,3500],['의견','말할 법한 사람','확인할 질문'],o.extra.map(function(x){return [x.t,x.who,x.ask];}),sz));
-    if(arr(o.must).length)add(H2('직접 확인이 필요한 의견'),k.P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([5526,3500],['의견','겪거나 바라는 사람'],o.must,sz));
-    return {doc:k.doc('AI 페르소나 인사이트 : Civic (베타)',o.title,'AI가 예측한 반응 · 실제 조사 결과가 아님',{top:1250,bottom:1150,left:1440,right:1440},ch),name:o.title+'.docx'};
+    if(arr(o.must).length)add(H2('직접 확인이 필요한 의견'),k.P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([5526,3500],['의견','겪거나 바라는 사람'],o.must,sz));
+    return {doc:k.doc('AI 페르소나 인사이트 : Civic (베타)',o.title,'AI 페르소나 인사이트 : Civic',{top:1250,bottom:1150,left:1440,right:1440},ch),name:o.title+'.docx'};
   });
 }
 var api={normTour:normTour,normCivic:normCivic,tour:tour,civic:civic,facFigs:facFigs,paint:paint,picture:picture,raster:raster};
