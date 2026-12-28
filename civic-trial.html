@@ -355,6 +355,9 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 <section class="card panel"><h3 id="h-needs">주민 니즈</h3><ul class="issue-list" id="needs-list"></ul></section>
 <section class="card panel" id="sec-plan"><h3>계획안에 대한 의견</h3><ul class="issue-list" id="issue-list"></ul></section>
 <section class="card panel" id="sec-misread"><h3>설명자료에서 오해를 부를 부분</h3><ul class="issue-list" id="misread-list"></ul></section>
+<section class="card panel" id="sec-extra" hidden><h3>놓치기 쉬운 의견</h3>
+<p class="hint" id="extra-note" role="status" style="margin-bottom:10px"></p>
+<ul class="issue-list" id="extra-list"></ul></section>
 <style>
 .voice-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:760px){.voice-list{grid-template-columns:1fr 1fr}}
@@ -953,15 +956,20 @@ function readStream(res,beat){
     else if(d.type==='message_delta'&&d.delta)stop=d.delta.stop_reason||stop;
     else if(d.type==='voices'){vtext+=d.text;if(d.text.indexOf('\n')>=0)live.v=readVoices(vtext.slice(0,vtext.lastIndexOf('\n')));}
     else if(d.type==='message_stop')done=true;
+    else if(d.type==='ready')ready=true;
+    else if(d.type==='extra')extra=d.items;
     else if(d.type==='receipt'){receipt=d.id;ticket=d.ticket||'';}
     else if(d.type==='error')bad=true;});}
-  return rd.read().then(function next(r){
-    if(r.done){take(buf);return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn'};}
+  /* ready가 오면 결과를 먼저 돌려주고, 놓치기 쉬운 의견(more)은 뒤에서 마저 읽는다 */
+  var ready=false,extra=[],moreDone,more=new Promise(function(r){moreDone=r;});
+  function result(){return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn',more:ready?more:null};}
+  return new Promise(function(ok,no){rd.read().then(function next(r){
+    if(r.done){take(buf);beat(true);moreDone(extra);ok(result());return;}
     buf+=dec.decode(r.value,{stream:true}).replace(/\r/g,'');
     var i;while((i=buf.indexOf('\n\n'))>=0){take(buf.slice(0,i));buf=buf.slice(i+2);}
-    beat();
+    beat();if(ready)ok(result());
     return rd.read().then(next);
-  });
+  }).catch(function(e){moreDone([]);no(e);});});
 }
 function whyText(){return (WHY[why]||WHY.fail)+(why==='fail'&&why0?' (확인용 코드: '+why0+')':'');}
 function askLLM(c){return ask('/run',c.ask,function(d){return norm(d,isIdea(c),c.subs2);},true,c.data);}
@@ -970,14 +978,14 @@ function ask(path,body,shape,voiced,all){
   if(!RELAY){why='off';return Promise.resolve(null);}
   var ac=new AbortController(),late=false,timer=0,hard=setTimeout(stop,300000);
   function stop(){late=true;ac.abort();}
-  function beat(){clearTimeout(timer);timer=setTimeout(stop,90000);} // 90초 동안 아무 소식이 없거나 5분이 넘으면 그만둔다
+  function beat(end){clearTimeout(timer);if(!end)timer=setTimeout(stop,90000);} // 90초 동안 아무 소식이 없거나 5분이 넘으면 그만둔다
   beat();
   return fetch(RELAY+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal}).then(function(res){
     if(!res.ok)return res.json().catch(function(){return {};}).then(function(e){why=Object.prototype.hasOwnProperty.call(WHY,e.error)?e.error:'fail';why0=e.error||String(res.status);return null;});
     return readStream(res,beat).then(function(r){
       var d=r.ok?parse(r.text):null;if(d&&d.reject===true){why='reject';return null;}
       if(receipt&&ticket&&all)sendRest(receipt,ticket,body.data||{},all);
-      var o=shape(d);if(!o){why='fail';why0='answer';}else if(voiced)o.voices=r.voices;return o;});
+      var o=shape(d);if(!o){why='fail';why0='answer';}else if(voiced){o.voices=r.voices;o.more=r.more;}return o;});
   }).catch(function(){why=late?'slow':'fail';why0=late?'':'network';return null;}).then(function(o){clearTimeout(timer);clearTimeout(hard);return o;});
 }
 
@@ -1006,6 +1014,20 @@ function markNames(roots,names){
   return hit;
 }
 function splitTerms(t){var out=[];String(t||'').split(/[,，、\/·\n]|\s및\s/).forEach(function(x){x=x.replace(/[()（）"“”']/g,' ').replace(/\s+/g,' ').trim().replace(/\s?등$/,'').trim();if(x.length<2)return;out.push(x);var w=x.split(' ')[0];if(w!==x&&w.length>=2)out.push(w);});return out;}
+/* 놓치기 쉬운 의견: 결과를 먼저 보여 준 뒤 이어서 도착한다. 받지 못하면 이 칸만 숨긴다 */
+function normExtra(v){return (Array.isArray(v)?v:[]).map(function(x){x=x||{};return {t:S(x.t,90),d:S(x.d,240),who:S(x.who,50),ask:S(x.ask,160)};}).filter(function(x){return x.t;}).slice(0,6);}
+function drawExtra(list,names){
+  var ul=$('extra-list');ul.textContent='';$('sec-extra').hidden=!!list&&!list.length;
+  $('extra-note').textContent=list?'AI가 위 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다. 노인, 장애인, 외국인처럼 목소리가 작은 주민의 의견을 함께 담았습니다.':'위 결과에 빠진 의견이 있는지 AI가 다시 살펴보고 있습니다.';
+  (list||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.t));if(x.d)li.appendChild(el('p','d',x.d));if(x.ask){var q=el('p','d');q.appendChild(el('b',null,'확인할 질문: '));q.appendChild(document.createTextNode(x.ask));li.appendChild(q);}if(x.who){var tg=el('div','tags');tg.appendChild(el('span',null,x.who));li.appendChild(tg);}ul.appendChild(li);});
+  if(names)markNames([ul],names);
+}
+/* 다시 시작했으면 앞 실행의 의견은 그리지 않는다 */
+function waitExtra(data,names){
+  if(!data.more){drawExtra([]);return;}
+  drawExtra(null);
+  data.more.then(function(v){data.extra=normExtra(v);if(lastRun&&lastRun.data===data)drawExtra(data.extra,names);});
+}
 function render(c,data,live){
   /* 직접 확인 필요: 겪는 사람은 적어도 놓치면 피해가 클 수 있는 의견. 가장 앞에 붙인다 */
   function mustTag(li,x){if(!x.must)return;var tg=li.querySelector('.tags');if(!tg){tg=el('div','tags');tg.style.marginTop='6px';li.appendChild(tg);}tg.insertBefore(el('span','must','직접 확인 필요'),tg.firstChild);}
@@ -1052,10 +1074,10 @@ function render(c,data,live){
   data.meet.forEach(function(x){var li=el('li');li.appendChild(el('span','g',x.group));li.appendChild(el('span',null,x.question));me.appendChild(li);});
   $('must-note').hidden=!mustOf(data).length;
   var nn=$('nm-note');nn.hidden=true;
-  if(live){var names=[];(c.subNames||[]).forEach(function(x){names.push(x);});splitTerms(c.facts).forEach(function(x){names.push(x);});
+  var names=[];if(live){(c.subNames||[]).forEach(function(x){names.push(x);});splitTerms(c.facts).forEach(function(x){names.push(x);});
     var k=markNames([$('gcards'),$('pains-list'),$('needs-list'),$('issue-list'),$('misread-list'),$('conf-list'),$('meet-list')],names);
     if(k){nn.hidden=false;nn.textContent='밑줄 친 이름('+k+'곳)은 화면에 적은 내용이나 행정구역 목록에 있는 이름입니다. 이름에 붙은 불편과 바람은 AI가 그곳의 일반적인 특성으로 짐작한 것이어서 실제와 다를 수 있습니다.';}}
-  lastRun=live&&c.ran?{c:c,data:data}:null;updateReport();
+  lastRun=live&&c.ran?{c:c,data:data}:null;updateReport();waitExtra(data,names);
 }
 
 /* ---------- 시민 보이스 리포트: 점검을 마친 결과로 만든다 ---------- */
@@ -1081,16 +1103,16 @@ function download(name,blob){var a=el('a');a.href=URL.createObjectURL(blob);a.do
 function mustOf(d){return (d.pains||[]).concat(d.needs||[]).filter(function(x){return x.must;}).map(function(x){return [x.t||x.need,x.who];});}
 /* 화면에 나온 결과를 짧게 간추려 함께 보낸다. 리포트가 화면과 다른 말을 하지 않게 하기 위함 */
 function seenOf(d){
-  return d.areas.map(function(x){return '구역 '+x.name+': '+(x.reaction||x.points[0].t);}).concat(d.pains.map(function(x){return '불편: '+x.t;}),d.needs.map(function(x){return '니즈: '+x.need;}),d.issues.map(function(x){return (x.kind==='hope'?'기대: ':'우려: ')+x.title;}),d.conflicts.slice(0,8).map(function(x){return '갈등 지점: '+x.issue+' ('+x.parties+')';}),d.meet.slice(0,4).map(function(x){return '만날 집단: '+x.group;}));
+  return d.areas.map(function(x){return '구역 '+x.name+': '+(x.reaction||x.points[0].t);}).concat(d.pains.map(function(x){return '불편: '+x.t;}),d.needs.map(function(x){return '니즈: '+x.need;}),d.issues.map(function(x){return (x.kind==='hope'?'기대: ':'우려: ')+x.title;}),d.conflicts.slice(0,8).map(function(x){return '갈등 지점: '+x.issue+' ('+x.parties+')';}),d.meet.slice(0,4).map(function(x){return '만날 집단: '+x.group;}),(d.extra||[]).map(function(x){return '놓치기 쉬운 의견: '+x.t;}));
 }
 $('btn-report').addEventListener('click',function(){
   if(repBusy||running||!lastRun)return;
   var c=lastRun.c,d=lastRun.data,b=this,n=shortRegion(c.ask);repBusy=true;syncPick();b.disabled=true;b.textContent='리포트를 만드는 중…';
   $('report-note').textContent='리포트를 만들고 있습니다. 1~2분쯤 걸립니다.';
-  loadDocx().then(function(D){
+  Promise.all([loadDocx(),d.more]).then(function(got){var D=got[0]; // 놓치기 쉬운 의견이 아직이면 기다렸다가 함께 싣는다
     return ask('/report',Object.assign({},c.ask,{seen:seenOf(d)}),EUSReport.normCivic,false,c.data).then(function(rep){
       if(!rep)return whyText()+' 리포트를 만들지 못했습니다.';
-      return EUSReport.civic(D,c,rep,{title:reportTitle(c.ask),people:peopleOf(n),must:mustOf(d),voices:d.voices.length?d.voices:d.areas.filter(function(x){return x.voice;}).map(function(x){return '['+x.name+'] '+x.voice;}),data:c.data?dataSummary(c.data):'',model:'생성형 AI(LLM)'})
+      return EUSReport.civic(D,c,rep,{title:reportTitle(c.ask),people:peopleOf(n),must:mustOf(d),extra:d.extra,voices:d.voices.length?d.voices:d.areas.filter(function(x){return x.voice;}).map(function(x){return '['+x.name+'] '+x.voice;}),data:c.data?dataSummary(c.data):'',model:'생성형 AI(LLM)'})
         .then(function(r){return D.Packer.toBlob(r.doc).then(function(blob){download(r.name,blob);return '리포트를 내려받았습니다. 다시 누르면 새로 만듭니다.';});});
     });
   }).catch(function(e){return e&&e.message==='docx'?'리포트를 만드는 기능을 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.':'리포트를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.';})

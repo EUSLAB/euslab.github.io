@@ -376,6 +376,15 @@ body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab)
 </section>
 <div class="gcards" id="gcards"></div>
 <style>
+.issue-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.issue-list li{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.issue-list .t{font-weight:800}
+.issue-list .d{margin:4px 0 6px;font-size:.93rem}
+</style>
+<section class="card panel" id="sec-extra" hidden><h3>놓치기 쉬운 의견</h3>
+<p class="hint" id="extra-note" role="status" style="margin-bottom:10px"></p>
+<ul class="issue-list" id="extra-list"></ul></section>
+<style>
 .act{display:grid;gap:14px}
 @media (min-width:900px){.act{grid-template-columns:1fr 1fr}}
 .act h4{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--accent)}
@@ -1206,22 +1215,27 @@ function readStream(res,beat){
     else if(d.type==='message_delta'&&d.delta)stop=d.delta.stop_reason||stop;
     else if(d.type==='voices'){vtext+=d.text;if(d.text.indexOf('\n')>=0)live.v=readVoices(vtext.slice(0,vtext.lastIndexOf('\n')));}
     else if(d.type==='message_stop')done=true;
+    else if(d.type==='ready')ready=true;
+    else if(d.type==='extra')extra=d.items;
     else if(d.type==='receipt'){got=String(d.id||'');ticket=d.ticket||'';}
     else if(d.type==='error')bad=true;});}
-  return rd.read().then(function next(r){
-    if(r.done){take(buf);return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn',receipt:got,ticket:ticket};}
+  /* ready가 오면 결과를 먼저 돌려주고, 놓치기 쉬운 의견(more)은 뒤에서 마저 읽는다 */
+  var ready=false,extra=[],moreDone,more=new Promise(function(r){moreDone=r;});
+  function result(){return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn',receipt:got,ticket:ticket,more:ready?more:null};}
+  return new Promise(function(ok,no){rd.read().then(function next(r){
+    if(r.done){take(buf);beat(true);moreDone(extra);ok(result());return;}
     buf+=dec.decode(r.value,{stream:true}).replace(/\r/g,'');
     var i;while((i=buf.indexOf('\n\n'))>=0){take(buf.slice(0,i));buf=buf.slice(i+2);}
-    beat();
+    beat();if(ready)ok(result());
     return rd.read().then(next);
-  });
+  }).catch(function(e){moreDone([]);no(e);});});
 }
 /* 고른 값과 확인을 마친 자료를 보내고, 형식을 맞춘 답을 돌려준다 */
 function ask(path,c,extra,shape){
   why='';why0='';live={v:[]};
   var ac=new AbortController(),late=false,timer=0,hard=setTimeout(stop,300000);
   function stop(){late=true;ac.abort();}
-  function beat(){clearTimeout(timer);timer=setTimeout(stop,90000);} // 90초 동안 아무 소식이 없거나 5분이 넘으면 그만둔다
+  function beat(end){clearTimeout(timer);if(!end)timer=setTimeout(stop,90000);} // 90초 동안 아무 소식이 없거나 5분이 넘으면 그만둔다
   beat();
   return fetch(RELAY+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({},c.ask,extra)),signal:ac.signal}).then(function(res){
     if(!res.ok)return res.json().catch(function(){return {};}).then(function(e){why=Object.prototype.hasOwnProperty.call(WHY,e.error)?e.error:'fail';why0=e.error||String(res.status);return null;});
@@ -1229,7 +1243,7 @@ function ask(path,c,extra,shape){
       var d=r.ok?parse(r.text):null;if(d&&d.reject===true){why='reject';return null;}
       if(r.receipt!==null)noteSaved(r.receipt);
       if(r.receipt&&r.ticket)sendRest(r.receipt,r.ticket,{voc:c.ask.voc},{voc:c.vocAll});
-      var o=shape(d);if(!o){why='fail';why0='answer';}else if(shape===norm)o.voices=r.voices;return o;});
+      var o=shape(d);if(!o){why='fail';why0='answer';}else if(shape===norm){o.voices=r.voices;o.more=r.more;}return o;});
   }).catch(function(){why=late?'slow':'fail';why0=late?'':'network';return null;}).then(function(o){clearTimeout(timer);clearTimeout(hard);return o;});
 }
 function noteSaved(id){receipt=id;$('data-note').textContent=id?savedNote(id):'결과는 나왔지만 넣은 자료를 저장하지 못했습니다.';}
@@ -1275,6 +1289,20 @@ function drawSteps(list,live){
     if(x.check){var ck=el('p','ck');ck.appendChild(el('b',null,'확인할 것'));ck.appendChild(document.createTextNode(x.check));li.appendChild(ck);}
     ol.appendChild(li);});
 }
+/* 놓치기 쉬운 의견: 결과를 먼저 보여 준 뒤 이어서 도착한다. 받지 못하면 이 칸만 숨긴다 */
+function normExtra(v){return (Array.isArray(v)?v:[]).map(function(x){x=x||{};return {t:S(x.t,90),d:S(x.d,240),who:S(x.who,50),ask:S(x.ask,160)};}).filter(function(x){return x.t;}).slice(0,6);}
+function drawExtra(list,names){
+  var ul=$('extra-list');ul.textContent='';$('sec-extra').hidden=!!list&&!list.length;
+  $('extra-note').textContent=list?'AI가 위 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다. 노인, 장애인, 외국인처럼 목소리가 작은 사람의 의견을 함께 담았습니다.':'위 결과에 빠진 의견이 있는지 AI가 다시 살펴보고 있습니다.';
+  (list||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.t));if(x.d)li.appendChild(el('p','d',x.d));if(x.ask){var q=el('p','d');q.appendChild(el('b',null,'확인할 질문: '));q.appendChild(document.createTextNode(x.ask));li.appendChild(q);}if(x.who){var tg=el('div','tags');tg.appendChild(el('span',null,x.who));li.appendChild(tg);}ul.appendChild(li);});
+  if(names)markNames([ul],names);
+}
+/* 다시 시작했으면 앞 실행의 의견은 그리지 않는다 */
+function waitExtra(data,names){
+  if(!data.more){drawExtra([]);return;}
+  drawExtra(null);
+  data.more.then(function(v){data.extra=normExtra(v);if(lastRun&&lastRun.data===data)drawExtra(data.extra,names);});
+}
 function render(c,data,live){
   $('res-title').textContent=live?c.org+' 의견 정리'+((c.fac&&!c.fac.all)?' · '+c.fac.name:''):KIND[c.kind||'fac'].ex+' 의견 정리'; // 예시에는 실제 기관 이름을 쓰지 않는다
   $('res-meta').textContent='페르소나 '+fmt(c.n)+'명 · 1단계 LLM 기반 사전 점검'+(live?' · '+c.nowText+' 정리':c.ran?' · '+whyText()+' 미리 넣어 둔 예시를 보여 줍니다':'');
@@ -1314,7 +1342,7 @@ function render(c,data,live){
   var nn=$('nm-note');nn.hidden=true;
   if(live){var k=markNames([$('gcards'),$('conf'),$('meet-list')],knownNames(c));
     if(k){nn.hidden=false;nn.textContent='밑줄 친 이름('+k+'곳)은 기관의 주요 관리시설이나 관할 지역 목록에 있는 이름입니다. 이름에 붙은 불편과 바람은 AI가 그 시설의 일반적인 특성으로 짐작한 것이어서 실제와 다를 수 있습니다.';}}
-  setReport(c,data,live);
+  setReport(c,data,live);waitExtra(data,live?knownNames(c):null);
 }
 
 /* ---------- 분석 보고서: 실제 기관 자료를 넣고 의견을 모은 경우에만 만든다 ---------- */
@@ -1345,7 +1373,7 @@ function normReport(d){
 }
 function buildReportDoc(D,c,rep,model,figs){
   figs=figs||{};
-  var tr=c.kind==='tr',SEC=tr?RSEC_TR:RSEC,G3=tr?GROUPS_TR:GROUPS_FAC,WHO=tr?'승객과 시민을':'고객과 주민을',no=3,nConf=rep.conflicts.length?'3.'+(++no):'',nMeet=rep.meet.length?'3.'+(++no):'',nMust=rep.must.length?'3.'+(++no):'',nAct='3.'+(no+1);
+  var tr=c.kind==='tr',SEC=tr?RSEC_TR:RSEC,G3=tr?GROUPS_TR:GROUPS_FAC,WHO=tr?'승객과 시민을':'고객과 주민을',no=3,nConf=rep.conflicts.length?'3.'+(++no):'',nMeet=rep.meet.length?'3.'+(++no):'',nExtra=rep.extra.length?'3.'+(++no):'',nMust=rep.must.length?'3.'+(++no):'',nAct='3.'+(no+1);
   var F='맑은 고딕',W=9026,AC='1F6F8B',SOFT='E8F1F4',LN='B8C4CA';
   function run(t,o){o=o||{};return new D.TextRun({text:String(t==null?'':t),font:F,size:o.size||22,bold:!!o.bold,color:o.color});}
   function P(t,o){o=o||{};return new D.Paragraph({spacing:{after:120,line:340},keepNext:!!o.keep,children:[run(t,o)]});}
@@ -1394,6 +1422,7 @@ function buildReportDoc(D,c,rep,model,figs){
     H2('3.1 '+G3[0].name),opinions('cust'),H2('3.2 '+G3[1].name,true),opinions('pot'),H2('3.3 '+G3[2].name,true),opinions('res'));
   if(rep.conflicts.length)ch.push(H2(nConf+' 집단 사이에 엇갈리는 지점',true),table([2500,6526],[[head('쟁점',2500),head('엇갈리는 내용',6526)]].concat(rep.conflicts.map(function(x){return [cell(x.issue,2500,{fill:SOFT,bold:true}),cell(x.detail,6526)];}))),gap());
   if(rep.meet.length)ch.push(H2(nMeet+' 실제로 만나 확인할 집단과 질문',!rep.conflicts.length),table([3300,5726],[[head('만날 집단',3300),head('물어볼 것',5726)]].concat(rep.meet.map(function(x){return [cell(x.group,3300),cell(x.question,5726)];}))),gap());
+  if(rep.extra.length)ch.push(H2(nExtra+' 놓치기 쉬운 의견'),P('AI가 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다.',{keep:true}),table([3526,2000,3500],[[head('의견',3526),head('말할 법한 사람',2000),head('확인할 질문',3500)]].concat(rep.extra.map(function(x){return [cell(x.t,3526),cell(x.who,2000),cell(x.ask,3500)];}))),gap());
   if(rep.must.length)ch.push(H2(nMust+' 직접 확인이 필요한 의견'),P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.',{keep:true}),table([1700,4326,3000],[[head('집단',1700),head('의견',4326),head('말할 법한 사람',3000)]].concat(rep.must.map(function(x){return [cell(x[0],1700,{fill:SOFT,bold:true}),cell(x[1],4326),cell(x[2],3000)];}))),gap());
   var act=[];[['cust',G3[0].name+': 반영할 사항'],['pot',G3[1].name+(tr?': 승객 확보 방안':': 고객 확보 방안')]].forEach(function(p){(rep.actions[p[0]]||[]).forEach(function(x){act.push([cell(p[1],2300,{fill:SOFT,bold:true}),cell(x.need,3226),cell(x.action,3500)]);});});
   if(act.length)ch.push(H2(nAct+(tr?' 반영할 사항과 승객 확보 방안':' 반영할 사항과 고객 확보 방안')),table([2300,3226,3500],[[head('구분',2300),head('니즈',3226),head('검토할 방안',3500)]].concat(act)),gap());
@@ -1416,16 +1445,16 @@ function buildReportDoc(D,c,rep,model,figs){
 $('btn-report').addEventListener('click',function(){
   if(repBusy||running||!hasRealData()||!lastRun)return;
   var c=context(),d=lastRun.data,b=this,n=$('report-note'),seen=[];repBusy=true;gateGo();b.disabled=true;b.textContent='보고서를 만드는 중…';
-  GROUPS.forEach(function(gp){d.groups[gp.id].items.forEach(function(it){seen.push(gp.name+': '+it.title);});});
   n.textContent='보고서를 만들고 있습니다. 1~2분쯤 걸립니다.';
-  loadDocx().then(function(D){
+  Promise.all([loadDocx(),d.more]).then(function(got){var D=got[0]; // 놓치기 쉬운 의견이 아직이면 기다렸다가 함께 싣는다
+    GROUPS.forEach(function(gp){d.groups[gp.id].items.forEach(function(it){seen.push(gp.name+': '+it.title);});});(d.extra||[]).forEach(function(x){seen.push('놓치기 쉬운 의견: '+x.t);});
     var tour=c.kind==='tour',model='생성형 AI(LLM)';
     return ask('/b2c/report',c,{seen:seen},tour?function(x){return EUSReport.normTour(x,BASIS);}:normReport).then(function(rep){
       if(!rep)return whyText()+' 보고서를 만들지 못했습니다.';
       function give(doc,name){return D.Packer.toBlob(doc).then(function(blob){download(name,blob);return '보고서를 내려받았습니다. 다시 누르면 새로 만듭니다.';});}
-      if(tour)return EUSReport.tour(D,c,rep,model,mustOf(d)).then(function(r){return give(r.doc,r.name);});
+      if(tour)return EUSReport.tour(D,c,rep,model,mustOf(d),d.extra).then(function(r){return give(r.doc,r.name);});
       // 갈등 지점과 만날 집단은 화면에 나온 것을 그대로 싣는다
-      rep.conflicts=d.conflicts.map(function(x){return {issue:x.issue,detail:GROUPS.filter(function(gp){return x[gp.id];}).map(function(gp){return gp.name+': '+x[gp.id];}).join(' / ')};});rep.meet=d.meet;rep.actions=d.actions;rep.must=mustOf(d);
+      rep.conflicts=d.conflicts.map(function(x){return {issue:x.issue,detail:GROUPS.filter(function(gp){return x[gp.id];}).map(function(gp){return gp.name+': '+x[gp.id];}).join(' / ')};});rep.meet=d.meet;rep.actions=d.actions;rep.must=mustOf(d);rep.extra=d.extra||[];
       return EUSReport.paint(EUSReport.facFigs(c)).then(function(figs){return give(buildReportDoc(D,c,rep,model,figs),c.org+' AI 고객 진단 보고서.docx');});
     });
   }).catch(function(e){return e&&e.message==='docx'?'보고서를 만드는 기능을 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.':'보고서를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.';})

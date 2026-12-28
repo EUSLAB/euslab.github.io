@@ -217,7 +217,7 @@ function normTour(d,basis){
   return q.lead&&q.sat.bad.length&&q.pot.why.length&&q.stay.leave.length&&q.res.pain.length&&q.tasks.length>=3&&q.meet.length?q:null;
 }
 var WHEN={now:'바로',year:'1년 안',later:'중장기'};
-function tour(D,c,rep,model,must){
+function tour(D,c,rep,model,must,extra){
   var org=c.orgCopy||{},vocs=arr(org.vocs),tr=trendData(c);
   return paint({journey:journeyFig(rep.journey),trend:trendFig(tr),voc:vocFig(c,'관광객 VOC'),heat:heat('장소별 불편 지도 (VOC 건수)',vocs),origin:originFig(c),day:dayFig(rep.stay.slots),week:weekFig(c),map:mapFig(rep.tasks)}).then(function(G){
     var k=kit(D,'1F6F8B','E8F1F4','B8C4CA'),ch=[],P=k.P,H1=k.H1,H2=k.H2,gray='5A6670',title=c.org+' 지역 관광활성화 AI 진단보고서';
@@ -259,6 +259,7 @@ function tour(D,c,rep,model,must){
     // 6~7장
     add(H1('6. 실행 과제',true),rep.tasklead?k.lead(rep.tasklead):null,fig('map','과제 지도'),k.table([600,2726,1100,1000,1500,2100],['번호','과제','근거','시기','맡을 곳','함께 살필 점'],rep.tasks.map(function(t,i){return [i+1,t.task,t.basis,WHEN[t.when],t.who,t.care];}),{size:18,center:[0,3]}));
     add(H1('7. 현장에서 확인할 질문',true),k.lead('과제를 정하기 전에 아래 집단을 만나 의견이 실제로 그러한지 확인합니다.'),k.table([2900,4726,1400],['만날 집단','물어볼 것','관련 과제'],rep.meet,{center:[2]}));
+    if(arr(extra).length)add(H2('놓치기 쉬운 의견'),P('AI가 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다.'),k.table([3526,2000,3500],['의견','말할 법한 사람','확인할 질문'],extra.map(function(x){return [x.t,x.who,x.ask];})));
     if(arr(must).length)add(H2('직접 확인이 필요한 의견'),P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([1700,4326,3000],['집단','의견','말할 법한 사람'],must));
     add(H2('활용 방법'),k.bul('사업계획을 세울 때 6장의 과제를 후보로 놓고 예산과 시기를 정합니다.'),k.bul('만족도 조사를 할 때 2장부터 5장의 의견을 문항 후보로 씁니다.'),k.bul('같은 양식으로 해마다 만들면 VOC와 통계가 어떻게 달라졌는지 비교할 수 있습니다.'));
     return {doc:k.doc('AI 페르소나 인사이트 : B2C (베타)',title,HEADER,{top:1440,bottom:1300,left:1440,right:1440},ch),name:title+'.docx'};
@@ -311,6 +312,7 @@ function civic(D,c,rep,o){
     add(H1('6. 세심하게 다뤄야 할 계층'),lead(rep.care.lead),k.table([1900,3563,3563],['계층','세심하게 살필 내용','배려할 방법'],rep.care.items,sz));
     if(rep.care.words.length)add(H2('피해야 할 표현과 바꿔 쓸 표현'),k.table([2700,3126,3200],['피해야 할 표현',W+'이 읽는 뜻','바꿔 쓸 표현'],rep.care.words,plain));
     add(H1('7. 의견청취 준비'),lead(rep.meet.lead),k.table([600,3000,5426],['순서','먼저 만날 집단','물어볼 질문'],rep.meet.items.map(function(x,i){return [i+1,x[0],x[1]];}),{size:19,center:[0]}));
+    if(arr(o.extra).length)add(H2('놓치기 쉬운 의견'),k.P('AI가 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다.'),k.table([3526,2000,3500],['의견','말할 법한 사람','확인할 질문'],o.extra.map(function(x){return [x.t,x.who,x.ask];}),sz));
     if(arr(o.must).length)add(H2('직접 확인이 필요한 의견'),k.P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.'),k.table([5526,3500],['의견','겪거나 바라는 사람'],o.must,sz));
     return {doc:k.doc('AI 페르소나 인사이트 : Civic (베타)',o.title,'AI가 예측한 반응 · 실제 조사 결과가 아님',{top:1250,bottom:1150,left:1440,right:1440},ch),name:o.title+'.docx'};
   });
