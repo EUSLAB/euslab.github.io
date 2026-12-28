@@ -114,7 +114,7 @@ mark.nm{background:transparent;color:inherit;font-weight:800;text-decoration:und
 .apply a.btn,.apply button.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
 .code-warn{color:var(--news);font-weight:700}
 .codeok{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-body.locked .need-code,body:not(.lab) .by-code,body:not(.lab) .lab-only,.codecard [hidden]{display:none!important}
+body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!important}
 </style>
 <section class="card codecard" id="sec-code" aria-label="참여 코드">
   <div id="code-in">
@@ -239,7 +239,6 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
     <div class="btnrow"><button type="button" class="ghost" id="btn-mask">개인정보 가리기</button><span class="hint" style="align-self:center">※ 개인정보가 다 가려지지 않을 수 있으니 확인해주시기 바랍니다.</span><button type="button" class="ghost" id="btn-clear" hidden>넣은 자료 비우기</button></div>
     <p class="hint" id="data-note" role="status">파일은 이 화면 안에서만 읽고, 파일 자체는 전송하지 않습니다.</p>
   </div>
-  <p class="hint lab-only">연구실 코드로 넣은 내용은 저장하지 않습니다. 아래는 기관 코드에서 보이는 안내입니다.</p>
   <ul class="notice">
     <li><b>모으는 것:</b> 고른 지역과 안건, 위 칸에 적은 요지와 상황, 넣은 자료(개인정보를 가린 뒤), 이용 횟수와 접속 구분값(접속 주소는 저장하지 않습니다)</li>
     <li><b>쓰는 곳:</b> 국립한국교통대학교 EUS Lab이 이 시스템의 개선과 연구에 씁니다. 다른 기관에는 보여 주지 않습니다.</li>
