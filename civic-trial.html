@@ -114,7 +114,7 @@ mark.nm{background:transparent;color:inherit;font-weight:800;text-decoration:und
 .apply a.btn,.apply button.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
 .code-warn{color:var(--news);font-weight:700}
 .codeok{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab) .lab-only,.codecard [hidden]{display:none!important}
+body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!important}
 </style>
 <section class="card codecard" id="sec-code" aria-label="참여 코드">
   <div id="code-in">
@@ -239,14 +239,14 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
     <div class="btnrow"><button type="button" class="ghost" id="btn-mask">개인정보 가리기</button><span class="hint" style="align-self:center">※ 개인정보가 다 가려지지 않을 수 있으니 확인해주시기 바랍니다.</span><button type="button" class="ghost" id="btn-clear" hidden>넣은 자료 비우기</button></div>
     <p class="hint" id="data-note" role="status">파일은 이 화면 안에서만 읽고, 파일 자체는 전송하지 않습니다.</p>
   </div>
-  <ul class="notice org-only">
+  <ul class="notice">
     <li><b>모으는 것:</b> 고른 지역과 안건, 위 칸에 적은 요지와 상황, 넣은 자료(개인정보를 가린 뒤), 이용 횟수와 접속 구분값(접속 주소는 저장하지 않습니다)</li>
     <li><b>쓰는 곳:</b> 국립한국교통대학교 EUS Lab이 이 시스템의 개선과 연구에 씁니다. 다른 기관에는 보여 주지 않습니다.</li>
     <li><b>거치는 곳:</b> 결과를 만들 때 외부 AI 서비스(Claude)로 전달되고, 연구실이 쓰는 클라우드 서버(Cloudflare)에 저장됩니다. 본 분석에서 사용하는 자료는 개인정보를 삭제한 상태에서 공개정보에 해당합니다.</li>
     <li><b>보관 기간:</b> 저장한 날부터 2년이며, 지나면 자동으로 지웁니다.</li>
     <li><b>그 전에 지우려면:</b> 저장이 끝나면 나오는 접수번호를 페이지 맨 아래 연락처로 알려 주세요.</li>
   </ul>
-  <label class="chk" for="agree"><input type="checkbox" id="agree"> <span class="lab-only">넣는 자료에 개인정보가 없음을 확인했습니다.</span><span class="org-only"><b id="agree-org"></b>의 자료를 위 내용대로 모으고 쓰는 데 동의하며, 넣는 자료에 개인정보가 없음을 확인했습니다.</span></label>
+  <label class="chk" for="agree"><input type="checkbox" id="agree"> <span><b id="agree-org"></b>의 자료를 위 내용대로 모으고 쓰는 데 동의하며, 넣는 자료에 개인정보가 없음을 확인했습니다.</span></label>
   <div class="field">
     <span class="lab" id="stage-lab">추진 단계</span>
     <div class="seg" id="stages" role="group" aria-labelledby="stage-lab"></div>
@@ -1216,7 +1216,7 @@ function context(){
   var nowText=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
   return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:data,ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataRead(data),totals:dataTotals(data),code:code,consent:$('agree').checked}};
 }
-function savedText(){return receipt===null?'':receipt?' '+savedNote(receipt):' 넣은 자료는 저장하지 못했습니다.';}
+function savedText(){return lab?' 기관 코드에서는 이 자리에 저장 안내와 접수번호가 나옵니다.':receipt===null?'':receipt?' '+savedNote(receipt):' 넣은 자료는 저장하지 못했습니다.';}
 function run(){
   if(running||repBusy)return;
   if(state.agenda==='custom'&&!S($('ag-custom').value,30)){$('go-hint').className='hint warn';$('go-hint').textContent='점검할 안건을 적어 주세요.';$('ag-custom').focus();return;}
@@ -1235,7 +1235,7 @@ function run(){
   });
 }
 $('btn-go').addEventListener('click',run);
-function readyHint(){$('go-hint').className='hint';$('go-hint').textContent=!$('agree').checked?(lab?'자료 확인란에 체크하면 시작할 수 있습니다.':'자료 제공에 동의하면 시작할 수 있습니다.'):'시작할 수 있습니다.'+(lab?'':' 결과가 나오면 적은 내용과 넣은 자료가 저장됩니다.');}
+function readyHint(){$('go-hint').className='hint';$('go-hint').textContent=!$('agree').checked?'자료 제공에 동의하면 시작할 수 있습니다.':'시작할 수 있습니다.'+(lab?' 기관 코드에서는':'')+' 결과가 나오면 적은 내용과 넣은 자료가 저장됩니다.';}
 $('agree').addEventListener('change',function(){readyHint();syncPick();});
 
 /* ---------- 첫 화면: 고정 예시로 채워 둠 ---------- */
