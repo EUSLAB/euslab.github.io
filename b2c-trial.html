@@ -259,8 +259,9 @@ body.locked .need-code,body:not(.lab) .by-code,body.lab .org-only,body:not(.lab)
     </ul>
     <label class="chk" for="agree"><input type="checkbox" id="agree"> <span class="lab-only">넣는 자료에 개인정보가 없음을 확인했습니다.</span><span class="org-only"><b id="agree-org"></b>의 자료를 위 내용대로 모으고 쓰는 데 동의하며, 넣는 자료에 개인정보가 없음을 확인했습니다.</span></label>
     <div class="way voc">
-      <b>방법 1. 민원 내용 붙여 넣기 (5건 이상)</b>
-      <label for="voc-text">① 한 줄에 한 건씩 넣습니다. 최대 100건, 한 건에 200자까지입니다. 이 칸의 원문은 전송하지 않습니다.</label>
+      <b>방법 1. 민원 내용 붙여 넣기 또는 파일에서 불러오기 (5건 이상)</b>
+      <label for="voc-text">① 한 줄에 한 건씩 넣습니다. 최대 5,000건, 한 건에 200자까지입니다. 300건이 넘으면 AI는 300건을 유형별로 고르게 골라 읽고, 전체의 유형별 건수를 함께 봅니다. 이 칸의 원문은 전송하지 않습니다.</label>
+      <div class="btnrow"><label class="ghost" id="lbl-voc" tabindex="0">민원 파일에서 불러오기<input type="file" id="voc-file" accept=".xlsx,.xls,.csv,.txt" aria-label="민원 내용 파일" hidden></label><span class="hint" id="voc-msg" role="status" style="align-self:center">엑셀, CSV, 텍스트 파일을 읽습니다. 파일 자체는 전송하지 않습니다.</span></div>
       <textarea id="voc-text" rows="5" placeholder="예)&#10;수영장 새벽반 접수가 1분 만에 마감돼요.&#10;주말 오전에는 주차할 곳이 없습니다."></textarea>
       <div class="btnrow"><button type="button" class="ghost" id="btn-mask">개인정보 가리기</button><span class="hint" style="align-self:center">※ 개인정보가 다 가려지지 않을 수 있으니 확인해주시기 바랍니다.</span></div>
       <div id="voc-out" hidden>
@@ -733,7 +734,7 @@ function syncPick(){
   var eg=$('egs').children;for(i=0;i<eg.length;i++)eg[i].disabled=running;
   $('fac-custom').hidden=state.fac!=='custom';$('fac-custom').disabled=running;$('change').disabled=running;
   selSido.disabled=running;selSgg.disabled=running||state.unit!=='sgg';
-  ['agree','btn-clear','btn-mask','voc-text','voc-clean','btn-tpl'].forEach(function(id){$(id).disabled=running;});gateInputs();
+  ['agree','btn-clear','btn-mask','voc-text','voc-clean','btn-tpl','voc-file'].forEach(function(id){$(id).disabled=running;});$('lbl-voc').classList.toggle('off',running);gateInputs();
   $('out-n').textContent=fmt(state.n)+'명';$('org-name').textContent=orgName();orgChanged();$('org-pop').textContent=popLine();
   if(!running){$('stage-title').textContent=stageTitle();$('c-people').textContent=fmt(state.n);$('c-tables').textContent=fmt(state.n/10);renderLegend();setup();drawSeated(true);}
 }
@@ -833,7 +834,7 @@ function showData(){
     SHEETS.forEach(function(sh){var r=orgData[sh.key];if(r)ul.appendChild(el('li',null,sh.name+' '+r.length+'행'));});
     $('data-note').textContent='파일에서 값을 읽었습니다.'+(vocRows()<MIN_ROWS?' "민원 유형" 시트가 3줄보다 적어, 더 채우거나 방법 1을 함께 써야 합니다.':'')+(dropped?' 개인정보로 보이는 값이 있는 '+dropped+'행은 뺐습니다.':'');
   }else $('data-note').textContent=DEFAULT_NOTE;
-  if(vocCounts)ul.appendChild(el('li',null,'민원 내용 '+vocLines.length+'건'));
+  if(vocCounts)ul.appendChild(el('li',null,'민원 내용 '+fmt(vocLines.length)+'건'));
   $('btn-clear').hidden=!orgData&&!$('voc-text').value&&$('voc-out').hidden;
   gateGo();updateReport();
 }
@@ -910,28 +911,93 @@ function maskLine(t){
   return {text:t,n:n};
 }
 function classify(t){var best='기타',bn=0;VCATS.forEach(function(c){var k=0;c[1].forEach(function(w){if(t.indexOf(w)>=0)k++;});if(k>bn){bn=k;best=c[0];}});return best;}
-function cleanLines(){var seen={};return $('voc-clean').value.split(/\n+/).map(function(x){return maskLine(S(x,200)).text;}).filter(function(x){if(x.length<6||seen[x])return false;return seen[x]=true;}).slice(0,100);}
+var MAXL=5000,READL=300,PARTL=500; // 넣을 수 있는 최대 건수, AI가 읽는 최대 건수, 나머지를 한 번에 보내는 건수. 서버와 같게
+function cleanLines(){var seen={};return $('voc-clean').value.split(/\n+/).map(function(x){return maskLine(S(x,200)).text;}).filter(function(x){if(x.length<6||seen[x])return false;return seen[x]=true;}).slice(0,MAXL);}
 function countTypes(lines){var cnt={};lines.forEach(function(l){var c=classify(l);cnt[c]=(cnt[c]||0)+1;});return Object.keys(cnt).map(function(k){return [k,cnt[k]];}).sort(function(a,b){return b[1]-a[1];});}
 /* 동의했고 가린 결과가 있으면 그 내용을 쓴다 */
 function takeVoc(){var l=$('agree').checked&&!$('voc-out').hidden?cleanLines():[];vocLines=l.length?l:null;vocCounts=vocLines?countTypes(l):null;}
 function showTypes(){var ul=$('voc-types');ul.textContent='';countTypes(cleanLines()).forEach(function(x){ul.appendChild(el('li',null,x[0]+' '+x[1]+'건'));});}
 $('btn-mask').addEventListener('click',function(){
   if(running)return;
-  var all=$('voc-text').value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean),lines=all.slice(0,100);
+  var all=$('voc-text').value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean),lines=all.slice(0,MAXL);
   if(!lines.length){$('voc-text').focus();return;}
   var masks=0,long=0;
   $('voc-clean').value=lines.map(function(l){if(l.length>200)long++;var m=maskLine(l);masks+=m.n;return S(m.text,200);}).join('\n');
   $('voc-out').hidden=false;
   var n=cleanLines().length;
-  $('voc-warn').textContent=masks+'곳을 가렸습니다.'+(all.length>100?' 100건이 넘어 앞의 100건만 씁니다.':'')+(long?' 200자가 넘는 '+long+'건은 뒤를 잘랐습니다.':'')+(n<MIN_LINES?' 너무 짧거나 같은 내용을 빼면 '+n+'건입니다. 5건 이상이어야 합니다.':'');
+  $('voc-warn').textContent=masks+'곳을 가렸습니다.'+(all.length>MAXL?' 5,000건이 넘어 앞의 5,000건만 씁니다.':'')+(long?' 200자가 넘는 '+long+'건은 뒤를 잘랐습니다.':'')+(n<MIN_LINES?' 너무 짧거나 같은 내용을 빼면 '+n+'건입니다. 5건 이상이어야 합니다.':'');
   takeVoc();showTypes();showData();
 });
 $('voc-text').addEventListener('input',gateGo);
-$('voc-clean').addEventListener('input',function(){takeVoc();showTypes();showData();});
+/* 건수가 많으면 글자마다 다시 세기 느리므로 잠깐 멈췄을 때 센다. 칸을 벗어나면 바로 센다 */
+var recount=0;function recountNow(){clearTimeout(recount);recount=0;takeVoc();showTypes();showData();}
+$('voc-clean').addEventListener('input',function(){clearTimeout(recount);recount=setTimeout(recountNow,350);});
+$('voc-clean').addEventListener('change',recountNow);
 $('fac-custom').addEventListener('input',gateGo);
+/* AI가 읽을 자료 고르기: 묶음(유형이나 칸)마다 고르게 자리를 나누고, 묶음 안에서는 처음부터 끝까지 같은 간격으로 고른다. 같은 자료면 늘 같은 줄을 고른다 */
+function shares(sizes,n){var got=sizes.map(function(){return 0;}),left=n,moved=true;while(left>0&&moved){moved=false;for(var i=0;i<sizes.length&&left>0;i++)if(got[i]<sizes[i]){got[i]++;left--;moved=true;}}return got;}
+function spread(list,k){if(k>=list.length)return list.slice();var out=[];for(var i=0;i<k;i++)out.push(list[Math.floor(i*list.length/k)]);return out;}
+/* 결과가 나와 접수번호를 받으면, AI가 읽지 않은 나머지 자료를 500건씩 나눠 서버에 저장한다. 이미 저장한 줄은 다시 보내지 않는다 */
+var sentLines={},restAt='',sendQ=Promise.resolve();
+function putPart(ticket,box,lines,tries){
+  return fetch(RELAY+'/more',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ticket:ticket,box:box,lines:lines})}).then(function(res){if(!res.ok){var e=new Error('more');e.stop=res.status<500;throw e;}})
+    .catch(function(e){if(e.stop||tries<=1)throw e;return new Promise(function(r){setTimeout(r,2000);}).then(function(){return putPart(ticket,box,lines,tries-1);});});
+}
+function sendRest(id,ticket,read,all){
+  sendQ=sendQ.then(function(){
+    Object.keys(read).forEach(function(k){read[k].forEach(function(x){sentLines[k+'|'+x]=1;});});
+    var parts=[],total=0,done=0,told=savedNote(id);
+    Object.keys(all).forEach(function(k){var l=all[k].filter(function(x){return !sentLines[k+'|'+x];});total+=l.length;for(var i=0;i<l.length;i+=PARTL)parts.push([k,l.slice(i,i+PARTL)]);});
+    if(!parts.length){$('data-note').textContent=told+(restAt&&restAt!==id?' 앞에서 저장한 나머지 자료는 '+restAt+'에 있습니다.':'');return;}
+    function tell(){$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건을 저장하고 있습니다('+done.toLocaleString('ko-KR')+'건 완료). 끝날 때까지 화면을 닫지 말아 주세요.';}
+    tell();
+    return parts.reduce(function(p,x){return p.then(function(){return putPart(ticket,x[0],x[1],3);}).then(function(){x[1].forEach(function(l){sentLines[x[0]+'|'+l]=1;});done+=x[1].length;tell();});},Promise.resolve())
+      .then(function(){restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건도 모두 저장했습니다.';},
+        function(){if(done)restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.';});
+  });
+}
+function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.';}
+function vocRead(lines){if(lines.length<=READL)return lines;var g={},ks=[];lines.forEach(function(l){var c=classify(l);if(!g[c]){g[c]=[];ks.push(c);}g[c].push(l);});var n=shares(ks.map(function(k){return g[k].length;}),READL),out=[];ks.forEach(function(k,i){out=out.concat(spread(g[k],n[i]));});return out;}
+/* ---------- 민원 파일: 이 화면 안에서만 읽어 ① 칸에 넣고 바로 가린다 ---------- */
+var PCOL=/(^|\s)(이름|성명|성함)$|신청인|신청자|작성자|제안자|민원인|고객명|담당|연락처|전화|휴대|핸드폰|메일|주소|생년|주민등록/,KCOL=/내용|의견|요지|제목|건의|제안|요구/,XCOL=/처리|답변|회신|조치|결과/,NCOL=/번호|일시|일자|날짜|접수일|순번|연번/;
+/* 제목 줄 찾기: 위에 문서 제목 같은 줄이 있을 수 있어 앞의 10줄에서 찾는다 */
+function headAt(rows){function ok(r){return r.filter(Boolean).length>=2&&r.every(function(x){return x.length<=20&&!/\d/.test(x);});}
+  for(var i=0;i<rows.length&&i<10;i++)if(ok(rows[i])&&rows[i].some(function(x){return PCOL.test(x)||KCOL.test(x);}))return i;return ok(rows[0])?0:-1;}
+/* 민원 내용으로 보이는 열만 쓴다. 그런 열이 없으면 개인정보, 처리 결과, 번호와 날짜로 보이는 열을 뺀 나머지를 잇는다 */
+function rowsToLines(rows){
+  rows=rows.map(function(r){return r.map(function(v){return String(v==null?'':v).replace(/\s+/g,' ').trim();});}).filter(function(r){return r.join('');});
+  if(!rows.length)return [];
+  var at=headAt(rows),h=rows[at]||[],use=null;
+  if(at>=0){
+    var safe=function(x){return !PCOL.test(x)&&!XCOL.test(x)&&!NCOL.test(x);};
+    use=h.map(function(x,i){return i;}).filter(function(i){return KCOL.test(h[i])&&safe(h[i]);});
+    if(!use.length)use=h.map(function(x,i){return i;}).filter(function(i){return h[i]&&safe(h[i]);});
+  }
+  return rows.slice(at+1).map(function(r){return (use?use.map(function(i){return r[i];}):r).filter(Boolean).join(', ');}).filter(Boolean);
+}
+function decode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){return new TextDecoder('euc-kr').decode(buf);}}
+$('voc-file').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f||running)return;this.value='';
+  var note=function(t){$('voc-msg').textContent=t;},kind=(f.name.split('.').pop()||'').toLowerCase();
+  if(f.size>10*1024*1024){note('파일이 너무 큽니다. 10MB보다 작은 파일을 올려 주세요.');return;}
+  if(kind!=='txt'&&typeof XLSX==='undefined'){note('엑셀을 읽는 기능을 불러오지 못했습니다. 내용을 복사해 붙여 넣어 주세요.');return;}
+  note('파일을 읽는 중입니다.');
+  f.arrayBuffer().then(function(buf){
+    var lines=[];
+    if(kind==='txt')lines=decode(buf).split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+    else{var wb=kind==='csv'?XLSX.read(decode(buf),{type:'string',raw:true}):XLSX.read(new Uint8Array(buf),{type:'array'});
+      wb.SheetNames.forEach(function(n){lines=lines.concat(rowsToLines(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',blankrows:false,raw:false})));});}
+    if(running)return;
+    if(!lines.length){note('파일에서 읽을 내용을 찾지 못했습니다.');return;}
+    var t=$('voc-text');t.value=(t.value.trim()?t.value.trim()+'\n':'')+lines.join('\n');
+    note('파일에서 '+lines.length.toLocaleString('ko-KR')+'건을 읽어 가렸습니다. 아래 ② 칸을 확인해 주세요.');
+    $('btn-mask').click();
+  }).catch(function(){note('파일을 읽지 못했습니다. xlsx, csv, txt 형식인지 확인해 주세요.');});
+});
+$('lbl-voc').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!running){e.preventDefault();$('voc-file').click();}});
 function dataSummary(){
   var a=[];if(orgData)SHEETS.forEach(function(sh){var r=orgData[sh.key];if(r)a.push(sh.name+' '+r.length+'행');});
-  if(vocLines)a.push('민원 내용 '+vocLines.length+'건');
+  if(vocLines)a.push('민원 내용 '+fmt(vocLines.length)+'건'+(vocLines.length>READL?'(AI는 이 가운데 '+READL+'건을 유형별로 고르게 골라 읽음)':''));
   return a.length?a.join(', '):'';
 }
 
@@ -1078,17 +1144,17 @@ function whyText(){return (WHY[why]||WHY.fail)+(why==='fail'&&why0?' (확인용 
 function readVoices(t){var seen={},out=[];t.split('\n').forEach(function(l){var m=/^[\s\-*\d.)]*(cust|pot|res)[\s:|·]*(\[[^\]]{1,50}\])\s*(.{4,})$/.exec(l);if(!m)return;var v=S(m[2]+' '+m[3].replace(/^["“]|["”]\s*$/g,''),160);if(seen[v]||out.length>=110)return;seen[v]=1;out.push({g:m[1],s:v});});return out;}
 /* 중계 서버가 흘려보내는 답(SSE)을 끝까지 모은다. 의견 정리와 목소리가 섞여 온다. 저장이 끝나면 접수번호가 마지막에 온다 */
 function readStream(res,beat){
-  var rd=res.body.getReader(),dec=new TextDecoder(),buf='',text='',stop='',done=false,bad=false,vtext='',got=null;
+  var rd=res.body.getReader(),dec=new TextDecoder(),buf='',text='',stop='',done=false,bad=false,vtext='',got=null,ticket='';
   function take(block){block.split('\n').forEach(function(l){
     if(l.indexOf('data:')!==0)return;var d;try{d=JSON.parse(l.slice(5));}catch(e){return;}
     if(d.type==='content_block_delta'&&d.delta&&d.delta.type==='text_delta')text+=d.delta.text;
     else if(d.type==='message_delta'&&d.delta)stop=d.delta.stop_reason||stop;
     else if(d.type==='voices'){vtext+=d.text;if(d.text.indexOf('\n')>=0)live.v=readVoices(vtext.slice(0,vtext.lastIndexOf('\n')));}
     else if(d.type==='message_stop')done=true;
-    else if(d.type==='receipt')got=String(d.id||'');
+    else if(d.type==='receipt'){got=String(d.id||'');ticket=d.ticket||'';}
     else if(d.type==='error')bad=true;});}
   return rd.read().then(function next(r){
-    if(r.done){take(buf);return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn',receipt:got};}
+    if(r.done){take(buf);return {text:text,voices:readVoices(vtext),ok:done&&!bad&&stop==='end_turn',receipt:got,ticket:ticket};}
     buf+=dec.decode(r.value,{stream:true}).replace(/\r/g,'');
     var i;while((i=buf.indexOf('\n\n'))>=0){take(buf.slice(0,i));buf=buf.slice(i+2);}
     beat();
@@ -1107,10 +1173,11 @@ function ask(path,c,extra,shape){
     return readStream(res,beat).then(function(r){
       var d=r.ok?parse(r.text):null;if(d&&d.reject===true){why='reject';return null;}
       if(r.receipt!==null)noteSaved(r.receipt);
+      if(r.receipt&&r.ticket)sendRest(r.receipt,r.ticket,{voc:c.ask.voc},{voc:c.vocAll});
       var o=shape(d);if(!o){why='fail';why0='answer';}else if(shape===norm)o.voices=r.voices;return o;});
   }).catch(function(){why=late?'slow':'fail';why0=late?'':'network';return null;}).then(function(o){clearTimeout(timer);clearTimeout(hard);return o;});
 }
-function noteSaved(id){receipt=id;$('data-note').textContent=id?'넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.':'결과는 나왔지만 넣은 자료를 저장하지 못했습니다.';}
+function noteSaved(id){receipt=id;$('data-note').textContent=id?savedNote(id):'결과는 나왔지만 넣은 자료를 저장하지 못했습니다.';}
 function askLLM(c){return ask('/b2c/run',c,{},norm);}
 
 /* ---------- 결과 그리기 ---------- */
@@ -1298,8 +1365,8 @@ $('btn-report').addEventListener('click',function(){
 
 /* ---------- 실행 ---------- */
 function context(){
-  var c=context0();c.kind=state.kind;if(state.kind!=='fac'){c.main='';c.cats='';}
-  c.ask={kind:state.kind,unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',fac:state.fac,facText:state.fac==='custom'?S($('fac-custom').value,30):'',change:c.change,code:code,consent:$('agree').checked,sheets:orgData||{},voc:vocLines||[]};
+  var c=context0(),all=vocLines||[],types={};(vocCounts||[]).forEach(function(x){types[x[0]]=x[1];});c.vocAll=all;c.kind=state.kind;if(state.kind!=='fac'){c.main='';c.cats='';}
+  c.ask={kind:state.kind,unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',fac:state.fac,facText:state.fac==='custom'?S($('fac-custom').value,30):'',change:c.change,code:code,consent:$('agree').checked,sheets:orgData||{},voc:vocRead(all),vocTotal:all.length,vocTypes:types};
   return c;
 }
 function context0(){
@@ -1308,6 +1375,7 @@ function context0(){
   return {orgCopy:orgData?JSON.parse(JSON.stringify(orgData)):null,vocCopy:vocCounts?JSON.parse(JSON.stringify(vocCounts)):null,hasVoc:true,dataSummary:dataSummary(),main:(orgInfo()||{}).m||'',cats:(function(){var i=orgInfo();if(!i)return '';return FACS.filter(function(f){return i.c.split(',').indexOf(f.id)>=0;}).map(function(f){return f.name;}).join(', ');})(),area:areaRows(),areaWord:areaWord(),areaTotal:sumA(areaRows().map(function(x){return x[1];})),org:orgName(),region:regionName(),unitLabel:state.unit==='sido'?'광역':'기초',fac:facInfo(),change:S($('change').value,60),n:state.n,nowText:nowText,ran:true};
 }
 function run(){
+  if(recount)recountNow();
   if(running||repBusy||lacking())return;running=true;var btn=$('btn-go');btn.disabled=true;$('go-hint').textContent='AI가 정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.';btn.textContent='의견을 모으는 중…';syncPick();
   updateReport();
   var c=context();
