@@ -1163,7 +1163,7 @@ function sendRest(id,ticket,read,all){
         function(){if(done)restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.';});
   });
 }
-function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.';}
+function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다.';}
 function dataReset(){$('btn-clear').hidden=!dataText();}
 function maskAll(){
   if(!dataText()){$('data-note').textContent='넣은 자료가 없습니다. 자료 없이도 시작할 수 있습니다.';dataReset();return false;}
