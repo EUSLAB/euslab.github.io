@@ -1293,7 +1293,7 @@ function drawSteps(list,live){
 function normExtra(v){return (Array.isArray(v)?v:[]).map(function(x){x=x||{};return {t:S(x.t,90),d:S(x.d,240),who:S(x.who,50),ask:S(x.ask,160)};}).filter(function(x){return x.t;}).slice(0,6);}
 function drawExtra(list,names){
   var ul=$('extra-list');ul.textContent='';$('sec-extra').hidden=!!list&&!list.length;
-  $('extra-note').textContent=list?'AI가 위 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다. 노인, 장애인, 외국인처럼 목소리가 작은 사람의 의견을 함께 담았습니다.':'위 결과에 빠진 의견이 있는지 AI가 다시 살펴보고 있습니다.';
+  $('extra-note').textContent=list?'위 결과에서 빠져 있던 의견을 더 찾았습니다. 노인, 장애인, 외국인처럼 목소리가 작은 사람의 의견을 함께 담았습니다.':'위 결과에 빠진 의견이 있는지 다시 살펴보고 있습니다.';
   (list||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.t));if(x.d)li.appendChild(el('p','d',x.d));if(x.ask){var q=el('p','d');q.appendChild(el('b',null,'확인할 질문: '));q.appendChild(document.createTextNode(x.ask));li.appendChild(q);}if(x.who){var tg=el('div','tags');tg.appendChild(el('span',null,x.who));li.appendChild(tg);}ul.appendChild(li);});
   if(names)markNames([ul],names);
 }
@@ -1422,7 +1422,7 @@ function buildReportDoc(D,c,rep,model,figs){
     H2('3.1 '+G3[0].name),opinions('cust'),H2('3.2 '+G3[1].name,true),opinions('pot'),H2('3.3 '+G3[2].name,true),opinions('res'));
   if(rep.conflicts.length)ch.push(H2(nConf+' 집단 사이에 엇갈리는 지점',true),table([2500,6526],[[head('쟁점',2500),head('엇갈리는 내용',6526)]].concat(rep.conflicts.map(function(x){return [cell(x.issue,2500,{fill:SOFT,bold:true}),cell(x.detail,6526)];}))),gap());
   if(rep.meet.length)ch.push(H2(nMeet+' 실제로 만나 확인할 집단과 질문',!rep.conflicts.length),table([3300,5726],[[head('만날 집단',3300),head('물어볼 것',5726)]].concat(rep.meet.map(function(x){return [cell(x.group,3300),cell(x.question,5726)];}))),gap());
-  if(rep.extra.length)ch.push(H2(nExtra+' 놓치기 쉬운 의견'),P('AI가 결과를 다시 읽고 빠져 있던 의견을 더 찾은 것입니다.',{keep:true}),table([3526,2000,3500],[[head('의견',3526),head('말할 법한 사람',2000),head('확인할 질문',3500)]].concat(rep.extra.map(function(x){return [cell(x.t,3526),cell(x.who,2000),cell(x.ask,3500)];}))),gap());
+  if(rep.extra.length)ch.push(H2(nExtra+' 놓치기 쉬운 의견'),P('위 결과에서 빠져 있던 의견을 더 찾았습니다.',{keep:true}),table([3526,2000,3500],[[head('의견',3526),head('말할 법한 사람',2000),head('확인할 질문',3500)]].concat(rep.extra.map(function(x){return [cell(x.t,3526),cell(x.who,2000),cell(x.ask,3500)];}))),gap());
   if(rep.must.length)ch.push(H2(nMust+' 직접 확인이 필요한 의견'),P('겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견을 AI가 골랐습니다. 여기에 없는 의견도 실제로 확인해야 합니다.',{keep:true}),table([1700,4326,3000],[[head('집단',1700),head('의견',4326),head('말할 법한 사람',3000)]].concat(rep.must.map(function(x){return [cell(x[0],1700,{fill:SOFT,bold:true}),cell(x[1],4326),cell(x[2],3000)];}))),gap());
   var act=[];[['cust',G3[0].name+': 반영할 사항'],['pot',G3[1].name+(tr?': 승객 확보 방안':': 고객 확보 방안')]].forEach(function(p){(rep.actions[p[0]]||[]).forEach(function(x){act.push([cell(p[1],2300,{fill:SOFT,bold:true}),cell(x.need,3226),cell(x.action,3500)]);});});
   if(act.length)ch.push(H2(nAct+(tr?' 반영할 사항과 승객 확보 방안':' 반영할 사항과 고객 확보 방안')),table([2300,3226,3500],[[head('구분',2300),head('니즈',3226),head('검토할 방안',3500)]].concat(act)),gap());
