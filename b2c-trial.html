@@ -1013,7 +1013,7 @@ function sendRest(id,ticket,read,all){
         function(){if(done)restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.';});
   });
 }
-function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다. 자료를 지우고 싶을 때 이 번호를 알려 주세요.';}
+function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다.';}
 function vocRead(lines){if(lines.length<=READL)return lines;var g={},ks=[];lines.forEach(function(l){var c=classify(l);if(!g[c]){g[c]=[];ks.push(c);}g[c].push(l);});var n=shares(ks.map(function(k){return g[k].length;}),READL),out=[];ks.forEach(function(k,i){out=out.concat(spread(g[k],n[i]));});return out;}
 /* ---------- 민원 파일: 이 화면 안에서만 읽어 ① 칸에 넣고 바로 가린다 ---------- */
 var PCOL=/(^|\s)(이름|성명|성함)$|신청인|신청자|작성자|제안자|민원인|고객명|담당|연락처|전화|휴대|핸드폰|메일|주소|생년|주민등록/,KCOL=/내용|의견|요지|제목|건의|제안|요구/,XCOL=/처리|답변|회신|조치|결과/,NCOL=/번호|일시|일자|날짜|접수일|순번|연번/;
