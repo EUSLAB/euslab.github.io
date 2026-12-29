@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 페르소나 인사이트: 원탁토론 | EUS Lab</title>
+<meta name="description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:title" content="AI 페르소나 인사이트: 원탁토론 | EUS Lab">
+<meta property="og:description" content="EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다. 도시설계, 도시계획, 도시안전 문제를 현장 데이터와 AI로 분석해 디자인 대안, 도시 전략과 계획, 솔루션을 제공합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F3}
+a{color:#0F5A4E}a:hover{color:#0A3F37}
+input,textarea{font:inherit}
+@media (max-width: 760px){header{position:relative}.lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}.hdr-right{width:100%;min-width:0}}
+
+.persona-hero{position:relative;overflow:hidden}.persona-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}.persona-hero>.veil{--e:max(50% + 32px,632px);position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 0%,var(--c) calc(var(--e) - 110px),color-mix(in srgb,var(--c) 94%,transparent) calc(var(--e) - 10px),color-mix(in srgb,var(--c) 28%,transparent) calc(var(--e) + 190px),color-mix(in srgb,var(--c) 12%,transparent) 100%)}.persona-hero>.in{position:relative}
+@media (max-width: 760px){.persona-hero>img{height:250px;object-position:88% 0}.persona-hero>.veil{background:linear-gradient(180deg,transparent 0,transparent 130px,var(--c) 250px)}.persona-hero>.in{padding-top:235px !important}}
+/*nav-dd*/.nav-dd{position:relative}.nav-dd-menu{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:260px;padding:8px;background:#FFFFFF;border:1px solid #E1E5E0;border-radius:12px;box-shadow:0 12px 32px rgba(22,33,28,0.14);flex-direction:column;gap:2px}.nav-dd.open .nav-dd-menu{display:flex}@media (min-width: 761px) and (hover: hover){.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:flex}}.nav-dd-menu a:hover{background:#F2F5F3}@media (max-width: 760px){header{position:relative}header nav{display:grid !important;grid-template-columns:repeat(3,1fr);gap:4px !important;overflow:visible !important;width:100%}header nav > a,header nav .nav-dd-btn{display:block;padding:10px 4px !important;text-align:center;font-size:14px;white-space:nowrap}.nav-dd{position:static}.nav-dd.open .nav-dd-btn{background:#EAF2EF;border-radius:8px}.nav-dd-menu{left:16px;right:16px;top:calc(100% - 4px);min-width:0}header nav .nav-dd-menu a{padding:12px !important;white-space:normal}}/*/nav-dd*/
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+img,video{max-width:100%}
+[id]{scroll-margin-top:16px}
+@media (max-width: 760px){
+  h1{font-size:32px !important;letter-spacing:-0.8px !important}
+  h2{font-size:24px !important}
+  header > div{padding:12px 16px 8px !important;gap:6px !important}
+  header > div > a span:last-child{font-size:10.5px !important}
+  header nav{flex-wrap:nowrap !important;overflow-x:auto;width:100%;font-size:13px !important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{padding:8px 9px !important;white-space:nowrap;flex:0 0 auto}
+  section > div, footer > div{padding-left:18px !important;padding-right:18px !important}
+  section > div{padding-top:36px !important;padding-bottom:36px !important}
+  section[style*="padding"]{padding:32px 18px !important}
+  a[href="#offer"] > div{padding:10px 16px !important}
+  [style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"],[style*="gap: 36px"],[style*="gap: 32px"],[style*="gap: 28px"]{row-gap:18px !important}
+  [style*="padding: 40px;"],[style*="padding: 36px;"],[style*="padding: 32px;"],[style*="padding: 30px;"],[style*="padding: 28px;"],[style*="padding: 26px;"]{padding:20px !important}
+  [style*="padding: 32px 0"]{padding-top:22px !important;padding-bottom:22px !important}
+  [style*="padding: 18px 0"]{padding-top:14px !important;padding-bottom:14px !important}
+  .hero{gap:24px !important}
+  .hero-img{max-width:none !important}
+  table{font-size:13px}
+  .site-logo{height:34px !important}
+  header{position:relative}
+  .lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}
+  .hdr-right{width:100%;min-width:0}
+  .hdr-right > nav{flex:1 1 auto;min-width:0}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #16211C; background: #F5F6F3; word-break: keep-all">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1376px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="EUS Lab 홈" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #16211C">
+<img class="site-logo" src="assets/eus-logo.png" alt="EUS Lab 로고" style="display: block; height: 44px; width: auto">
+<span style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px">EUS Lab</span>
+<span style="font-size: 12px; line-height: 1.4; color: #56625C">Everyday Urban Solutions Lab ·<br>Korea National University of Transportation</span>
+</span>
+</a>
+<div class="hdr-right" style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 14.5px">
+<a href="people.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">구성원</a>
+<a href="index.html#research" style="padding: 12px 10px; text-decoration: none; color: #2A3430">연구분야</a>
+<a href="index.html#news" style="padding: 12px 10px; text-decoration: none; color: #2A3430">논문·소식</a>
+<a href="projects.html" style="padding: 12px 10px; text-decoration: none; color: #2A3430">프로젝트</a>
+<div class="nav-dd">
+<a class="nav-dd-btn" href="index.html#solutions" aria-haspopup="true" style="padding: 12px 10px; text-decoration: none; color: #0F5A4E; font-weight: 700">AI Solution <span aria-hidden="true" style="font-size: 10px">▾</span></a>
+<div class="nav-dd-menu">
+<a href="solution-local.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: Civic</span><span class="dd-sub" style="font-size: 12px; color: #56625C">시·군·구 지방정부용</span></a>
+<a href="solution-round.html" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0F5A4E"><span style="font-size: 14.5px; font-weight: 700">AI 페르소나 인사이트: 원탁토론</span><span class="dd-sub" style="font-size: 12px; color: #56625C">지자체 주민 원탁토론 준비용</span></a>
+<a href="solution-public.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: B2C</span><span class="dd-sub" style="font-size: 12px; color: #56625C">공공기관 · 지방공기업용</span></a>
+<a href="solution-edge.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 온사이트 세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">건설현장 · 시설물 안전관리용</span></a>
+<a href="solution-road.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 로드세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">보호구역·사고다발지역 진단용 · 개발 중</span></a>
+<a href="solution-cogni.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI Cogni-Safe</span><span class="dd-sub" style="font-size: 12px; color: #56625C">자율주행 보행자 안전용 · 개발 중</span></a>
+</div>
+</div>
+<a href="index.html#join" style="padding: 12px 14px; text-decoration: none; color: #2A3430; background: #ECEEEA; border-radius: 8px">학생 모집</a>
+</nav>
+<a class="lang-switch" href="en/index.html" lang="en" title="English" style="padding: 6px 10px; border: 1px solid #C9D2CD; border-radius: 6px; text-decoration: none; color: #2A3430; font-size: 13px; font-weight: 700">EN</a>
+</div>
+</div>
+</header>
+
+<section style="background: #12485A; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; justify-content: space-between">
+<div style="flex: 0 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #F2B48F">지방정부용 AI 솔루션</p>
+<h1 style="margin: 0; font-size: 50px; line-height: 1.25; letter-spacing: -1.5px">AI 페르소나 인사이트: 원탁토론</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; color: #FFFFFF">주민이 둘러앉기 전에, 이야기할 거리를 먼저 준비합니다.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #D9E8ED">안건과 요약본을 넣으면 모둠에서 쓸 쟁점 카드와 토론 질문, 자리에 없는 사람들의 관점, 받아들일 수 있는 조건, 진행 순서를 정리합니다. 토론을 이끄는 진행자와 담당 공무원을 위한 준비 자료입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="round-trial.html" style="padding: 15px 24px; background: #F2B48F; color: #12485A; text-decoration: none; border-radius: 8px; font-weight: 700">시작하기</a>
+<a href="#report" style="padding: 15px 24px; border: 1px solid #8CC3D3; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">결과물 보기</a>
+<a href="#contact" style="padding: 15px 24px; background: #FFFFFF; color: #12485A; text-decoration: none; border-radius: 8px; font-weight: 700">문의</a>
+</div>
+</div>
+<svg viewBox="0 0 460 400" role="img" aria-label="원탁에 둘러앉은 주민들과, 나오지 못한 사람을 뜻하는 점선 빈자리 두 곳을 그린 그림" style="flex: 1 1 340px; min-width: 0; max-width: 460px; width: 100%; height: auto; display: block"><ellipse cx="230" cy="200" rx="112" ry="96" fill="#1D6177" stroke="#8CC3D3" stroke-width="2"/><circle cx="128" cy="93" r="26" fill="#B9A2F5"/><circle cx="74" cy="176" r="26" fill="#F2B28F"/><circle cx="176" cy="332" r="26" fill="#5CC8E8"/><circle cx="284" cy="332" r="26" fill="#F08FA8"/><circle cx="367" cy="270" r="26" fill="#B9A2F5"/><circle cx="332" cy="93" r="26" fill="#7EE0B8"/><circle cx="230" cy="60" r="26" fill="#5CC8E8"/><circle cx="230" cy="53" r="9" fill="#0C3442"/><path d="M215 77a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="332" cy="86" r="9" fill="#0C3442"/><path d="M317 110a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="386" cy="176" r="25" fill="none" stroke="#F2B48F" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="367" cy="263" r="9" fill="#0C3442"/><path d="M352 287a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="284" cy="325" r="9" fill="#0C3442"/><path d="M269 349a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="176" cy="325" r="9" fill="#0C3442"/><path d="M161 349a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="93" cy="270" r="25" fill="none" stroke="#F2B48F" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="74" cy="169" r="9" fill="#0C3442"/><path d="M59 193a15 14 0 0 1 30 0z" fill="#0C3442"/><circle cx="128" cy="86" r="9" fill="#0C3442"/><path d="M113 110a15 14 0 0 1 30 0z" fill="#0C3442"/><rect x="166" y="156" width="46" height="32" rx="5" fill="#FFFFFF"/><path d="M174 167h30M174 176h20" stroke="#12485A" stroke-width="3" stroke-linecap="round"/><rect x="248" y="156" width="46" height="32" rx="5" fill="#FFFFFF"/><path d="M256 167h30M256 176h20" stroke="#12485A" stroke-width="3" stroke-linecap="round"/><rect x="166" y="212" width="46" height="32" rx="5" fill="#FFFFFF"/><path d="M174 223h30M174 232h20" stroke="#12485A" stroke-width="3" stroke-linecap="round"/><rect x="248" y="212" width="46" height="32" rx="5" fill="#FFFFFF"/><path d="M256 223h30M256 232h20" stroke="#12485A" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+</section>
+
+<section id="how" style="background: #F5F6F3; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 26px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">토론 준비에 이렇게 씁니다</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<div style="padding: 22px 24px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px; color: #12485A">1. 토론 전</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">지역과 토론 대상 범위를 고르고 안건 요약본을 넣습니다. 행정이 미리 답을 준비할 질문도 함께 나옵니다.</p></div>
+<div style="padding: 22px 24px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px; color: #12485A">2. 모둠 토론</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">참여자가 자기 의견을 먼저 적은 뒤, 모둠마다 쟁점 카드를 나눠 받고 열린 질문으로 이야기합니다.</p></div>
+<div style="padding: 22px 24px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px; color: #12485A">3. 빠진 목소리 살피기</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">안건의 영향을 받지만 자리에 나오기 어려운 사람들의 관점을 소개하고, 받아들일 수 있는 조건을 함께 찾습니다.</p></div>
+</div>
+</div>
+</section>
+
+<section id="trial" style="background: #EDF1F7; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #A5461A">베타 버전 · 무료</p>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">우리 지역 원탁토론을 준비해 보세요</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3D4843">지자체 전체 주민이나 특정 읍·면·동 주민을 대상으로 고르고, 안건 제목과 요약본을 넣으면 됩니다. 적은 내용은 동의를 받아 저장하고, 시스템 개선과 연구에 씁니다.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843"><b>소속이 확인된 지자체만 쓸 수 있습니다.</b> Civic 참여 코드가 있으면 그대로 쓰시면 됩니다. 코드가 없으면 기관 메일로 신청하시면 소속을 확인한 뒤 참여 코드(사용 기간 기본 1개월)를 보내 드립니다. 신청 방법은 시작 화면에 있습니다.</p>
+</div>
+<a href="round-trial.html" style="flex: 0 0 auto; padding: 17px 30px; background: #12485A; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-size: 17px; font-weight: 700">시작하기 →</a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">이런 문제를 해결합니다</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 19px">자리에 없는 사람</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">토론에 나올 시간을 내기 어려운 주민의 사정은 이야기에서 빠지기 쉽습니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 19px">찬반으로 갈리는 토론</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">찬성과 반대만 물으면 어떤 조건이면 받아들일 수 있는지가 드러나지 않습니다.</p></div>
+<div style="padding: 30px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 16px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 19px">준비에 드는 품</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">안건마다 쟁점과 질문, 진행 순서를 새로 짜는 일이 담당자에게 큰 부담입니다.</p></div>
+</div>
+</section>
+
+<section id="report" style="background: #FFFFFF; border-top: 1px solid #E1E5E0; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #12485A; letter-spacing: 1px">RESULT</p>
+<h2 style="margin: 0; font-size: 32px; line-height: 1.35; letter-spacing: -0.8px">결과물:<br>원탁토론 준비 자료</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.9; color: #3D4843">
+<li><b style="color: #16211C">쟁점 카드</b> 4장과 모둠 토론 질문</li>
+<li>이 자리에 <b style="color: #16211C">없을 수 있는 사람들</b>의 관점</li>
+<li><b style="color: #16211C">받아들일 수 있는 조건</b></li>
+<li>토론 전에 행정이 답을 준비할 질문</li>
+<li>진행 순서와 진행할 때 유의할 점</li>
+</ul>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3D4843">글로 정리해 복사할 수 있어 진행자용 문서에 바로 붙여 넣습니다. 찬반 비율 같은 여론 수치는 내지 않습니다. 전체 예시는 <a href="round-trial.html#result">시작 화면</a>에서 코드 없이 볼 수 있습니다.</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; padding: 24px; border: 1px solid #C9DDE4; border-top: 5px solid #12485A; border-radius: 16px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(18, 72, 90, 0.12); display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6">
+<span style="font-size: 13px; font-weight: 700; color: #12485A">쟁점 카드 예시 · 원도심 차 없는 거리</span>
+<b style="font-size: 20px">주차와 우회 교통</b>
+<span style="color: #3D4843">막힌 구간의 차가 주변 골목으로 몰리고 주차할 곳이 줄어든다는 걱정입니다.</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="padding: 8px 12px; border-radius: 8px; background: #E6F0F3"><b>인접 골목 주민</b> · 우회하는 차와 불법 주차가 집 앞 골목으로 들어올 것을 걱정합니다.</li><li style="padding: 8px 12px; border-radius: 8px; background: #E6F0F3"><b>주말에 차로 오는 방문객</b> · 가까운 주차장만 안내되면 조금 걷는 것은 괜찮다고 합니다.</li><li style="padding: 8px 12px; border-radius: 8px; background: #E6F0F3"><b>버스를 타는 주민</b> · 정류장이 옮겨져 더 걸어야 하는지 알고 싶어 합니다.</li></ul>
+<p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #12485A; color: #FFFFFF; font-weight: 700"><span style="display: block; font-size: 13px">토론 질문</span>차를 어디에 세우고 어디로 돌아가게 하면 주변 동네의 불편이 가장 적을까요?</p>
+</div>
+</div>
+</section>
+
+<section style="background: #F5F6F3; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px">
+<div style="padding: 24px 28px; background: #FFFFFF; border-left: 4px solid #12485A; border-radius: 12px">
+<h3 style="margin: 0 0 8px; font-size: 17px">안내</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3D4843">AI 시뮬레이션 예시이며 실제 조사가 아닙니다. 시스템 분석 결과가 여론조사, 설문조사를 대체하지는 못합니다. 본 분석은 어떤 집단에게 무엇을 물어야 할지와 놓치기 쉬운 소외계층의 쟁점을 미리 파악해 줌으로써, 정확한 의견 청취 설계뿐만 아니라 실제 계획과 사업 운영 전반의 실효성을 높이는 데 기여합니다.</p>
+</div>
+</div>
+</section>
+
+<section id="record" style="background: #FFFFFF; border-top: 1px solid #E1E5E0; border-bottom: 1px solid #E1E5E0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">관련 논문</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #16211C">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2026.10</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">도시 기반시설 입지계획의 사전 진단을 위한 합성 페르소나 설문의 재현 충실도와 한계</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">박주현, 최혜인, 김용진. 대한국토·도시계획학회 2026 추계학술대회 · 우수논문상</span></div></div>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">관련 연구과제</h2>
+<div style="display: flex; flex-direction: column; border-top: 2px solid #16211C">
+<div style="display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid #E1E5E0"><span style="flex: 0 0 72px; font-size: 14px; line-height: 1.8; color: #56625C">2026</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 1.6">한국연구재단 핵심연구 2026</span><span style="font-size: 14px; line-height: 1.6; color: #56625C">AIDC 입지 선정에서의 AI 합성페르소나 사전 숙의 시스템</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.8px">문의</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3D4843">내용을 적고 버튼을 누르면 메일 작성 창이 열립니다.</p>
+</div>
+<form data-mail="문의 (AI 페르소나 인사이트: 원탁토론)" style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-radius: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">소속기관<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">담당 부서·담당자<input type="text" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">연락처(이메일)<input type="email" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: 1 / -1">적용하려는 사업·정책<textarea rows="4" style="padding: 12px; border: 1px solid #C9D0CA; border-radius: 8px; resize: vertical"></textarea></label>
+<button type="submit" style="grid-column: 1 / -1; padding: 15px; background: #12485A; color: #FFFFFF; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">문의 보내기</button>
+</form>
+</section>
+
+<footer style="background: #16211C; color: #C9D2CD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; line-height: 1.8">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF">EUS Lab</span>
+<span>국립한국교통대학교 도시·교통공학과</span>
+<span>건설환경관 311호</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<span>지도교수 김용진</span>
+<span>yj-kim@ut.ac.kr · 043-841-5419</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('form[data-mail]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var lines=[];
+    f.querySelectorAll('label').forEach(function(l){
+      var el=l.querySelector('input,textarea'); if(!el) return;
+      lines.push(l.firstChild.textContent.trim()+': '+el.value);
+    });
+    location.href='mailto:yj-kim@ut.ac.kr?subject='+encodeURIComponent(f.getAttribute('data-mail'))+'&body='+encodeURIComponent(lines.join('\n'));
+  });
+});
+</script>
+<script>
+(function(){
+var dd=document.querySelector('.nav-dd');if(!dd)return;
+var b=dd.querySelector('.nav-dd-btn'),q=window.matchMedia('(max-width: 760px), (hover: none)');
+function set(o){dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.setAttribute('aria-expanded','false');
+b.addEventListener('click',function(e){if(!q.matches)return;e.preventDefault();set(!dd.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!dd.contains(e.target)||e.target.closest('.nav-dd-menu a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
