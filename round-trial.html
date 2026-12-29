@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 페르소나 인사이트: 원탁토론 | EUS Lab</title>
+<title>AI 페르소나 인사이트: Forum | EUS Lab</title>
 <meta name="description" content="지자체와 안건, 안건 요약본을 넣으면 주민 원탁토론에서 쓸 이슈 카드, 토론 질문, 자리에 없는 사람들의 관점, 받아들일 수 있는 조건, 진행 순서를 정리합니다. AI 시뮬레이션 예시이며 실제 조사가 아닙니다.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -65,7 +65,7 @@ button,select,input{font:inherit;color:inherit}
 <a class="nav-dd-btn" href="index.html#solutions" aria-haspopup="true" style="padding: 12px 10px; text-decoration: none; color: #0F5A4E; font-weight: 700">AI Solution <span aria-hidden="true" style="font-size: 10px">▾</span></a>
 <div class="nav-dd-menu">
 <a href="solution-local.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: Civic</span><span class="dd-sub" style="font-size: 12px; color: #56625C">시·군·구 지방정부용</span></a>
-<a href="solution-round.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0F5A4E"><span style="font-size: 14.5px; font-weight: 700">AI 페르소나 인사이트: 원탁토론</span><span class="dd-sub" style="font-size: 12px; color: #56625C">지자체 주민 원탁토론 준비용</span></a>
+<a href="solution-round.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #0F5A4E"><span style="font-size: 14.5px; font-weight: 700">AI 페르소나 인사이트: Forum</span><span class="dd-sub" style="font-size: 12px; color: #56625C">지자체 주민 토론 준비용</span></a>
 <a href="solution-public.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 페르소나 인사이트: B2C</span><span class="dd-sub" style="font-size: 12px; color: #56625C">공공기관 · 지방공기업용</span></a>
 <a href="solution-edge.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 온사이트 세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">건설현장 · 시설물 안전관리용</span></a>
 <a href="solution-road.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #16211C"><span style="font-size: 14.5px; font-weight: 500">AI 로드세이프</span><span class="dd-sub" style="font-size: 12px; color: #56625C">보호구역·사고다발지역 진단용 · 개발 중</span></a>
@@ -80,7 +80,7 @@ button,select,input{font:inherit;color:inherit}
 </header>
 </div>
 <main class="wrap">
-<a class="back" href="solution-round.html">← AI 페르소나 인사이트: 원탁토론 소개로 돌아가기</a>
+<a class="back" href="solution-round.html">← AI 페르소나 인사이트: Forum 소개로 돌아가기</a>
 
 <style>
 .top h1{font-size:1.45rem;font-weight:800;line-height:1.25}
@@ -92,7 +92,7 @@ button,select,input{font:inherit;color:inherit}
 mark.nm{background:transparent;color:inherit;font-weight:800;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 <div class="top">
-  <h1>AI 페르소나 인사이트: 원탁토론 <span class="beta">베타</span></h1>
+  <h1>AI 페르소나 인사이트: Forum <span class="beta">베타</span></h1>
   <p class="sub">1단계 · LLM 기반 · 진행자와 담당 공무원, 지역 주민을 위한 준비 자료</p>
   <p>안건과 요약본을 넣으면 주민 원탁토론에서 바로 쓸 수 있는 토론할 만한 이슈와 찬성·반대의 근거, 토론 질문, 자리에 없는 사람들의 관점, 진행 순서를 정리합니다.</p>
   <div class="demo-note" id="mode-note"><b>AI 시뮬레이션 예시이며 실제 조사가 아닙니다.</b>시스템 분석 결과가 여론조사, 설문조사를 대체하지는 못합니다. 본 분석은 어떤 집단에게 무엇을 물어야 할지와 놓치기 쉬운 소외계층의 쟁점을 미리 파악해 줌으로써, 정확한 의견 청취 설계뿐만 아니라 실제 계획과 사업 운영 전반의 실효성을 높이는 데 기여합니다.</div>
@@ -885,7 +885,7 @@ render({ran:false},FALLBACK,false);
 $('res-meta').textContent=RELAY?'예시 화면 · 참여 코드를 넣고 시작하면 넣은 안건으로 새로 정리합니다':'예시 화면 · 미리 넣어 둔 내용입니다';
 
 /* ---------- 참여 코드: 코드마다 기관이 하나로 정해져 있다 ---------- */
-var code='',lab=false,CODEWHY={code:'맞지 않는 코드입니다. 받으신 코드를 다시 확인해 주세요.',service:'다른 시스템의 코드입니다. 지자체용(Civic·원탁토론) 코드를 넣어 주세요.',expired:'사용 기간이 지났거나 중지된 코드입니다. 새 코드를 신청해 주세요.',tries:'맞지 않는 코드를 여러 번 넣어 오늘은 확인할 수 없습니다.',off:'지금은 AI와 연결되지 않아 시작할 수 없습니다.',net:'코드를 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'};
+var code='',lab=false,CODEWHY={code:'맞지 않는 코드입니다. 받으신 코드를 다시 확인해 주세요.',service:'다른 시스템의 코드입니다. 지자체용(Civic·Forum) 코드를 넣어 주세요.',expired:'사용 기간이 지났거나 중지된 코드입니다. 새 코드를 신청해 주세요.',tries:'맞지 않는 코드를 여러 번 넣어 오늘은 확인할 수 없습니다.',off:'지금은 AI와 연결되지 않아 시작할 수 없습니다.',net:'코드를 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'};
 function keepCode(v){try{if(v)sessionStorage.setItem('code-civic',v);else sessionStorage.removeItem('code-civic');}catch(e){}}
 function codeMsg(t,bad){$('code-msg').textContent=t;$('code-msg').className='hint'+(bad?' code-warn':'');}
 function lockCode(msg){code='';keepCode('');document.body.classList.add('locked');$('code-in').hidden=false;$('apply').hidden=false;$('code-ok').hidden=true;codeMsg(msg||'',!!msg);}
@@ -905,7 +905,7 @@ function unlock(t){state.sido=t[0];state.unit=t[1]?'sgg':'sido';selSido.value=t[
 $('code-form').addEventListener('submit',function(e){e.preventDefault();checkCode($('code').value);});
 $('code-out').addEventListener('click',function(){if(running)return;lockCode('');location.reload();});
 (function(){
-  var to=String(window.CIVIC_APPLY_EMAIL||''),sub='[참여 코드 신청] AI 페르소나 인사이트: 원탁토론',body=['기관 이름: ','부서와 직위: ','이름: ','토론할 안건: ','','* 소속 확인을 위해 기관 메일 주소로 보내 주세요. 코드는 이 메일 주소로 답장해 드립니다.','* 적어 주신 정보는 소속 확인과 코드 안내에만 씁니다.'].join('\n');
+  var to=String(window.CIVIC_APPLY_EMAIL||''),sub='[참여 코드 신청] AI 페르소나 인사이트: Forum',body=['기관 이름: ','부서와 직위: ','이름: ','토론할 안건: ','','* 소속 확인을 위해 기관 메일 주소로 보내 주세요. 코드는 이 메일 주소로 답장해 드립니다.','* 적어 주신 정보는 소속 확인과 코드 안내에만 씁니다.'].join('\n');
   $('apply-mail').href='mailto:'+to+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
   $('apply-addr').textContent=to;$('apply-addr').href=$('apply-mail').href;
   $('apply-copy').addEventListener('click',function(){
