@@ -25,7 +25,7 @@
 <style>
 body{margin:0;background:#F5F6F3}
 a{color:#0F5A4E}a:hover{color:#0A3F37}
-@media (max-width: 760px){.hero-bg{background-position:70% center !important}.hero-shade{background:linear-gradient(180deg, rgba(9,27,48,0.92), rgba(9,27,48,0.85)) !important}}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}.hero-row img{display:block;width:100%;height:auto}@media (max-width: 960px){.hero-row{grid-template-columns:minmax(0,1fr)}.hero-row img{max-width:440px;margin:0 auto}}
 
 @media (max-width: 760px){header{position:relative}.lang-switch{position:absolute;top:14px;right:16px;margin:0 !important;background:#FFFFFF;z-index:2}.hdr-right{width:100%;min-width:0}}
 
@@ -61,6 +61,9 @@ img,video{max-width:100%}
   .hdr-right > nav{flex:1 1 auto;min-width:0}
 }
 </style>
+<style>@media (max-width: 760px){.pj-img{margin:-20px -20px 4px !important}}</style>
+<style>@media (max-width: 760px){section[style*="padding"] > div[style*="align-items: flex-end"],section[style*="padding"] > div[style*="display: grid"]{padding:0 !important}}</style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <div style="font-family: 'Noto Sans KR', sans-serif; color: #16211C; background: #F5F6F3; word-break: keep-all">
@@ -97,19 +100,20 @@ img,video{max-width:100%}
 </div>
 </div>
 </header>
+<script src="site-nav.js"></script>
 
-<section class="hero-bg" style="position: relative; overflow: hidden; background-color: #0E2A47; background-image: url('assets/hero-ai-city-v2.jpg'); background-size: cover; background-position: right center; background-repeat: no-repeat">
-<div class="hero-shade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 27, 48, 0.96) 0%, rgba(9, 27, 48, 0.92) 40%, rgba(9, 27, 48, 0.55) 63%, rgba(9, 27, 48, 0.15) 100%)"></div>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 110px 32px 120px">
+<section class="hero-bg" style="background: linear-gradient(100deg, #091B30 0%, #0E2A47 55%, #14406A 100%)">
+<div class="hero-row" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; color: #7FE0C4; letter-spacing: 1px">URBAN DESIGN · URBAN STRATEGY · URBAN SAFETY · URBAN AI</p>
-<h1 style="margin: 0; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.3; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">사람의 관점에서 도시 문제를 풀고,<br>일상에서 작동하는 해법을 만듭니다</h1>
+<h1 style="margin: 0; font-size: clamp(30px, 3.1vw, 40px); line-height: 1.3; font-weight: 700; letter-spacing: -1.5px; color: #FFFFFF">사람의 관점에서 도시 문제를 풀고,<br>일상에서 작동하는 해법을 만듭니다</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #D6E2EE; max-width: 640px">EUS Lab(Everyday Urban Solutions Laboratory)은 국립한국교통대학교 도시교통건설환경공학부 김용진 교수 연구실입니다.<br>다양한 도시 문제를 사람의 일상에서 출발해 살피고 현장 데이터로 분석합니다.<br>이를 바탕으로 도시계획·도시설계 대안과 도시전략을 마련하고, 현장에서 쓸 수 있는 AI 기반 해법을 제공합니다.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 <a href="#research" style="padding: 14px 22px; background: #FFFFFF; color: #10253F; text-decoration: none; border-radius: 8px; font-weight: 500">연구분야 보기</a>
 <a href="people.html" style="padding: 14px 22px; border: 1px solid rgba(255, 255, 255, 0.7); color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 500">구성원 소개</a>
 </div>
 </div>
+<img src="assets/hero-city-people.webp" alt="" width="810" height="606">
 </div>
 </section>
 
@@ -158,18 +162,21 @@ img,video{max-width:100%}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
 <a href="projects.html#ongoing" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-top: 4px solid #0F5A4E; border-radius: 16px; text-decoration: none; color: #16211C">
+<span class="pj-img" style="display: block; margin: -32px -32px 8px; background: #152F4F; border-radius: 12px 12px 0 0; overflow: hidden; aspect-ratio: 16 / 9"><svg viewBox="0 0 480 270" role="img" aria-label="일자리, 주거, 여가가 한 생활권 안에서 이어지는 개념도" style="display: block; width: 100%; height: 100%" fill="none" stroke="#9CC9DD" stroke-width="2" font-family="Noto Sans KR, sans-serif"><path d="M40 224 L150 40 L352 32 L446 128 L398 236 L196 250 Z" stroke-dasharray="6 7" stroke-opacity=".65"/><path d="M240 84 L150 186 M240 84 L330 186 M150 186 L330 186" stroke-width="3"/><circle cx="240" cy="84" r="42" fill="#152F4F" stroke="none"/><circle cx="240" cy="84" r="42" fill="#F2B48F" fill-opacity=".28" stroke="#F2B48F"/><text x="240" y="90" text-anchor="middle" fill="#FFFFFF" stroke="none" font-size="19" font-weight="700">일자리</text><circle cx="150" cy="186" r="42" fill="#152F4F" stroke="none"/><circle cx="150" cy="186" r="42" fill="#7FE0C4" fill-opacity=".28" stroke="#7FE0C4"/><text x="150" y="192" text-anchor="middle" fill="#FFFFFF" stroke="none" font-size="19" font-weight="700">주거</text><circle cx="330" cy="186" r="42" fill="#152F4F" stroke="none"/><circle cx="330" cy="186" r="42" fill="#9CC9FF" fill-opacity=".28" stroke="#9CC9FF"/><text x="330" y="192" text-anchor="middle" fill="#FFFFFF" stroke="none" font-size="19" font-weight="700">여가</text></svg></span>
 <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px"><span style="font-size: 15px; font-weight: 700; color: #B4501F">경기 용인</span><span style="font-size: 13px; font-weight: 700; color: #0F5A4E; background: #E4EFEA; padding: 4px 10px; border-radius: 999px">진행 중</span></span>
 <span style="font-size: 21px; line-height: 1.45; font-weight: 700">용인권 직주락 수요 분석 연구</span>
 <span style="font-size: 15px; line-height: 1.7; color: #3D4843">용인권 공공주택지구의 일자리·주거·여가 수요를 분석하고 특화 방안을 찾습니다.</span>
 <span style="margin-top: auto; padding-top: 6px; font-size: 14px; color: #56625C">2025 ~ 현재 · 한국토지주택공사</span>
 </a>
 <a href="projects.html#done" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-top: 4px solid #0F5A4E; border-radius: 16px; text-decoration: none; color: #16211C">
+<span class="pj-img" style="display: block; margin: -32px -32px 8px; background: #152F4F; border-radius: 12px 12px 0 0; overflow: hidden; aspect-ratio: 16 / 9"><img src="assets/project-sejong.jpg" alt="행복도시의 생활권별 계획 수립 연도를 색으로 구분한 지도" width="960" height="540" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px"><span style="font-size: 15px; font-weight: 700; color: #B4501F">세종 행복도시</span></span>
 <span style="font-size: 21px; line-height: 1.45; font-weight: 700">행복도시 건설 개선전략</span>
 <span style="font-size: 15px; line-height: 1.7; color: #3D4843">행정중심복합도시의 도시건설 과정을 살펴 개선 전략을 제시했습니다.</span>
 <span style="margin-top: auto; padding-top: 6px; font-size: 14px; color: #56625C">2023 ~ 2025 · 한국토지주택공사</span>
 </a>
 <a href="projects.html#done" style="display: flex; flex-direction: column; gap: 14px; padding: 32px; background: #FFFFFF; border: 1px solid #E1E5E0; border-top: 4px solid #0F5A4E; border-radius: 16px; text-decoration: none; color: #16211C">
+<span class="pj-img" style="display: block; margin: -32px -32px 8px; background: #152F4F; border-radius: 12px 12px 0 0; overflow: hidden; aspect-ratio: 16 / 9"><svg viewBox="0 0 480 270" role="img" aria-label="생활권의 길을 오가는 사람들과 생활시설의 이용 범위를 나타낸 개념도" style="display: block; width: 100%; height: 100%" fill="none" stroke="#9CC9DD" stroke-width="2" font-family="Noto Sans KR, sans-serif"><g stroke-opacity=".38"><path d="M80 20 V250"/><path d="M160 20 V250"/><path d="M240 20 V250"/><path d="M320 20 V250"/><path d="M400 20 V250"/><path d="M30 55 H450"/><path d="M30 108 H450"/><path d="M30 161 H450"/><path d="M30 214 H450"/></g><circle cx="160" cy="108" r="66" fill="#7FE0C4" fill-opacity=".14" stroke="#7FE0C4" stroke-dasharray="5 6"/><circle cx="320" cy="161" r="66" fill="#7FE0C4" fill-opacity=".14" stroke="#7FE0C4" stroke-dasharray="5 6"/><circle cx="156" cy="161" r="5" fill="#F2B48F" stroke="none"/><circle cx="80" cy="210" r="5" fill="#D6E2EE" stroke="none"/><circle cx="238" cy="214" r="5" fill="#D6E2EE" stroke="none"/><circle cx="160" cy="49" r="5" fill="#D6E2EE" stroke="none"/><circle cx="70" cy="55" r="5" fill="#F2B48F" stroke="none"/><circle cx="320" cy="166" r="5" fill="#D6E2EE" stroke="none"/><circle cx="184" cy="55" r="5" fill="#D6E2EE" stroke="none"/><circle cx="160" cy="159" r="5" fill="#D6E2EE" stroke="none"/><circle cx="310" cy="161" r="5" fill="#F2B48F" stroke="none"/><circle cx="240" cy="225" r="5" fill="#D6E2EE" stroke="none"/><circle cx="124" cy="55" r="5" fill="#D6E2EE" stroke="none"/><circle cx="240" cy="80" r="5" fill="#D6E2EE" stroke="none"/><circle cx="49" cy="161" r="5" fill="#F2B48F" stroke="none"/><circle cx="240" cy="75" r="5" fill="#D6E2EE" stroke="none"/><circle cx="120" cy="161" r="5" fill="#D6E2EE" stroke="none"/><circle cx="240" cy="186" r="5" fill="#D6E2EE" stroke="none"/><circle cx="410" cy="161" r="5" fill="#F2B48F" stroke="none"/><circle cx="80" cy="242" r="5" fill="#D6E2EE" stroke="none"/><circle cx="346" cy="161" r="5" fill="#D6E2EE" stroke="none"/><circle cx="320" cy="155" r="5" fill="#D6E2EE" stroke="none"/><circle cx="163" cy="108" r="5" fill="#F2B48F" stroke="none"/><circle cx="160" cy="147" r="5" fill="#D6E2EE" stroke="none"/><circle cx="179" cy="55" r="5" fill="#D6E2EE" stroke="none"/><circle cx="400" cy="241" r="5" fill="#D6E2EE" stroke="none"/><circle cx="189" cy="55" r="5" fill="#F2B48F" stroke="none"/><circle cx="240" cy="172" r="5" fill="#D6E2EE" stroke="none"/><circle cx="396" cy="161" r="5" fill="#D6E2EE" stroke="none"/><circle cx="400" cy="75" r="5" fill="#D6E2EE" stroke="none"/><circle cx="247" cy="214" r="5" fill="#F2B48F" stroke="none"/><circle cx="400" cy="99" r="5" fill="#D6E2EE" stroke="none"/><circle cx="256" cy="214" r="5" fill="#D6E2EE" stroke="none"/><circle cx="160" cy="85" r="5" fill="#D6E2EE" stroke="none"/><circle cx="192" cy="161" r="5" fill="#F2B48F" stroke="none"/><circle cx="80" cy="46" r="5" fill="#D6E2EE" stroke="none"/><rect x="150" y="98" width="20" height="20" rx="4" fill="#7FE0C4" stroke="none"/><rect x="310" y="151" width="20" height="20" rx="4" fill="#7FE0C4" stroke="none"/></svg></span>
 <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px"><span style="font-size: 15px; font-weight: 700; color: #B4501F">공간복지</span></span>
 <span style="font-size: 21px; line-height: 1.45; font-weight: 700">감염병 취약계층의 지속가능 일상생활을 위한 도시계획기법 연구</span>
 <span style="font-size: 15px; line-height: 1.7; color: #3D4843">행위자기반 모델을 이용해 공간복지형 도시계획 기법을 연구했습니다.</span>

@@ -1,0 +1,21 @@
+/* 휴대전화 머리 부분: 로고 한 줄과 "메뉴" 단추. 모든 페이지가 함께 씀 */
+.menu-btn{display:none}
+@media (max-width:760px){
+  header.js-menu>div{padding:10px 16px !important;gap:0 !important;min-height:60px}
+  header.js-menu>div>a{min-height:40px;gap:10px !important;padding-right:120px}
+  header.js-menu .site-logo{height:30px !important}
+  header.js-menu>div>a>span>span:first-child{font-size:20px !important;line-height:1.15}
+  header.js-menu>div>a>span>span:last-child{font-size:0 !important;line-height:1.3 !important}
+  header.js-menu>div>a>span>span:last-child br{display:none}
+  header.js-menu>div>a>span>span:last-child::after{content:"국립한국교통대학교";font-size:11.5px;color:#56625C}
+  html[lang=en] header.js-menu>div>a>span>span:last-child::after{content:"Everyday Urban Solutions Lab";font-size:10.5px;white-space:nowrap}
+  html[lang=en] header.js-menu .lang-switch{right:88px !important}
+  html[lang=en] header.js-menu .menu-btn{min-width:64px}
+  header.js-menu .lang-switch{top:12px !important;right:82px !important;min-height:36px;display:flex;align-items:center}
+  header.js-menu .menu-btn{display:block;position:absolute;top:12px;right:16px;z-index:3;min-width:58px;height:36px;padding:0 12px;border:1px solid #0F5A4E;border-radius:6px;background:#0F5A4E;color:#FFFFFF;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer}
+  header.js-menu .menu-btn:focus-visible{outline:3px solid #0F5A4E;outline-offset:2px}
+  header.js-menu nav{display:none !important}
+  header.js-menu.menu-open nav{display:flex !important;flex-direction:column;align-items:stretch !important;gap:0 !important;margin-top:10px;border-top:1px solid #E1E5E0;overflow:visible !important}
+  header.js-menu.menu-open nav>a,header.js-menu.menu-open nav .nav-dd-btn{display:block;padding:13px 4px !important;text-align:left;font-size:16px !important;background:none !important;border-radius:0 !important;border-bottom:1px solid #EDF0EC}
+  header.js-menu .nav-dd-menu{position:static;min-width:0;padding:4px 0 8px 12px;border:0;border-bottom:1px solid #EDF0EC;border-radius:0;box-shadow:none}
+}

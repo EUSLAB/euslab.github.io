@@ -40,3 +40,18 @@
 .askg li{padding:10px 12px;border-radius:10px;background:var(--soft)}
 .askg .q{font-weight:800}.askg .n{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
 @media print{.pgnav,.navrow,.foldall,.mini-btn{display:none!important}}
+/* 글자 크기와 너비를 소개 페이지에 맞춤 */
+html{font-size:17px}
+body{font-size:1rem!important}
+main.wrap{max-width:1200px;padding:28px 32px 64px;gap:20px}
+main.wrap .top h1{font-size:36px;line-height:1.3;letter-spacing:-.8px}
+main.wrap .top .sub{font-size:1.06rem}
+main.wrap .top p,main.wrap .demo-note,main.wrap .notice,main.wrap .privacy{max-width:860px}
+main.wrap .hint{font-size:.9rem}
+main.wrap .beta,.flist .tg,.sil .ev,.issue-list .ev,.panel.fold>h3::after{font-size:.82rem}
+.flist li{padding:14px 16px;font-size:.95rem}
+.flist b{margin-bottom:2px}
+@media (max-width:760px){
+  main.wrap{padding:16px 16px 48px;gap:16px}
+  main.wrap .top h1{font-size:27px}
+}
