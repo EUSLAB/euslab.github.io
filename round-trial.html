@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 페르소나 인사이트: Forum | EUS Lab</title>
+<link rel="stylesheet" href="trial-flow.css">
 <meta name="description" content="지자체와 안건, 안건 요약본을 넣으면 주민 원탁토론에서 쓸 이슈 카드, 토론 질문, 자리에 없는 사람들의 관점, 받아들일 수 있는 조건, 진행 순서를 정리합니다. AI 시뮬레이션 예시이며 실제 조사가 아닙니다.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -117,6 +118,8 @@ mark.nm{background:transparent;color:inherit;font-weight:800;text-decoration:und
 .codeok{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!important}
 </style>
+<ol class="pgnav" id="pgnav" aria-label="진행 단계"><li><button type="button" aria-current="step">1 소개</button></li><li><button type="button" disabled>2 설정</button></li><li><button type="button">3 결과</button></li></ol>
+<div class="page" id="pg1">
 <section class="card codecard" id="sec-code" aria-label="참여 코드">
   <div id="code-in">
     <h2 style="margin-bottom:8px">참여 코드를 넣어 주세요</h2>
@@ -142,14 +145,31 @@ body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!i
 .ackcard ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.93rem}
 #go-hint.warn{color:var(--accent);font-weight:800}
 </style>
-<section class="card ackcard need-code" id="sec-ack" aria-label="이 시스템이 하지 않는 것">
+<section class="card intro" aria-label="포함된 기능">
+  <h2>포함된 기능</h2>
+  <ul class="flist">
+    <li><b>이슈 카드와 토론 질문</b>토론할 만한 이슈를 추천하고 찬성과 반대의 근거, 모둠에서 바로 읽을 질문을 정리합니다.</li>
+    <li><b>오해를 부를 표현</b>안건 자료 요약본에서 주민이 다르게 읽을 표현과 쉬운 말로 바꾼 안을 보여 줍니다.</li>
+    <li><b>자리에 없을 수 있는 사람들</b>안건의 영향을 받지만 토론에 나오기 어려운 사람들의 관점과 의견을 듣는 방법을 정리합니다.</li>
+    <li><b>받아들일 수 있는 조건</b>절충안을 찾을 때 출발점으로 쓸 조건을 모읍니다.</li>
+    <li><b>행정이 답을 준비할 질문</b>지금 답할 수 있는 질문, 자료가 부족한 질문, 약속하면 안 되는 질문으로 나눕니다.</li>
+    <li><b>모둠 구성 제안</b>꼭 모셔야 할 사람과 모집 통로, 모둠을 섞는 원칙을 제안합니다.</li>
+    <li><b>진행 순서와 유의할 점</b>토론의 단계와 진행할 때 조심할 점을 정리합니다.</li>
+    <li><b>참여자용 한 장 자료</b>참여자에게 나눠 줄 수 있게 안건과 이슈, 질문만 쉬운 말로 모읍니다.</li>
+  </ul>
+</section>
+<section class="card ackcard" id="sec-ack" aria-label="이 시스템이 하지 않는 것">
   <h2>이 시스템이 하지 않는 것</h2>
   <ul>
     <li>실제 주민의 토론과 의견을 대신하지 않습니다. 토론을 준비하는 진행자와 담당 공무원, 지역 주민을 돕는 자료입니다.</li>
     <li>주민 의견청취, 공청회 같은 법정 절차를 대신하지 않습니다.</li>
     <li>찬반 비율 같은 여론 수치를 내지 않습니다.</li>
+    <li>참여자가 자기 의견을 먼저 말한 뒤에 참고 자료로 쓰기를 권합니다.</li>
   </ul>
 </section>
+<div class="navrow"><button type="button" class="main" id="to-set" disabled>다음: 설정하기</button><button type="button" id="to-ex">예시 결과 먼저 보기</button></div>
+</div>
+<div class="page" id="pg2" hidden>
 
 <style>
 .pick{display:flex;flex-direction:column;gap:16px}
@@ -260,7 +280,9 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 .status div{padding:8px 12px;border-radius:8px;background:var(--soft)}
 .status b{font-weight:800}
 </style>
-<section class="card stage need-code" aria-label="진행 과정">
+</div>
+<div class="page" id="pg3" hidden>
+<section class="card stage need-code" id="sec-stage" aria-label="진행 과정">
   <div class="stage-head">
     <h2 id="stage-title">페르소나 500명</h2>
     <div class="counters"><span>표집 <b id="c-people">1,000</b>명</span><span hidden>모둠 <b id="c-tables">100</b></span></div>
@@ -271,6 +293,7 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
   <div class="canvas-box"><canvas id="cv" aria-label="층화추출한 페르소나가 모여 의견을 내는 모습을 나타낸 그림"></canvas><div id="bubbles"></div></div>
   <div class="legend" id="legend"></div>
   <p class="hint" id="st-line" aria-live="polite" style="margin-top:12px">버튼을 누르면 추출부터 정리까지 차례로 진행합니다.</p>
+<button type="button" class="mini-btn" id="btn-mini" aria-expanded="false">추출 과정 보기</button>
 </section>
 
 <style>
@@ -348,9 +371,18 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 .flow .m{font-weight:800;color:var(--accent)}
 .flow .s{font-weight:800}
 .flow .x{margin:2px 0 0;font-size:.92rem}
+.vt{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.72rem;font-weight:800;color:var(--muted)}
+.vt.hard{background:var(--news);color:#fff;border-color:transparent}
+.qwarn{margin:0 0 8px;font-size:.85rem;font-weight:800;color:var(--news)}
+.sheet{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.sheet h4{margin:0;font-size:1.05rem;font-weight:800}.sheet p{margin:0}.sheet .nt{font-size:.8rem;color:var(--muted)}
+.sheet .lb{font-size:.8rem;font-weight:800;color:var(--accent)}
+.sheet .is{padding-top:10px;border-top:1px dashed var(--line)}.sheet .is b{display:block}
+.sheet .wr{height:2.6em;border-bottom:1px solid var(--line)}
+.sheet ul{margin:0;padding-left:1.1em;font-size:.92rem}
 .plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
-#copy-box{margin-top:10px;font-size:.85rem}
-#copy-box[hidden]{display:none}
+#copy-box,#copy2-box{margin-top:10px;font-size:.85rem}
+#copy-box[hidden],#copy2-box[hidden]{display:none}
 </style>
 <section class="card" id="result" aria-label="결과">
   <div class="res-head">
@@ -360,14 +392,20 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
   <p class="strip" id="brief-strip" hidden></p>
   <dl class="ov"><dt>쉬운 말로 풀어 쓴 안건</dt><dd id="ov-plain"></dd><dt>이 토론에서 정할 것</dt><dd id="ov-goal"></dd></dl>
 </section>
+<button type="button" class="foldall" id="btn-foldall">모두 펼치기</button>
 <section class="card panel"><h3>토론할 만한 이슈 추천</h3><ol class="picks" id="picks"></ol><p class="hint">모두 다룰 필요는 없습니다. 모둠 수와 시간에 맞춰 골라 쓰세요. 누르면 찬성과 반대의 근거로 이동합니다.</p></section>
 <section class="card panel"><h3>이슈 카드: 찬성과 반대의 근거</h3><ul class="cardlist" id="cards"></ul><p class="hint">"요약본"은 넣은 요약본의 문장에 바탕을 둔 근거이고, "사실 확인 필요"는 토론 전에 맞는지 확인할 근거입니다. 표시가 없는 것은 각자의 사정이나 생각입니다. 어느 쪽이 많은지는 나타내지 않습니다.</p></section>
+<section class="card panel" id="sec-mis"><h3>요약본에서 오해를 부를 표현</h3><ul class="issue-list" id="mis-list"></ul><p class="hint">넣은 요약본에 실제로 있는 표현만 짚었습니다. 바꾼 말은 제안이므로 담당자가 확인해 주세요.</p></section>
 <section class="card panel"><h3>이 자리에 없을 수 있는 사람들</h3><ul class="issue-list" id="absent-list"></ul><p class="hint">안건의 영향을 받지만 토론에 나오기 어려운 사람들의 관점입니다. 참여자 의견이 한 번 나온 뒤에 소개하기를 권합니다.</p></section>
 <section class="card panel"><h3>받아들일 수 있는 조건</h3><ul class="issue-list" id="cond-list"></ul><p class="hint">절충안을 찾을 때 출발점으로 쓸 수 있습니다.</p></section>
-<section class="card panel"><h3>토론 전에 행정이 답을 준비할 질문</h3><ul class="meet-list" id="ask-list"></ul></section>
+<section class="card panel"><h3>토론 전에 행정이 답을 준비할 질문</h3><div id="ask-box"></div><p class="hint">분류는 담당자가 실제 자료와 권한에 맞게 다시 확인해 주세요.</p></section>
+<section class="card panel" id="sec-invite"><h3>모둠 구성 제안</h3><ul class="issue-list" id="invite-list"></ul><ul class="plain" id="mix-list" style="margin-top:12px"></ul><p class="hint">인원수와 비율은 내지 않습니다. 누구를 꼭 모셔야 하는지와 모둠을 섞는 원칙만 제안합니다.</p></section>
 <section class="card panel"><h3>진행 순서</h3><ol class="flow" id="flow-list"></ol></section>
 <section class="card panel"><h3>진행할 때 유의할 점</h3><ul class="plain" id="caution-list"></ul></section>
-<section class="card panel"><h3>자료 가져가기</h3><p class="hint" style="margin:0 0 10px">진행자용 문서에 붙여 넣을 수 있는 글로 정리합니다.</p><button type="button" class="ghost" id="btn-copy">글로 정리해 복사하기</button><p class="hint" id="copy-msg" role="status" style="margin-top:8px"></p><textarea id="copy-box" rows="10" readonly hidden aria-label="복사할 글"></textarea></section>
+<section class="card panel" id="sec-sheet"><h3>참여자용 한 장 자료</h3><div class="sheet" id="sheet"></div><button type="button" class="ghost" id="btn-copy2">참여자용 자료 복사하기</button><p class="hint" id="copy2-msg" role="status" style="margin-top:8px"></p><textarea id="copy2-box" rows="10" readonly hidden aria-label="복사할 참여자용 자료"></textarea></section>
+<section class="card panel" id="sec-take"><h3>자료 가져가기</h3><p class="hint" style="margin:0 0 10px">진행자용 문서에 붙여 넣을 수 있는 글로 정리합니다.</p><button type="button" class="ghost" id="btn-copy">글로 정리해 복사하기</button><p class="hint" id="copy-msg" role="status" style="margin-top:8px"></p><textarea id="copy-box" rows="10" readonly hidden aria-label="복사할 글"></textarea></section>
+<div class="navrow"><button type="button" id="btn-edit">설정 바꾸기</button><button type="button" class="main" id="btn-again" hidden>같은 설정으로 다시 만들기</button></div>
+</div>
 
 </main>
 <div class="site">
@@ -397,6 +435,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 })();
 </script>
 <script src="civic-config.js"></script>
+<script src="trial-flow.js"></script>
 <script>
 (function(){
 'use strict';
@@ -479,21 +518,21 @@ goal:'시범 운영을 할지, 한다면 어떤 조건(시간, 구간, 보완책
 brief:'원도심 큰길 한 구간을 토·일 낮에 차 없는 거리로 운영한다. 여섯 달 동안 시범 운영한 뒤 평가해 계속할지 정한다. 구간 양 끝에 임시 주차장을 둔다.',
 cards:[
 {title:'가게 매출과 손님의 발길',why:'구간 안 가게의 생계와 바로 이어지고, 업종에 따라 이해가 갈립니다.',point:'주말에 차를 막는 것이 구간 안 가게에 도움이 될까요?',pros:[
- {who:'카페와 소품 가게 주인',why:'걷는 사람이 늘면 가게 앞에 머무는 시간이 길어져 들어오는 손님이 늘 수 있습니다.',basis:'check'},
+ {who:'카페와 소품 가게 주인',type:'기대',why:'걷는 사람이 늘면 가게 앞에 머무는 시간이 길어져 들어오는 손님이 늘 수 있습니다.',basis:'check'},
  {who:'원도심을 찾는 청년',why:'차를 피하느라 서두르지 않아도 되어 여러 가게를 천천히 둘러보게 됩니다.'}],cons:[
- {who:'구간 안 음식점 주인',why:'차로 오던 단골이 가까이 차를 못 대면 다른 곳으로 갈 수 있습니다.',basis:'check'},
- {who:'무거운 물건을 파는 가게 주인',why:'손님이 산 물건을 차에 바로 싣지 못하면 주말 장사가 어렵습니다.'}],
+ {who:'구간 안 음식점 주인',type:'강한 반대',why:'차로 오던 단골이 가까이 차를 못 대면 다른 곳으로 갈 수 있습니다.',basis:'check'},
+ {who:'무거운 물건을 파는 가게 주인',type:'직접 피해',why:'손님이 산 물건을 차에 바로 싣지 못하면 주말 장사가 어렵습니다.'}],
  question:'어떤 가게에 도움이 되고 어떤 가게에 어려움이 될까요? 어려운 가게에는 무엇이 필요할까요?',fact:'구간 안 가게의 업종 구성과 주말 손님이 오는 방법'},
 {title:'주차와 우회 교통',why:'구간 밖에 사는 주민에게도 영향이 가서 미리 이야기하지 않으면 뒤늦게 갈등이 됩니다.',point:'임시 주차장을 두면 주변 골목의 불편을 막을 수 있을까요?',pros:[
- {who:'주말에 차로 오는 방문객',why:'구간 가까이에 차를 댈 곳이 있으면 조금 걷는 것은 괜찮습니다.',basis:'brief',quote:'구간 양 끝에 임시 주차장을 둔다'},
+ {who:'주말에 차로 오는 방문객',type:'조건부 수용',why:'구간 가까이에 차를 댈 곳이 있으면 조금 걷는 것은 괜찮습니다.',basis:'brief',quote:'구간 양 끝에 임시 주차장을 둔다'},
  {who:'구간 안 주민',why:'집 앞 큰길에 차가 없으면 매연과 경적이 줄어듭니다.'}],cons:[
- {who:'인접 골목 주민',why:'돌아가는 차와 불법 주차가 집 앞 골목으로 들어올 수 있습니다.',basis:'check'},
- {who:'버스를 타는 주민',why:'정류장이 옮겨지면 짐을 들고 더 걸어야 합니다.',basis:'check'}],
+ {who:'인접 골목 주민',type:'강한 반대',why:'돌아가는 차와 불법 주차가 집 앞 골목으로 들어올 수 있습니다.',basis:'check'},
+ {who:'버스를 타는 주민',type:'정보 부족',why:'정류장이 옮겨지면 짐을 들고 더 걸어야 합니다.',basis:'check'}],
  question:'차를 어디에 세우고 어디로 돌아가게 하면 주변 동네의 불편이 가장 적을까요?',fact:'임시 주차장의 면수와 우회 버스의 정류장 위치'},
 {title:'걷기 어려운 사람의 접근',why:'걷기 좋은 거리를 만드는 일이 걷기 어려운 사람에게는 거꾸로 작용할 수 있습니다.',point:'차를 막으면서도 걷기 어려운 사람이 편히 올 수 있을까요?',pros:[
  {who:'유아차를 미는 보호자',why:'차가 없으면 좁은 보도 대신 넓은 길로 아이와 안전하게 다닐 수 있습니다.'},
  {who:'전동휠체어를 타는 주민',why:'보도의 턱과 가로수를 피하지 않고 차도로 편하게 지나갈 수 있습니다.'}],cons:[
- {who:'장애인콜택시를 타는 주민',why:'차가 가게 앞까지 들어오지 못하면 방문 자체가 어렵습니다.',basis:'check'},
+ {who:'장애인콜택시를 타는 주민',type:'직접 피해',why:'차가 가게 앞까지 들어오지 못하면 방문 자체가 어렵습니다.',basis:'check'},
  {who:'거동이 불편한 70대 주민',why:'구간 안 병원이나 약국에 갈 때 차에서 내려 바로 들어가야 합니다.'}],
  question:'걷기 어려운 분들이 이 거리에 오려면 무엇이 꼭 있어야 할까요?',fact:'교통약자 차량과 구급차의 진입 허용 여부'},
 {title:'운영하는 요일과 시간',why:'시간을 어떻게 정하느냐에 따라 찬성과 반대가 달라질 수 있어 절충안을 찾기 좋습니다.',point:'토요일과 일요일 낮에 모두 운영하는 것이 알맞을까요?',pros:[
@@ -505,7 +544,7 @@ cards:[
 {title:'거리를 무엇으로 채울 것인가',why:'차만 막아서는 사람이 모이지 않을 수 있고, 행사는 소음 문제를 부를 수 있습니다.',point:'공연과 장터 같은 행사를 주말마다 여는 것이 좋을까요?',pros:[
  {who:'청년 주민',why:'공연과 장터처럼 올 이유가 있어야 사람이 모입니다.'},
  {who:'작은 공방을 하는 주민',why:'가게를 따로 내지 않아도 물건을 선보일 기회가 생깁니다.'}],cons:[
- {who:'구간 위층에 사는 주민',why:'주말마다 행사 소리가 이어지면 집에서 쉴 수 없습니다.'},
+ {who:'구간 위층에 사는 주민',type:'강한 반대',why:'주말마다 행사 소리가 이어지면 집에서 쉴 수 없습니다.'},
  {who:'구간 안 가게 주인',why:'장터에서 같은 물건을 팔면 가게 손님이 나뉠 수 있습니다.',basis:'check'}],
  question:'주말에 이 거리에서 무엇을 할 수 있으면 좋겠습니까? 그때 생길 불편은 어떻게 줄일까요?',fact:'운영 예산과 행사 운영 주체, 소음 관리 기준'},
 {title:'시범 뒤에 계속할지 정하는 방법',why:'평가 방법을 먼저 정해 두면 걱정하는 주민도 시범에 참여하기 쉽습니다.',point:'여섯 달 시범 운영이면 계속할지 판단하기에 충분할까요?',pros:[
@@ -515,7 +554,7 @@ cards:[
  {who:'오래 산 주민',why:'여름과 겨울의 모습이 달라 여섯 달로는 한 해를 알기 어렵습니다.'}],
  question:'무엇이 어떻게 달라지면 계속하고, 어떤 일이 생기면 멈추는 것이 좋을까요?',fact:'평가 항목과 평가에 참여하는 사람, 중단 기준'}],
 absent:[
- {group:'주말에 일하는 배달·택배 노동자',view:'구간 안 가게에 물건을 내리고 싣는 시간이 정해져 있지 않으면 일을 할 수 없다고 말할 수 있습니다.',how:'물건을 싣고 내리는 시간과 자리를 따로 정하는 안을 토론에 올립니다.'},
+ {group:'주말에 일하는 배달·택배 노동자',view:'구간 안 가게에 물건을 내리고 싣는 시간이 정해져 있지 않으면 일을 할 수 없다고 말할 수 있습니다.',how:'물건을 내리는 이른 시간에 가게 앞에서 짧게 묻거나, 배달 영업소를 찾아가 듣습니다.'},
  {group:'구간 안 병원과 약국에 다니는 고령 주민',view:'차에서 내려 바로 들어가던 길이 막히는 것을 가장 걱정된다고 말할 수 있습니다.',how:'경로당이나 복지관을 찾아가 따로 듣고 그 내용을 토론에 전합니다.'},
  {group:'주말에 이 거리를 오가는 청소년',view:'돈을 쓰지 않아도 머물 자리가 있으면 좋겠다고 말할 수 있습니다.',how:'학교나 청소년 시설을 통해 짧은 글로 의견을 받습니다.'}],
 conditions:[
@@ -524,10 +563,22 @@ conditions:[
  {cond:'주변 골목의 불법 주차를 단속한다면',who:'인접 골목 주민'},
  {cond:'시범 기간이 끝난 뒤 주민과 함께 평가해 계속할지 정한다면',who:'걱정하는 주민 전반'}],
 ask:[
- {q:'시범 기간의 평가는 누가, 무엇을 기준으로 합니까?',why:'결과에 따라 중단할 수 있는지가 수용의 조건이 됩니다.'},
- {q:'매출이 줄어든 가게에 대한 대책이 있습니까?',why:'상인의 가장 큰 걱정입니다.'},
- {q:'교통약자와 긴급 차량은 어떻게 들어옵니까?',why:'안전과 접근에 관한 문제입니다.'},
- {q:'우회 버스의 정류장은 어디로 옮겨집니까?',why:'버스를 타는 주민의 불편과 직접 이어집니다.'}],
+ {kind:'ready',q:'시범 운영은 언제, 어느 구간에서 합니까?',note:'구간과 시간을 지도와 함께 쉬운 말로 준비합니다.'},
+ {kind:'ready',q:'교통약자 차량과 긴급 차량은 어떻게 들어옵니까?',note:'진입을 허용하는 차량과 방법을 정리해 둡니다.'},
+ {kind:'lack',q:'가게 매출이 얼마나 달라집니까?',note:'자료가 없으므로 짐작으로 답하지 않고, 시범 기간에 어떻게 확인할지를 밝힙니다.'},
+ {kind:'lack',q:'주변 골목에 차가 얼마나 늘어납니까?',note:'통행량 조사가 필요하다고 답하고 조사 계획을 알립니다.'},
+ {kind:'nopromise',q:'매출이 줄면 보상해 줍니까?',note:'정해지지 않은 보상을 그 자리에서 약속하지 않습니다.'},
+ {kind:'nopromise',q:'반대가 많으면 바로 중단합니까?',note:'평가 기준과 절차를 설명하되 결론을 미리 약속하지 않습니다.'}],
+invite:[
+ {group:'구간 안 가게 주인 (업종별로)',why:'영향을 가장 직접 받고, 업종에 따라 사정이 다릅니다.',reach:'상인회와 가게 방문'},
+ {group:'인접 골목 주민',why:'우회 차량과 주차의 영향을 받습니다.',reach:'통장과 아파트·빌라 게시판'},
+ {group:'휠체어 이용자와 거동이 불편한 고령 주민',why:'접근이 막히면 거리를 이용할 수 없습니다.',reach:'장애인 단체, 복지관, 경로당'},
+ {group:'어린이 보호자와 청년 주민',why:'거리를 실제로 이용할 사람입니다.',reach:'학부모회, 청년 모임, 온라인 모집'},
+ {group:'원도심에 잘 오지 않는 주민',why:'관심이 없어 의견을 내지 않지만 예산을 함께 부담합니다.',reach:'무작위 추첨 초청'}],
+mix:['한 모둠에 상인만 또는 주민만 앉지 않도록 섞습니다.','걱정이 큰 사람과 기대가 큰 사람이 같은 모둠에서 이야기하도록 합니다.','말하기 어려워하는 참여자 옆에 진행 도우미가 앉습니다.'],
+misread:[
+ {phrase:'임시 주차장을 둔다',read:'주차 걱정은 모두 해결된다는 말로 읽힐 수 있습니다.',fix:'구간 양 끝에 차를 댈 곳을 임시로 마련한다고 쓰고, 몇 대를 댈 수 있는지 함께 적습니다.'},
+ {phrase:'평가해 계속할지 정한다',read:'누가 무엇으로 정하는지 알 수 없어 이미 정해졌다고 느낄 수 있습니다.',fix:'평가에 누가 참여하고 무엇을 살피는지 한 문장을 덧붙입니다.'}],
 flow:[
  {step:'열기와 안건 설명','do':'안건을 쉬운 말로 설명하고, 오늘 정할 것을 알립니다.'},
  {step:'각자 의견 적기','do':'참여자가 자료를 보기 전에 자기 생각을 쪽지에 적습니다.'},
@@ -622,6 +673,7 @@ function setup(){
   var rowsS=strataRows(),box=cv.parentElement,baseH=(window.innerWidth>=760?400:300);
   box.style.height=Math.min(640,Math.max(baseH,rowsS.length*11+44))+'px';
   var sz=size(),w=sz.w,h=sz.h,N=state.n,T=N/10,pad=8;
+  if(w<60||h<60){P=null;return;} // 다른 단계를 보고 있어 그림 칸이 접혀 있을 때
   var cols=Math.max(1,Math.ceil(Math.sqrt(T*(w-pad*2)/(h-pad*2)))),rows=Math.ceil(T/cols);
   var cw=(w-pad*2)/cols,ch=(h-pad*2)/rows,m=Math.min(cw,ch);
   var tx=new Float32Array(T),ty=new Float32Array(T),ph=new Float32Array(T);
@@ -694,6 +746,7 @@ function setStep(n){var li=$('steps').children;for(var i=0;i<li.length;i++){li[i
 function animate(llmP){
   return new Promise(function(resolve){
     setup();bubbles.textContent='';
+    if(!P){llmP.then(function(){resolve();});return;}
     var llmAt=0,voices=null,vi=0;
     llmP.then(function(d){llmAt=performance.now();voices=d&&d.voices&&d.voices.length?d.voices:null;});
     var cP=$('c-people'),cT=$('c-tables');
@@ -730,6 +783,8 @@ function animate(llmP){
 
 /* ---------- 응답 요청 (누른 시점에 한 번). 질문 문장은 중계 서버가 만든다 ---------- */
 function parse(text){try{var a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0||b<=a)return null;return JSON.parse(text.slice(a,b+1));}catch(e){return null;}}
+var VT=['강한 반대','조건부 수용','기대','무관심','정보 부족','직접 피해','제도 밖'],AKN={ready:'지금 답할 수 있는 질문',lack:'자료가 부족한 질문',nopromise:'그 자리에서 약속하면 안 되는 질문'};
+function qBad(q){return /찬성|반대|당연히|하지 않을까요|해야 하지 않/.test(q);}
 function norm(d,brief){
   if(!d||typeof d!=='object')return null;
   function arr(v){return (Array.isArray(v)?v:[]).map(function(x){return x&&typeof x==='object'?x:{s:x};});}
@@ -737,11 +792,14 @@ function norm(d,brief){
   /* "요약본"은 옮겨 쓴 구절이 실제 요약본에 있을 때만 붙이고, 없으면 "사실 확인 필요"로 바꾼다 */
   function flat(t){return String(t||'').replace(/[\s"'“”‘’.,]+/g,'');}
   var src=flat(brief);
-  function side(v){return arr(v).map(function(x){var q=S(x.quote,120),b=x.basis==='brief'?(flat(q).length>=6&&src.indexOf(flat(q))>=0?'brief':'check'):x.basis==='check'?'check':'';return {who:S(x.who,50),why:S(x.why,200),basis:b,quote:b==='brief'?q:''};}).filter(function(x){return x.why;}).slice(0,3);}
+  function side(v){return arr(v).map(function(x){var q=S(x.quote,120),b=x.basis==='brief'?(flat(q).length>=6&&src.indexOf(flat(q))>=0?'brief':'check'):x.basis==='check'?'check':'';return {who:S(x.who,50),why:S(x.why,200),basis:b,quote:b==='brief'?q:'',type:VT.indexOf(S(x.type,10))>=0?S(x.type,10):''};}).filter(function(x){return x.why;}).slice(0,3);}
   o.cards=arr(d.cards).map(function(x){return {title:S(x.title,60),why:S(x.why,200),point:S(x.point,160),pros:side(x.pros),cons:side(x.cons),question:S(x.question,200),fact:S(x.fact,160)};}).filter(function(x){return x.title&&x.point&&x.question&&x.pros.length&&x.cons.length;}).slice(0,7);
-  o.absent=arr(d.absent).map(function(x){return {group:S(x.group,60),view:S(x.view,220),how:S(x.how,200)};}).filter(function(x){return x.group&&x.view;}).slice(0,5);
+  o.absent=arr(d.absent).map(function(x){return {group:S(x.group,60),view:S(x.view,220),how:S(x.how,200),evidence:src&&S(x.evidence,10)==='요약본'?'요약본':''};}).filter(function(x){return x.group&&x.view;}).slice(0,5);
   o.conditions=arr(d.conditions).map(function(x){return {cond:S(x.cond,140),who:S(x.who,60)};}).filter(function(x){return x.cond;}).slice(0,5);
-  o.ask=arr(d.ask).map(function(x){return {q:S(x.q,160),why:S(x.why,160)};}).filter(function(x){return x.q;}).slice(0,5);
+  o.ask=arr(d.ask).map(function(x){return {kind:Object.prototype.hasOwnProperty.call(AKN,x.kind)?x.kind:'',q:S(x.q,180),note:S(x.note||x.why,180)};}).filter(function(x){return x.q;}).slice(0,8);
+  o.invite=arr(d.invite).map(function(x){return {group:S(x.group,60),why:S(x.why,160),reach:S(x.reach,100)};}).filter(function(x){return x.group;}).slice(0,6);
+  o.mix=arr(d.mix).map(function(x){return S(x.s,160);}).filter(Boolean).slice(0,4);
+  o.misread=arr(d.misread).map(function(x){return {phrase:S(x.phrase,40),read:S(x.read,180),fix:S(x.fix,180)};}).filter(function(x){return flat(x.phrase).length>=2&&x.fix&&src.indexOf(flat(x.phrase))>=0;}).slice(0,3);
   o.flow=arr(d.flow).map(function(x){return {step:S(x.step,40),'do':S(x['do'],200)};}).filter(function(x){return x.step;}).slice(0,7);
   o.caution=arr(d.caution).map(function(x){return S(x.s,200);}).filter(Boolean).slice(0,4);
   o.voices=arr(d.voices).map(function(x){return S(x.s,110);}).filter(Boolean).slice(0,10);
@@ -817,32 +875,55 @@ function render(c,data,live){
   fill('picks',data.cards,function(x,i){var li=el('li'),a=el('a');a.href='#issue-'+(i+1);a.appendChild(el('b',null,(i+1)+'. '+x.title));if(x.why)a.appendChild(el('span',null,x.why));li.appendChild(a);return li;});
   fill('cards',data.cards,function(x,i){
     var li=el('li');li.id='issue-'+(i+1);li.appendChild(el('div','no','이슈 '+(i+1)));li.appendChild(el('div','t',x.title));li.appendChild(el('p','d',x.point));
-    var pc=el('div','pc');[['pro','찬성하는 근거',x.pros],['con','반대하는 근거',x.cons]].forEach(function(g){var box=el('div',g[0]);box.appendChild(el('h4',null,g[1]));var ul=el('ul');g[2].forEach(function(v){var l=el('li');if(v.who)l.appendChild(el('b',null,v.who));l.appendChild(document.createTextNode(v.why));if(v.basis){l.appendChild(document.createElement('br'));l.appendChild(el('span','src'+(v.basis==='brief'?' in':''),srcText(v)));}ul.appendChild(l);});box.appendChild(ul);pc.appendChild(box);});li.appendChild(pc);
-    var q=el('p','qbox');q.appendChild(el('span',null,'토론 질문'));q.appendChild(document.createTextNode(x.question));li.appendChild(q);
+    var pc=el('div','pc');[['pro','찬성하는 근거',x.pros],['con','반대하는 근거',x.cons]].forEach(function(g){var box=el('div',g[0]);box.appendChild(el('h4',null,g[1]));var ul=el('ul');g[2].forEach(function(v){var l=el('li');if(v.type)l.appendChild(el('span','vt'+(v.type==='강한 반대'||v.type==='직접 피해'?' hard':''),v.type));if(v.who)l.appendChild(el('b',null,v.who));l.appendChild(document.createTextNode(v.why));if(v.basis){l.appendChild(document.createElement('br'));l.appendChild(el('span','src'+(v.basis==='brief'?' in':''),srcText(v)));}ul.appendChild(l);});box.appendChild(ul);pc.appendChild(box);});li.appendChild(pc);
+    var q=el('p','qbox');q.appendChild(el('span',null,'토론 질문'));q.appendChild(document.createTextNode(x.question));li.appendChild(q);if(qBad(x.question))li.appendChild(el('p','qwarn','질문 점검: 찬반을 묻거나 답을 이끄는 표현이 있습니다. 고쳐 쓰기를 권합니다.'));
     if(x.fact){var f=el('p','fct');f.appendChild(el('b',null,'확인해 둘 사실 '));f.appendChild(document.createTextNode(x.fact));li.appendChild(f);}return li;});
-  fill('absent-list',data.absent,function(x){var li=el('li');li.appendChild(el('div','t',x.group));li.appendChild(el('p','d',x.view));if(x.how){var dl=el('dl','kv');kvRow(dl,'반영하는 방법',x.how);li.appendChild(dl);}return li;});
+  fill('absent-list',data.absent,function(x){var li=el('li');li.appendChild(el('span','ev'+(x.evidence?' has':''),x.evidence?'근거: 넣은 요약본':'대표 근거 없음 · 직접 들어야 합니다'));li.appendChild(el('div','t',x.group));li.appendChild(el('p','d',x.view));if(x.how){var dl=el('dl','kv');kvRow(dl,'의견을 듣는 방법',x.how);li.appendChild(dl);}return li;});
   fill('cond-list',data.conditions,function(x){var li=el('li');li.appendChild(el('div','t',x.cond));if(x.who){var tg=el('div','tags');tg.style.marginTop='6px';tg.appendChild(el('span',null,x.who));li.appendChild(tg);}return li;});
-  fill('ask-list',data.ask,function(x){var li=el('li');li.appendChild(el('span','g',x.q));li.appendChild(el('span',null,x.why));return li;});
+  fill('mis-list',data.misread||[],function(x){var li=el('li');li.appendChild(el('div','t','“'+x.phrase+'”'));var dl=el('dl','kv');kvRow(dl,'이렇게 읽힘',x.read);kvRow(dl,'바꾼 말',x.fix);li.appendChild(dl);return li;});
+  $('sec-mis').hidden=!(data.misread||[]).length;
+  var ab=$('ask-box');ab.textContent='';askGroups(data.ask).forEach(function(g){var bx=el('div','askg'),ul=el('ul');if(g[0])bx.appendChild(el('h4',null,g[0]));g[1].forEach(function(x){var li=el('li');li.appendChild(el('div','q',x.q));if(x.note)li.appendChild(el('p','n',x.note));ul.appendChild(li);});bx.appendChild(ul);ab.appendChild(bx);});
+  fill('invite-list',data.invite||[],function(x){var li=el('li');li.appendChild(el('div','t',x.group));var dl=el('dl','kv');kvRow(dl,'모셔야 하는 이유',x.why);kvRow(dl,'모집 통로',x.reach);li.appendChild(dl);return li;});
+  fill('mix-list',data.mix||[],function(x){return el('li',null,x);});$('sec-invite').hidden=!(data.invite||[]).length;
+  drawSheet(live?c.topic:'원도심 차 없는 거리 주말 시범 운영',data);
   fill('flow-list',data.flow,function(x,i){var li=el('li');li.appendChild(el('span','m',(i+1)+'단계'));var d=el('div');d.appendChild(el('div','s',x.step));if(x['do'])d.appendChild(el('p','x',x['do']));li.appendChild(d);return li;});
   fill('caution-list',cau,function(x){return el('li',null,x);});
 }
+/* 질문을 세 갈래로 묶는다. 갈래가 없는 답은 제목 없이 한 묶음으로 보여 준다 */
+function askGroups(l){var out=Object.keys(AKN).map(function(k){return [AKN[k],l.filter(function(x){return x.kind===k;})];});out.push(['',l.filter(function(x){return !x.kind;})]);return out.filter(function(g){return g[1].length;});}
+/* 참여자용 한 장: 안건, 이슈, 질문만 싣는다. 예상되는 관점은 참여자의 생각을 이끌 수 있어 넣지 않는다 */
+var RULES=['내 생각을 먼저 적고 나서 이야기합니다.','다른 사람의 말을 끝까지 듣습니다.','누가 옳은지보다 어떤 조건이면 좋을지를 찾습니다.'],SNOTE='토론을 돕기 위해 미리 정리한 것이며 주민 의견조사 결과가 아닙니다.';
+function drawSheet(topic,d){
+  last.topic=topic;$('copy2-box').hidden=true;$('copy2-msg').textContent='';var b=$('sheet');b.textContent='';
+  b.appendChild(el('h4',null,topic));b.appendChild(el('p','nt',SNOTE));
+  b.appendChild(el('p','lb','어떤 안건인가요'));b.appendChild(el('p',null,d.plain));
+  if(d.goal){b.appendChild(el('p','lb','오늘 정할 것'));b.appendChild(el('p',null,d.goal));}
+  b.appendChild(el('p','lb','먼저 내 생각을 적어 주세요'));b.appendChild(el('div','wr'));
+  b.appendChild(el('p','lb','함께 이야기할 것'));
+  d.cards.forEach(function(x,i){var s=el('div','is');s.appendChild(el('b',null,(i+1)+'. '+x.title));s.appendChild(el('p',null,x.question));b.appendChild(s);});
+  b.appendChild(el('p','lb','이야기하는 약속'));var ul=el('ul');RULES.forEach(function(x){ul.appendChild(el('li',null,x));});b.appendChild(ul);
+}
+function sheetText(){var d=last.data,T=[last.topic,'※ '+SNOTE,'','[어떤 안건인가요] '+d.plain];if(d.goal)T.push('[오늘 정할 것] '+d.goal);T.push('','[먼저 내 생각을 적어 주세요]','','','[함께 이야기할 것]');d.cards.forEach(function(x,i){T.push((i+1)+'. '+x.title,'   '+x.question);});T.push('','[이야기하는 약속]');RULES.forEach(function(x){T.push(' - '+x);});return T.join('\n');}
 function toText(){
   var d=last.data,T=[last.title,'※ '+NOTE,'','[안건] '+d.plain];
   if(d.goal)T.push('[이 토론에서 정할 것] '+d.goal);
   T.push('','■ 토론할 만한 이슈 추천');d.cards.forEach(function(x,i){T.push(' '+(i+1)+'. '+x.title+(x.why?': '+x.why:''));});
-  d.cards.forEach(function(x,i){T.push('','■ 이슈 '+(i+1)+'. '+x.title,x.point);[['찬성하는 근거',x.pros],['반대하는 근거',x.cons]].forEach(function(g){T.push(' ['+g[0]+']');g[1].forEach(function(v){T.push(' - '+(v.who?v.who+': ':'')+v.why+(v.basis?' ('+srcText(v)+')':''));});});T.push(' ▶ 토론 질문: '+x.question);if(x.fact)T.push(' ▷ 확인해 둘 사실: '+x.fact);});
-  T.push('','■ 이 자리에 없을 수 있는 사람들');d.absent.forEach(function(x){T.push(' - '+x.group+': '+x.view+(x.how?' (반영하는 방법: '+x.how+')':''));});
+  d.cards.forEach(function(x,i){T.push('','■ 이슈 '+(i+1)+'. '+x.title,x.point);[['찬성하는 근거',x.pros],['반대하는 근거',x.cons]].forEach(function(g){T.push(' ['+g[0]+']');g[1].forEach(function(v){T.push(' - '+(v.type?'['+v.type+'] ':'')+(v.who?v.who+': ':'')+v.why+(v.basis?' ('+srcText(v)+')':''));});});T.push(' ▶ 토론 질문: '+x.question);if(x.fact)T.push(' ▷ 확인해 둘 사실: '+x.fact);});
+  if((d.misread||[]).length){T.push('','■ 요약본에서 오해를 부를 표현');d.misread.forEach(function(x){T.push(' - "'+x.phrase+'"'+(x.read?': '+x.read:'')+' (바꾼 말: '+x.fix+')');});}
+  T.push('','■ 이 자리에 없을 수 있는 사람들');d.absent.forEach(function(x){T.push(' - '+x.group+': '+x.view+' ('+(x.evidence?'근거: 넣은 요약본':'대표 근거 없음, 직접 들어야 합니다')+(x.how?', 의견을 듣는 방법: '+x.how:'')+')');});
   T.push('','■ 받아들일 수 있는 조건');d.conditions.forEach(function(x){T.push(' - '+x.cond+(x.who?' ('+x.who+')':''));});
-  T.push('','■ 토론 전에 행정이 답을 준비할 질문');d.ask.forEach(function(x){T.push(' - '+x.q+(x.why?' ('+x.why+')':''));});
+  T.push('','■ 토론 전에 행정이 답을 준비할 질문');askGroups(d.ask).forEach(function(g){if(g[0])T.push(' ['+g[0]+']');g[1].forEach(function(x){T.push(' - '+x.q+(x.note?' ('+x.note+')':''));});});
+  if((d.invite||[]).length){T.push('','■ 모둠 구성 제안');d.invite.forEach(function(x){T.push(' - '+x.group+(x.why?': '+x.why:'')+(x.reach?' (모집 통로: '+x.reach+')':''));});(d.mix||[]).forEach(function(x){T.push(' * '+x);});}
   T.push('','■ 진행 순서');d.flow.forEach(function(x,i){T.push(' '+(i+1)+'. '+x.step+(x['do']?': '+x['do']:''));});
   T.push('','■ 진행할 때 유의할 점');last.cau.forEach(function(x){T.push(' - '+x.replace('이 화면 맨 위의 안내 문구','이 글 첫머리의 안내 문구'));});
   return T.join('\n');
 }
-$('btn-copy').addEventListener('click',function(){
-  var t=toText(),box=$('copy-box'),msg=$('copy-msg');box.value=t;box.hidden=false;
+function copyOut(btn,make,boxId,msgId){$(btn).addEventListener('click',function(){
+  var t=make(),box=$(boxId),msg=$(msgId);box.value=t;box.hidden=false;
   function old(){box.focus();box.select();msg.textContent='아래 글을 모두 선택해 복사해 주세요.';}
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg.textContent='복사했습니다. 문서에 붙여 넣어 쓰세요. 같은 글이 아래에도 있습니다.';},old);else old();
-});
+});}
+copyOut('btn-copy',toText,'copy-box','copy-msg');copyOut('btn-copy2',sheetText,'copy2-box','copy2-msg');
 
 /* ---------- 실행 ---------- */
 function savedText(){return lab?' 기관 코드에서는 이 자리에 저장 안내와 접수번호가 나옵니다.':receipt?' 넣은 자료를 저장했습니다(접수번호 '+receipt+').':' 넣은 자료는 저장하지 못했습니다.';}
@@ -862,7 +943,7 @@ function run(){
   if(!topicText()){nudge($('topic'),'토론 안건의 제목을 적거나 아래 예시를 골라 주세요.');return;}
   if(!$('agree').checked){nudge($('agree').parentNode,'여기에 체크해 주세요.');return;}
   $('go-hint').textContent=RELAY?'정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.':'지금은 넣은 안건과 관계없이 미리 넣어 둔 예시가 나옵니다.';
-  running=true;var btn=$('btn-go');btn.textContent='만드는 중…';syncPick();
+  running=true;var btn=$('btn-go');btn.textContent='만드는 중…';syncPick();flow.start();
   var c=context();
   $('stage-title').textContent=stageTitle();
   $('st-line').textContent='하위 행정구역과 연령대로 층을 나누고, 층마다 페르소나를 뽑고 있습니다.';
@@ -871,7 +952,7 @@ function run(){
     setStep(4);render(c,d||FALLBACK,!!d);
     $('st-line').textContent=d?'정리를 마쳤습니다. 다시 누르면 새로 추출합니다.'+savedText():whyText()+' 예시 결과를 보여 드립니다.';
     $('go-hint').textContent=d?'누를 때마다 새로 추출해 다시 정리합니다.'+savedText():whyText()+' 아래에 예시 결과를 보여 드립니다.';
-    running=false;btn.textContent='다시 만들기';syncPick();
+    running=false;btn.textContent='다시 만들기';syncPick();flow.end();
     $('result').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
   });
 }
@@ -880,29 +961,31 @@ function readyHint(){$('go-hint').textContent=!$('agree').checked?'자료 제공
 $('agree').addEventListener('change',function(){unnudge();readyHint();});
 
 /* ---------- 첫 화면: 고정 예시로 채워 둠 ---------- */
+var flow=TrialFlow({keep:['sec-take'],draw:function(){if(!running){setup();drawSeated(true);}}});
 syncPick();
 render({ran:false},FALLBACK,false);
 $('res-meta').textContent=RELAY?'예시 화면 · 참여 코드를 넣고 시작하면 넣은 안건으로 새로 정리합니다':'예시 화면 · 미리 넣어 둔 내용입니다';
+flow.reset();
 
 /* ---------- 참여 코드: 코드마다 기관이 하나로 정해져 있다 ---------- */
 var code='',lab=false,CODEWHY={code:'맞지 않는 코드입니다. 받으신 코드를 다시 확인해 주세요.',service:'다른 시스템의 코드입니다. 지자체용(Civic·Forum) 코드를 넣어 주세요.',expired:'사용 기간이 지났거나 중지된 코드입니다. 새 코드를 신청해 주세요.',tries:'맞지 않는 코드를 여러 번 넣어 오늘은 확인할 수 없습니다.',off:'지금은 AI와 연결되지 않아 시작할 수 없습니다.',net:'코드를 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'};
 function keepCode(v){try{if(v)sessionStorage.setItem('code-civic',v);else sessionStorage.removeItem('code-civic');}catch(e){}}
 function codeMsg(t,bad){$('code-msg').textContent=t;$('code-msg').className='hint'+(bad?' code-warn':'');}
 function lockCode(msg){code='';keepCode('');document.body.classList.add('locked');$('code-in').hidden=false;$('apply').hidden=false;$('code-ok').hidden=true;codeMsg(msg||'',!!msg);}
-function checkCode(v){
+function checkCode(v,go){ // 코드를 직접 넣었을 때만 설정 화면으로 넘어간다
   if(!RELAY){codeMsg(CODEWHY.off,true);return;}
   if(!v.replace(/[^0-9a-z]/gi,'')){codeMsg('참여 코드를 넣어 주세요.',true);$('code').focus();return;}
   $('code-btn').disabled=true;codeMsg('확인하는 중입니다.');
   fetch(RELAY+'/code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service:'civic',code:v})}).then(function(res){return res.json().then(function(d){
     if(!res.ok){lockCode(CODEWHY[d.error]||CODEWHY.net);return;}
     var u=d.until.split('-');lab=!!d.lab;document.body.classList.toggle('lab',lab);code=v;keepCode(v);codeMsg('');$('code').value='';
-    $('code-org').textContent=d.label;$('code-until').textContent=lab?'기한 없이 쓸 수 있습니다. 아래에서 지역을 고르세요.':u[0]+'년 '+(+u[1])+'월 '+(+u[2])+'일까지 쓸 수 있습니다.';
+    $('code-org').textContent=d.label;$('code-until').textContent=lab?'기한 없이 쓸 수 있습니다. 설정에서 지역을 고르세요.':u[0]+'년 '+(+u[1])+'월 '+(+u[2])+'일까지 쓸 수 있습니다.';
     $('code-in').hidden=true;$('apply').hidden=true;$('code-ok').hidden=false;document.body.classList.remove('locked');
-    if(lab)unlockLab();else unlock(d.target.split('|'));});}).catch(function(){codeMsg(CODEWHY.net,true);}).then(function(){$('code-btn').disabled=false;});
+    if(lab)unlockLab();else unlock(d.target.split('|'));if(go)flow.go(2);});}).catch(function(){codeMsg(CODEWHY.net,true);}).then(function(){$('code-btn').disabled=false;});
 }
 function unlockLab(){$('agree').checked=false;syncPick();readyHint();}
 function unlock(t){state.sido=t[0];state.unit=t[1]?'sgg':'sido';selSido.value=t[0];fillSgg();if(t[1]){state.sgg=t[1];selSgg.value=t[1];}$('agree').checked=false;syncPick();}
-$('code-form').addEventListener('submit',function(e){e.preventDefault();checkCode($('code').value);});
+$('code-form').addEventListener('submit',function(e){e.preventDefault();checkCode($('code').value,true);});
 $('code-out').addEventListener('click',function(){if(running)return;lockCode('');location.reload();});
 (function(){
   var to=String(window.CIVIC_APPLY_EMAIL||''),sub='[참여 코드 신청] AI 페르소나 인사이트: Forum',body=['기관 이름: ','부서와 직위: ','이름: ','토론할 안건: ','','* 소속 확인을 위해 기관 메일 주소로 보내 주세요. 코드는 이 메일 주소로 답장해 드립니다.','* 적어 주신 정보는 소속 확인과 코드 안내에만 씁니다.'].join('\n');
