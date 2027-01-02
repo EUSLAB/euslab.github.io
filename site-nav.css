@@ -19,3 +19,7 @@
   header.js-menu.menu-open nav>a,header.js-menu.menu-open nav .nav-dd-btn{display:block;padding:13px 4px !important;text-align:left;font-size:16px !important;background:none !important;border-radius:0 !important;border-bottom:1px solid #EDF0EC}
   header.js-menu .nav-dd-menu{position:static;min-width:0;padding:4px 0 8px 12px;border:0;border-bottom:1px solid #EDF0EC;border-radius:0;box-shadow:none}
 }
+/* 좁은 PC·태블릿 화면에서 메뉴가 두 줄로 넘어가지 않게 간격을 줄임 */
+@media (min-width:761px) and (max-width:1060px){
+  header nav>a,header nav .nav-dd-btn{padding-left:7px !important;padding-right:7px !important}
+}
