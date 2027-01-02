@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 페르소나 인사이트: Civic 사전 점검 | EUS Lab</title>
+<link rel="stylesheet" href="trial-flow.css">
 <meta name="description" content="AI 페르소나 인사이트: Civic 사전 점검 화면. 전국의 시·도나 시·군·구와 안건을 고르면 주민의 예상 니즈와 쟁점을 미리 살펴봅니다. 실제 조사가 아닌 AI 시뮬레이션 예시입니다.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -117,6 +118,8 @@ mark.nm{background:transparent;color:inherit;font-weight:800;text-decoration:und
 .codeok{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!important}
 </style>
+<ol class="pgnav" id="pgnav" aria-label="진행 단계"><li><button type="button" aria-current="step">1 소개</button></li><li><button type="button" disabled>2 설정</button></li><li><button type="button">3 결과</button></li></ol>
+<div class="page" id="pg1">
 <section class="card codecard" id="sec-code" aria-label="참여 코드">
   <div id="code-in">
     <h2 style="margin-bottom:8px">참여 코드를 넣어 주세요</h2>
@@ -142,13 +145,31 @@ body.locked .need-code,body:not(.lab) .by-code,.codecard [hidden]{display:none!i
 .ackcard ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.93rem}
 #go-hint.warn{color:var(--accent);font-weight:800}
 </style>
-<section class="card ackcard need-code" id="sec-ack" aria-label="이 시스템이 하지 않는 것">
-  <h2>이 시스템이 하지 않는 것</h2>
-  <ul>
-    <li>공청회, 열람공고 같은 법정 절차와 갈등영향분석을 대신하지 않습니다.</li>
-    <li>찬반 비율 같은 여론 수치를 내지 않습니다.</li>
+<section class="card intro" aria-label="포함된 기능">
+  <h2>포함된 기능</h2>
+  <ul class="flist">
+    <li><b>행정구역별 예상 반응<span class="tg">항상</span></b>하위 행정구역마다 안건을 어떻게 받아들일지 살펴봅니다.</li>
+    <li><b>지금 겪는 불편과 주민 니즈<span class="tg">항상</span></b>안건과 관련해 주민이 지금 겪는 불편과 바라는 점을 정리합니다.</li>
+    <li><b>계획안에 대한 의견<span class="tg">선택</span></b>계획안에 대한 우려와 기대를 누가 왜 그렇게 보는지와 함께 정리합니다.</li>
+    <li><b>오해를 부를 부분<span class="tg">선택</span></b>설명자료에서 주민이 다르게 읽을 표현과 보완할 설명을 짚습니다.</li>
+    <li><b>갈등영향 사전 점검<span class="tg">선택</span></b>맞서는 당사자, 갈등이 커지는 계기, 미리 할 일을 정리합니다.</li>
+    <li><b>강한 반대와 소수의 논거<span class="tg">선택</span></b>평균적인 의견에 묻히기 쉬운 강한 반대, 무관심, 직접 피해 같은 목소리를 따로 봅니다.</li>
+    <li><b>침묵 집단 점검<span class="tg">선택</span></b>이 안건에서 의견이 빠지기 쉬운 집단을 짚습니다.</li>
+    <li><b>행정이 답을 준비할 질문<span class="tg">선택</span></b>지금 답할 수 있는 질문, 자료가 부족한 질문, 약속하면 안 되는 질문으로 나눕니다.</li>
+    <li><b>만나야 할 집단과 질문<span class="tg">선택</span></b>설명회나 공청회 전에 먼저 만날 집단과 물어볼 것을 정리합니다.</li>
   </ul>
 </section>
+<section class="card ackcard" id="sec-ack" aria-label="이 시스템이 하지 않는 것">
+  <h2>이 시스템이 하지 않는 것</h2>
+  <ul>
+    <li>주민 의견청취, 공청회, 열람공고 같은 법정 절차를 대신하지 않습니다.</li>
+    <li>법정 갈등영향분석을 대신하지 않습니다.</li>
+    <li>찬반 비율 같은 여론 수치를 내지 않습니다. 쟁점과 먼저 만날 집단을 좁히는 사전 점검 도구입니다.</li>
+  </ul>
+</section>
+<div class="navrow"><button type="button" class="main" id="to-set" disabled>다음: 설정하기</button><button type="button" id="to-ex">예시 결과 먼저 보기</button></div>
+</div>
+<div class="page" id="pg2" hidden>
 
 <style>
 .pick{display:flex;flex-direction:column;gap:16px}
@@ -253,6 +274,11 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
     <div class="seg" id="stages" role="group" aria-labelledby="stage-lab"></div>
     <p class="hint" id="stage-hint"></p>
   </div>
+  <div class="field">
+    <span class="lab" id="feat-lab">분석할 기능 (고른 것만 분석해 보여 줍니다)</span>
+    <div class="chips" id="feats" role="group" aria-labelledby="feat-lab"></div>
+    <p class="hint" id="feat-msg" role="status"></p>
+  </div>
   <p class="fixed">살펴볼 페르소나 규모 (군 1,000명 · 시와 자치구 3,000명 · 광역과 특례시 10,000명) <b id="out-n">3,000명</b></p>
   <button type="button" class="go" id="btn-go" disabled>시작하기</button>
   <p class="hint" id="go-hint" role="status">자료 제공에 동의하면 시작할 수 있습니다.</p>
@@ -281,7 +307,9 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 .status div{padding:8px 12px;border-radius:8px;background:var(--soft)}
 .status b{font-weight:800}
 </style>
-<section class="card stage need-code" aria-label="진행 과정">
+</div>
+<div class="page" id="pg3" hidden>
+<section class="card stage need-code" id="sec-stage" aria-label="진행 과정">
   <div class="stage-head">
     <h2 id="stage-title">페르소나 3,000명</h2>
     <div class="counters"><span>표집 <b id="c-people">1,000</b>명</span><span hidden>모둠 <b id="c-tables">100</b></span></div>
@@ -292,6 +320,8 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
   <div class="canvas-box"><canvas id="cv" aria-label="층화추출한 페르소나가 모여 의견을 내는 모습을 나타낸 그림"></canvas><div id="bubbles"></div></div>
   <div class="legend" id="legend"></div>
   <p class="hint" id="st-line" aria-live="polite" style="margin-top:12px">버튼을 누르면 추출부터 정리까지 차례로 진행합니다.</p>
+<p class="hint" id="save-note" role="status" hidden></p>
+<button type="button" class="mini-btn" id="btn-mini" aria-expanded="false">추출 과정 보기</button>
 </section>
 
 <style>
@@ -345,10 +375,12 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
   <p class="strip" id="facts-strip" hidden></p>
   <p class="strip" id="data-strip" hidden></p>
   <p class="strip" id="stage-strip" hidden></p>
+  <p class="strip" id="feat-strip" hidden></p>
   <p class="hint" id="nm-note" hidden style="margin-top:8px"></p>
   <p class="hint" id="must-note" hidden style="margin-top:8px">"직접 확인 필요"는 겪는 사람이 적어도 놓치면 피해가 클 수 있는 의견에 붙인 표시입니다. 표시가 없는 의견도 실제로 확인해야 합니다.</p>
 </section>
-<section class="card panel" style="padding-bottom:14px"><h3 id="h-areas" style="margin-bottom:6px">행정구역별 예상 반응</h3><p class="hint" id="areas-note">예시는 실제 구역 이름 대신 구역의 유형으로 보여 줍니다.</p></section>
+<button type="button" class="foldall" id="btn-foldall">모두 펼치기</button>
+<section class="card panel" id="sec-areas" data-with="gcards" style="padding-bottom:14px"><h3 id="h-areas">행정구역별 예상 반응</h3><p class="hint" id="areas-note">예시는 실제 구역 이름 대신 구역의 유형으로 보여 줍니다.</p></section>
 <div class="gcards" id="gcards"></div>
 <section class="card panel"><h3>지금 겪는 불편</h3><ul class="issue-list" id="pains-list"></ul></section>
 <section class="card panel"><h3 id="h-needs">주민 니즈</h3><ul class="issue-list" id="needs-list"></ul></section>
@@ -367,12 +399,17 @@ textarea{font:inherit;font-size:.93rem;color:inherit;width:100%;padding:10px 12p
 </style>
 <section class="card panel" id="sec-voices"><h3 id="v-title">한 문장 목소리</h3>
 <ul class="voice-list" id="v-list"></ul><button type="button" class="ghost" id="v-more" hidden></button></section>
-<section class="card panel"><h3>갈등영향 사전 점검</h3><ul class="issue-list" id="conf-list"></ul><p class="hint">갈등이 커질 수 있는 지점을 미리 짚은 것입니다. 갈등의 크기를 점수나 등급으로 매기지 않습니다.</p></section>
-<section class="card panel"><h3 id="h-meet">설명회·공청회 전에 만나야 할 집단과 질문</h3><ul class="meet-list" id="meet-list"></ul></section>
+<section class="card panel" id="sec-conf"><h3>갈등영향 사전 점검</h3><ul class="issue-list" id="conf-list"></ul><p class="hint">갈등이 커질 수 있는 지점을 미리 짚은 것입니다. 갈등의 크기를 점수나 등급으로 매기지 않습니다.</p></section>
+<section class="card panel" id="sec-tails"><h3 id="h-tails">강한 반대와 소수의 논거</h3><ul class="issue-list" id="tails-list"></ul><p class="hint">평균적인 주민이 아니라, 설명회나 심의에서 나올 수 있는 강한 논거와 빠지기 쉬운 관점을 따로 짚었습니다. 그런 사람이 얼마나 되는지는 나타내지 않습니다.</p></section>
+<section class="card panel" id="sec-silent"><h3>침묵 집단 점검</h3><ul class="sil" id="silent-list"></ul><p class="hint">이 안건에서 의견이 빠지기 쉬운 집단입니다. 근거가 없는 집단은 의견을 짐작해 쓰지 않고 "대표 근거 없음"으로 표시했습니다. 직접 만나서 들어야 합니다.</p></section>
+<section class="card panel" id="sec-ask"><h3>행정이 답을 준비할 질문</h3><div id="ask-box"></div><p class="hint">주민이 물을 것으로 보이는 질문입니다. 분류는 담당자가 실제 자료와 권한에 맞게 다시 확인해 주세요.</p></section>
+<section class="card panel" id="sec-meet"><h3 id="h-meet">설명회·공청회 전에 만나야 할 집단과 질문</h3><ul class="meet-list" id="meet-list"></ul></section>
 <section class="card panel need-code" id="report-card"><h3 id="report-title">AI 시민 보이스 리포트</h3>
   <p class="hint" id="report-note" role="status"></p>
   <button type="button" class="go" id="btn-report" disabled>리포트 받기 (워드 파일)</button>
 </section>
+<div class="navrow"><button type="button" id="btn-edit">설정 바꾸기</button><button type="button" class="main" id="btn-again" hidden>같은 설정으로 다시 점검하기</button></div>
+</div>
 
 </main>
 <div class="site">
@@ -403,6 +440,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="civic-config.js"></script>
+<script src="trial-flow.js"></script>
 <script src="report-docs.js"></script>
 <script>
 (function(){
@@ -517,6 +555,37 @@ conflicts:[
 {issue:'정류장 이전 위치',parties:'정류장이 옮겨 가는 곳과 옮겨 오는 곳의 주민·상인',trigger:'위치가 정해진 뒤에 알릴 때',prevent:'후보 위치를 두고 양쪽의 의견을 먼저 듣습니다.'},
 {issue:'운수 종사자의 근무 변화',parties:'운수업체·운전기사와 지자체',trigger:'배차와 근무 시간 변경이 협의 없이 발표될 때',prevent:'주민 설명과 별도로 운수 종사자와 협의하는 일정을 둡니다.'}],
 voices:['[외곽 구역 · 통학생 보호자] 아이가 혼자 갈아타야 하는 게 제일 걱정입니다','[외곽 구역 · 70대] 하루 몇 번 오던 버스마저 없어지면 병원을 못 갑니다','[간선 구역 · 직장인] 배차만 지켜지면 차를 두고 다닐 생각이 있습니다','[새 노선 구역 · 주민] 시장까지 가는 버스가 생긴다니 반갑습니다','[상가 구역 · 상인] 가게 앞으로 정류장이 오면 좋은 건지 나쁜 건지 모르겠습니다','[상가 구역 · 자가용 이용자] 돈이 얼마나 드는지부터 알려 주면 좋겠습니다','[고령 주민이 많은 구역 · 외국인 주민] 안내문이 한국어뿐이면 바뀐 줄도 모릅니다','[고령 주민이 많은 구역 · 휠체어 이용자] 갈아타는 곳에 저상버스가 오는지가 먼저입니다'],
+tails:[
+{type:'강한 반대',who:'하루 몇 번 오는 버스에 기대어 사는 외곽 마을 주민',logic:'이용이 적다고 노선을 없애면 우리는 병원도 장도 못 갑니다. 사람이 적다는 이유로 가장 먼저 잘리는 것은 받아들일 수 없습니다.',question:'노선을 없앤 뒤에 우리가 무엇을 타고 나가라는 것입니까?'},
+{type:'무관심',who:'자가용으로만 다니는 주민',logic:'버스를 타지 않아 자기와 상관없는 일로 여깁니다. 세금이 더 드는지만 궁금해합니다.',question:'이 개편에 예산이 얼마나 더 듭니까?'},
+{type:'정보 부족',who:'개편 소식을 듣지 못한 고령 주민',logic:'노선이 바뀐다는 것을 시행 날 정류장에서야 알게 될 수 있습니다. 안내문이 작은 글씨이거나 온라인에만 있으면 읽지 못합니다.',question:'바뀐 노선을 누구에게 물어보면 됩니까?'},
+{type:'직접 피해',who:'없어지는 정류장 바로 앞의 작은 가게 주인',logic:'정류장이 옮겨 가면 오가던 손님이 끊깁니다. 수는 적어도 생계가 걸린 문제입니다.',question:'정류장을 옮기기 전에 우리 의견을 묻는 절차가 있습니까?'},
+{type:'제도 밖',who:'이 지역에서 일하지만 다른 시·군에 사는 통근자',logic:'매일 이 버스를 타지만 주민이 아니어서 설명회 안내도 설문도 받지 못합니다.',question:'다른 지역에 사는 이용자의 의견은 어디에 내면 됩니까?'}],
+silent:[
+{group:'휠체어를 이용하는 주민',why:'설명회 장소와 시간에 맞춰 오기 어렵고, 이용을 포기한 사람은 이용자 조사에 잡히지 않습니다.',evidence:'',question:'집에서 목적지까지 가는 길에서 어느 단계가 가장 어렵습니까?',how:'장애인복지관과 자립생활센터를 찾아가 면담합니다.'},
+{group:'고령 주민',why:'온라인 공지와 설문으로는 소식이 닿지 않고, 저녁 설명회에는 나오기 어렵습니다.',evidence:'',question:'병원과 시장에 갈 때 무엇을 타고, 바뀌면 어떻게 하시겠습니까?',how:'경로당과 노인복지관에서 낮 시간에 대면으로 묻습니다.'},
+{group:'외국인 주민',why:'안내와 조사가 한국어로만 이루어집니다.',evidence:'',question:'바뀐 내용을 어디에서 어떻게 알게 됩니까?',how:'가족센터와 외국인 주민 지원 기관을 통해 통역과 함께 묻습니다.'},
+{group:'새벽·심야에 일하는 주민',why:'설명회와 조사 시간이 모두 낮이나 저녁에 맞춰져 있습니다.',evidence:'',question:'출퇴근 시간에 이용할 수 있는 수단이 있습니까?',how:'사업장과 노동자 지원 기관을 통해 짧은 설문을 돌립니다.'}],
+ask:[
+{kind:'ready',q:'우리 동네 노선은 어떻게 바뀝니까?',note:'구역별로 바뀌는 노선을 한 장으로 정리해 둡니다.'},
+{kind:'ready',q:'언제부터 바뀝니까?',note:'시행 일정과 안내 기간을 함께 밝힙니다.'},
+{kind:'lack',q:'갈아타면 시간이 얼마나 더 걸립니까?',note:'주요 구간의 소요 시간을 비교한 자료가 있어야 답할 수 있습니다.'},
+{kind:'lack',q:'노선이 없어지는 구간에는 누가 얼마나 타고 있습니까?',note:'시간대별 이용 자료를 먼저 확인해야 합니다.'},
+{kind:'nopromise',q:'불편하면 원래대로 되돌려 줍니까?',note:'평가와 조정 절차는 설명하되, 되돌리겠다고 그 자리에서 약속하지 않습니다.'},
+{kind:'nopromise',q:'우리 마을에는 대신 다른 교통편을 넣어 줍니까?',note:'예산과 협의가 끝나지 않은 대책을 확정된 것처럼 말하지 않습니다.'}],
+tailsEval:[
+{type:'강한 반대',who:'노선이 없어진 외곽 마을의 주민',logic:'개편한 뒤로 병원에 가려면 택시를 불러야 합니다. 의견을 냈는데도 그대로 시행됐다고 느낍니다.',question:'없앤 노선을 되살릴 계획은 없습니까?'},
+{type:'무관심',who:'자가용으로만 다니는 주민',logic:'버스를 타지 않아 바뀐 것을 체감하지 못하고 평가 조사에도 답하지 않습니다.',question:'개편에 든 예산만큼 효과가 있었습니까?'},
+{type:'정보 부족',who:'바뀐 노선을 아직 익히지 못한 고령 주민',logic:'어느 버스를 타야 하는지 몰라 예전 정류장에서 기다린 적이 있습니다. 안내가 충분했는지 묻고 싶어 합니다.',question:'노선이 또 바뀌면 어떻게 알려 줄 것입니까?'},
+{type:'직접 피해',who:'정류장이 옮겨 간 자리의 작은 가게 주인',logic:'정류장이 옮겨 간 뒤로 오가던 손님이 줄었습니다. 수는 적어도 생계가 걸린 문제입니다.',question:'정류장 위치를 다시 살펴볼 수 있습니까?'},
+{type:'제도 밖',who:'이 지역에서 일하지만 다른 시·군에 사는 통근자',logic:'갈아타는 횟수가 늘었지만 주민이 아니어서 평가 설문을 받지 못했습니다.',question:'다른 지역에 사는 이용자의 평가는 어디에 내면 됩니까?'}],
+askEval:[
+{kind:'ready',q:'개편으로 무엇이 바뀌었습니까?',note:'바뀐 노선과 정류장을 구역별로 정리해 둡니다.'},
+{kind:'ready',q:'평가는 어떤 방법으로 하고 있습니까?',note:'평가 방법과 일정을 함께 밝힙니다.'},
+{kind:'lack',q:'갈아타는 사람이 얼마나 늘었습니까?',note:'개편 전후의 이용 자료를 비교해야 답할 수 있습니다.'},
+{kind:'lack',q:'노선이 없어진 마을의 주민은 지금 어떻게 다닙니까?',note:'현장 조사 없이 짐작으로 답하지 않습니다.'},
+{kind:'nopromise',q:'없앤 노선을 되살려 줍니까?',note:'평가 결과와 절차를 설명하되 그 자리에서 약속하지 않습니다.'},
+{kind:'nopromise',q:'다음 개편에서는 우리 동네를 먼저 챙겨 줍니까?',note:'정해지지 않은 다음 계획의 내용을 약속하지 않습니다.'}],
 meet:[
 {group:'노선이 없어지는 구간의 고령 이용자',question:'지금 버스로 어디를 얼마나 자주 가고, 버스가 없어지면 어떻게 가겠습니까?'},
 {group:'새벽·심야 근무자',question:'출퇴근에 타는 첫차와 막차는 몇 시이고, 바뀌면 대안이 있습니까?'},
@@ -548,6 +617,20 @@ conflicts:[
 {issue:'정류장을 새로 두거나 옮기는 자리',parties:'정류장을 바라는 주민과 가게 앞이나 집 앞을 꺼리는 상인·주민',trigger:'후보 자리가 소문으로 먼저 돌 때',prevent:'구상 단계에서 정류장에 대한 요구와 꺼리는 이유를 함께 듣습니다.'},
 {issue:'의견을 듣는 범위',parties:'설명회에 나오는 주민 조직과 나오기 어려운 주민',trigger:'설명회에 온 사람의 의견만으로 방향을 정할 때',prevent:'교대 근무자, 고령 주민, 외국인 주민은 찾아가서 묻습니다.'}],
 voices:['[외곽 구역 · 70대] 병원 가는 날은 버스 시간에 맞춰 새벽같이 나섭니다','[외곽 구역 · 중학생 보호자] 버스를 놓치면 제가 출근을 늦춥니다','[역 주변 구역 · 통근자] 갈아타는 정류장까지 뛰어야 합니다','[역 주변 구역 · 휠체어 이용자] 버스가 정류장에 바로 서지 않으면 탈 수가 없습니다','[새 주거지 구역 · 직장인] 역까지 가는 버스만 있으면 차를 두고 다니겠습니다','[새 주거지 구역 · 초등학생 보호자] 밤에는 정류장까지 가는 길이 어둡습니다','[구도심 구역 · 시장 상인] 새벽 장을 여는 시간에는 버스가 없습니다','[구도심 구역 · 외국인 주민] 정류장 안내가 한국어뿐이라 번호만 외워서 탑니다'],
+tails:[
+{type:'강한 반대',who:'지난 계획에서 약속이 지켜지지 않았다고 느끼는 주민',logic:'의견을 듣는다고 해 놓고 결국 정해진 대로 했습니다. 이번에도 형식일 뿐이라고 봅니다.',question:'지난번에 낸 의견은 어떻게 반영됐습니까?'},
+{type:'무관심',who:'자가용으로만 다니는 주민',logic:'버스를 타지 않아 자기와 상관없는 일로 여기고 의견을 내지 않습니다.',question:'이 계획에 세금이 얼마나 듭니까?'},
+{type:'정보 부족',who:'계획을 세운다는 소식을 듣지 못한 고령 주민',logic:'공지가 온라인에만 있으면 계획이 있다는 것 자체를 모릅니다.',question:'이런 일은 누구에게 물어보면 됩니까?'},
+{type:'직접 피해',who:'버스가 하루 몇 번뿐인 마을에서 혼자 사는 주민',logic:'수는 적지만 버스가 줄면 병원과 장보기를 할 수 없게 됩니다.',question:'사람이 적은 마을은 어떻게 할 계획입니까?'},
+{type:'제도 밖',who:'이 지역에서 일하지만 다른 시·군에 사는 통근자',logic:'매일 이 지역의 교통을 쓰지만 주민이 아니어서 의견을 낼 통로가 없습니다.',question:'다른 지역에 사는 이용자의 의견은 어디에 내면 됩니까?'}],
+silent:FALLBACK.silent,
+ask:[
+{kind:'ready',q:'이 계획은 무엇을 정하는 것입니까?',note:'계획의 범위와 일정을 쉬운 말로 정리해 둡니다.'},
+{kind:'ready',q:'주민 의견은 언제, 어떻게 냅니까?',note:'의견을 내는 방법과 기한을 함께 밝힙니다.'},
+{kind:'lack',q:'우리 동네에서 가장 불편한 곳이 어디인지 알고 있습니까?',note:'구역별 이용 실태와 민원 자료를 먼저 확인해야 합니다.'},
+{kind:'lack',q:'버스가 없는 시간에 주민이 어떻게 다니는지 조사했습니까?',note:'이동 실태 조사가 있는지 확인합니다.'},
+{kind:'nopromise',q:'우리 마을 노선은 줄이지 않겠다고 약속할 수 있습니까?',note:'계획이 정해지기 전에 개별 노선을 약속하지 않습니다.'},
+{kind:'nopromise',q:'요금은 오르지 않습니까?',note:'요금은 이 계획에서 정하는 사항인지부터 밝힙니다.'}],
 meet:[
 {group:'버스가 드문 구역의 고령 주민',question:'버스로 어디를 얼마나 자주 가고, 버스가 맞지 않을 때는 어떻게 가십니까?'},
 {group:'새벽·심야 근무자',question:'출퇴근 시간에 탈 수 있는 버스가 있습니까? 없으면 어떻게 다니십니까?'},
@@ -557,7 +640,7 @@ meet:[
 
 /* ---------- 상태와 요소 ---------- */
 var $=function(id){return document.getElementById(id);};
-var state={unit:'sgg',sido:'chungbuk',sgg:'',n:3000,agenda:'bus',stage:'plan'};
+var state={unit:'sgg',sido:'chungbuk',sgg:'',n:3000,agenda:'bus',stage:'plan',feat:{issues:true,misread:true,conflicts:true,tails:false,silent:false,ask:false,meet:true}};
 var running=false;
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cv=$('cv'),g=cv.getContext('2d'),bubbles=$('bubbles');
@@ -749,6 +832,29 @@ function countFor(){
   if((SPECIAL[state.sido]||[]).indexOf(state.sgg)>=0)return 10000;
   return state.sgg.charAt(state.sgg.length-1)==='군'?1000:3000;
 }
+/* 분석할 기능. 서버(prompt.js의 FEATS)와 같게 */
+var FEATS=[{id:'issues',name:'계획안에 대한 의견',evalName:'시행 후 평가 쟁점',sec:'sec-plan'},{id:'misread',name:'오해를 부를 부분',sec:'sec-misread',plan:true},{id:'conflicts',name:'갈등영향 사전 점검',sec:'sec-conf'},{id:'tails',name:'강한 반대와 소수의 논거',evalName:'강한 불만과 소수의 논거',sec:'sec-tails'},{id:'silent',name:'침묵 집단 점검',sec:'sec-silent'},{id:'ask',name:'행정이 답을 준비할 질문',sec:'sec-ask'},{id:'meet',name:'만나야 할 집단과 질문',sec:'sec-meet'}];
+var FDEF='행정구역별 예상 반응, 지금 겪는 불편, 주민 니즈는 항상 분석합니다.',shown=null;
+function featName(x,ev){return ev&&x.evalName||x.name;}
+function featOn(x){return state.feat[x.id]&&!(x.plan&&state.stage==='eval');}
+function featNow(){return FEATS.filter(featOn).map(function(x){return x.id;});}
+FEATS.forEach(function(x){var b=el('button');b.type='button';b.dataset.id=x.id;b.addEventListener('click',function(){if(running)return;state.feat[x.id]=!state.feat[x.id];syncFeats();});$('feats').appendChild(b);});
+function syncFeats(){
+  var ev=state.stage==='eval';[].forEach.call($('feats').children,function(b,i){var x=FEATS[i];b.textContent=featName(x,ev);b.hidden=!!x.plan&&ev;b.setAttribute('aria-pressed',String(!!state.feat[x.id]));b.disabled=running;});
+  applyFeat();
+}
+/* 고른 기능만 보여 준다. 분석한 뒤에 새로 고른 기능은 다시 시작해야 나온다 */
+function applyFeat(){
+  var pend=[],done=[];if(!shown){$('feat-msg').textContent=FDEF;return;}
+  var had=shown.live?shown.c.ask.feat:null,ev=isEval(shown.c),idea=isIdea(shown.c);
+  FEATS.forEach(function(x){var s=$(x.sec),on=state.feat[x.id],ran=!had||had.indexOf(x.id)>=0,can=!(x.plan&&ev)&&!(idea&&(x.id==='issues'||x.id==='misread'));
+    if(shown.live&&featOn(x)&&!ran)pend.push(featName(x,state.stage==='eval'));
+    s.hidden=!(on&&ran&&can&&s.querySelector('li'));if(!s.hidden)done.push(featName(x,ev));});
+  var fs=$('feat-strip');fs.textContent='';fs.hidden=false;fs.appendChild(el('span',null,'분석한 기능'));fs.appendChild(document.createTextNode([idea?'행정구역별 불편과 니즈':ev?'행정구역별 시행 후 평가':'행정구역별 예상 반응','지금 겪는 불편','주민 니즈'].concat(done).join(' · ')));
+  $('feat-msg').textContent=pend.length?'새로 고른 기능('+pend.join(', ')+')은 버튼을 다시 누르면 분석합니다.':FDEF;
+  if(flow)flow.syncFolds();
+}
+var flow=null;
 var GIST_EG=$('gist').placeholder;
 function syncPick(){
   buildAgenda();state.n=countFor();$('btn-go').disabled=running||repBusy;$('agree').disabled=running;$('agree-org').textContent=regionName();
@@ -758,7 +864,7 @@ function syncPick(){
   var ci=$('ag-custom');ci.hidden=state.agenda!=='custom';ci.disabled=running;$('gist').placeholder=state.agenda==='fee'?'예: 내년 3월부터 요금을 10% 올리고 감면 대상을 넓힘':GIST_EG;$('gist').disabled=running;$('facts').disabled=running;lockData();
   var si=$('ag-sensitive');si.hidden=state.agenda!=='sensitive';si.disabled=running;$('sens-hint').hidden=state.agenda!=='sensitive';
   selSido.disabled=running;selSgg.disabled=running||state.unit!=='sgg';
-  $('out-n').textContent=fmt(state.n)+'명';
+  syncFeats();$('out-n').textContent=fmt(state.n)+'명';
   if(!running){$('stage-title').textContent=stageTitle();$('c-people').textContent=fmt(state.n);$('c-tables').textContent=fmt(state.n/10);renderLegend();setup();drawSeated(true);}
   updateReport();
 }
@@ -791,6 +897,7 @@ function setup(){
   var rowsS=strataRows(),box=cv.parentElement,baseH=(window.innerWidth>=760?400:300);
   box.style.height=Math.min(640,Math.max(baseH,rowsS.length*11+44))+'px';
   var sz=size(),w=sz.w,h=sz.h,N=state.n,T=N/10,pad=8;
+  if(w<60||h<60){P=null;return;} // 다른 단계를 보고 있어 그림 칸이 접혀 있을 때
   var cols=Math.max(1,Math.ceil(Math.sqrt(T*(w-pad*2)/(h-pad*2)))),rows=Math.ceil(T/cols);
   var cw=(w-pad*2)/cols,ch=(h-pad*2)/rows,m=Math.min(cw,ch);
   var tx=new Float32Array(T),ty=new Float32Array(T),ph=new Float32Array(T);
@@ -863,6 +970,7 @@ function setStep(n){var li=$('steps').children;for(var i=0;i<li.length;i++){li[i
 function animate(llmP){
   return new Promise(function(resolve){
     setup();bubbles.textContent='';
+    if(!P){llmP.then(function(){resolve();});return;}
     var llmAt=0,voices=null,vi=0;
     llmP.then(function(d){llmAt=performance.now();voices=d&&d.voices&&d.voices.length?d.voices:null;});
     var cP=$('c-people'),cT=$('c-tables');
@@ -904,7 +1012,8 @@ function parse(text){try{var a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0|
 function srcOf(x){var v=S(x&&x.src,20);return SKEYS.some(function(k){return SRC[k]===v;})?v:'';}
 /* 직접 확인 필요 표시는 화면 전체에서 세 개까지만 남긴다 */
 function capMust(list){var n=0;list.forEach(function(x){if(x.must&&++n>3)x.must=false;});}
-function norm(d,idea,subs){
+var TT=['강한 반대','무관심','정보 부족','직접 피해','제도 밖'],ASKN={ready:'지금 답할 수 있는 질문',lack:'자료가 부족한 질문',nopromise:'약속하면 안 되는 질문'};
+function norm(d,idea,subs,feat){
   if(!d||typeof d!=='object')return null;
   function arr(v){return Array.isArray(v)?v:[];}
   function key(x){return String(x||'').replace(/\s+/g,'');}
@@ -924,7 +1033,10 @@ function norm(d,idea,subs){
   o.voices=arr(d.voices).map(function(x){return (typeof x==='string')?S(x,110):S(x&&x.s,110);}).filter(Boolean).slice(0,10);
   o.meet=arr(d.meet).map(function(x){x=x||{};return {group:S(x.group,50),question:S(x.question,160)};}).filter(function(x){return x.group;}).slice(0,18);
   if(!o.ok||o.pains.length<2||o.needs.length<2)return null;
-  if(!idea&&o.issues.length<2)return null;
+  o.tails=arr(d.tails).map(function(x){x=x||{};var t=S(x.type,10);return {type:TT.indexOf(t)>=0?t:'',who:S(x.who,60),logic:S(x.logic,260),question:S(x.question,180)};}).filter(function(x){return x.type&&x.logic;}).slice(0,6);
+  o.silent=arr(d.silent).map(function(x){x=x||{};return {group:S(x.group,40),why:S(x.why,200),evidence:S(x.evidence,20),question:S(x.question,180),how:S(x.how,200)};}).filter(function(x){return x.group&&(x.question||x.how);}).slice(0,5);
+  o.ask=arr(d.ask).map(function(x){x=x||{};return {kind:S(x.kind,10),q:S(x.q,180),note:S(x.note,180)};}).filter(function(x){return Object.prototype.hasOwnProperty.call(ASKN,x.kind)&&x.q;}).slice(0,8);
+  if(!idea&&(feat||['issues']).indexOf('issues')>=0&&o.issues.length<2)return null;
   return o;
 }
 var WHY={
@@ -969,7 +1081,7 @@ function readStream(res,beat){
   }).catch(function(e){moreDone([]);no(e);});});
 }
 function whyText(){return (WHY[why]||WHY.fail)+(why==='fail'&&why0?' (확인용 코드: '+why0+')':'');}
-function askLLM(c){return ask('/run',c.ask,function(d){return norm(d,isIdea(c),c.subs2);},true,c.data);}
+function askLLM(c){return ask('/run',c.ask,function(d){return norm(d,isIdea(c),c.subs2,c.ask.feat);},true,c.data);}
 function ask(path,body,shape,voiced,all){
   why='';why0='';receipt=null;ticket='';
   if(!RELAY){why='off';return Promise.resolve(null);}
@@ -1055,7 +1167,7 @@ function render(c,data,live){
   $('areas-note').textContent=live?((idea?'불편과 니즈가':'반응이')+' 뚜렷하게 다른 구역을 골라 보여 줍니다. 구역별 의견의 많고 적음을 뜻하지 않습니다.'):'예시는 실제 구역 이름 대신 구역의 유형으로 보여 줍니다.';
   $('h-needs').textContent=idea?'계획에 담아야 할 주민 니즈':'주민 니즈';
   $('h-meet').textContent=idea?'먼저 만나서 물어야 할 집단과 질문':ev?'평가를 위해 만나야 할 집단과 질문':'설명회·공청회 전에 만나야 할 집단과 질문';
-  $('sec-plan').hidden=idea;$('sec-misread').hidden=idea||ev;var hp=$('sec-plan').querySelector('h3,h2');if(hp){if(!hp.dataset.base)hp.dataset.base=hp.textContent;hp.textContent=ev?'시행 후 평가 쟁점 (확인이 필요한 내용)':hp.dataset.base;}
+  $('h-tails').textContent=ev?'강한 불만과 소수의 논거':'강한 반대와 소수의 논거';var hp=$('sec-plan').querySelector('h3,h2');if(hp){if(!hp.dataset.base)hp.dataset.base=hp.textContent;hp.textContent=ev?'시행 후 평가 쟁점 (확인이 필요한 내용)':hp.dataset.base;}
   var pl=$('pains-list');pl.textContent='';
   (data.pains||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.t));if(x.d)li.appendChild(el('p','d',x.d));if(x.who){var tg=el('div','tags');tg.appendChild(el('span',null,x.who));li.appendChild(tg);}srcTag(li,x);mustTag(li,x);pl.appendChild(li);});
   var nl=$('needs-list');nl.textContent='';
@@ -1066,14 +1178,24 @@ function render(c,data,live){
   (data.misread||[]).forEach(function(x){var li=el('li');li.appendChild(el('div','t',x.part));var dl=el('dl','kv');kvRow(dl,'이렇게 읽힘',x.why);kvRow(dl,'보완할 설명',x.fix);li.appendChild(dl);ml.appendChild(li);});
   var cf=$('conf-list');cf.textContent='';
   data.conflicts.forEach(function(x){var li=el('li','cf');li.appendChild(el('div','t',x.issue));var dl=el('dl','kv');kvRow(dl,'맞서는 당사자',x.parties);kvRow(dl,'커지는 계기',x.trigger);kvRow(dl,'미리 할 일',x.prevent);li.appendChild(dl);srcTag(li,x);cf.appendChild(li);});
+  var tl=$('tails-list');tl.textContent='';
+  ((!live&&ev&&data.tailsEval)||data.tails||[]).forEach(function(x){var li=el('li','cf'),tg=el('div','tags');tg.appendChild(el('span','worry',ev&&x.type==='강한 반대'?'강한 불만':x.type));if(x.who)tg.appendChild(el('span',null,x.who));li.appendChild(tg);var p=el('p','d',x.logic);p.style.marginTop='6px';li.appendChild(p);if(x.question){var dl=el('dl','kv');kvRow(dl,'나올 수 있는 질문',x.question);li.appendChild(dl);}tl.appendChild(li);});
+  var sl=$('silent-list');sl.textContent='';
+  (data.silent||[]).forEach(function(x){var li=el('li'),e=x.evidence,ok=live&&(e==='화면 입력'?!!(c.gist||c.facts):!!c.data&&SKEYS.some(function(k){return c.data[k]&&SRC[k]===e;}));
+    li.appendChild(el('span','ev'+(ok?' has':''),ok?'근거: '+(e==='화면 입력'?'화면에 입력한 내용':e):'대표 근거 없음 · 직접 청취 필요'));li.appendChild(el('div','g',x.group));if(x.why)li.appendChild(el('p','y',x.why));
+    var dl=el('dl','kv');kvRow(dl,'확인할 질문',x.question);kvRow(dl,'만나는 방법',x.how);li.appendChild(dl);sl.appendChild(li);});
+  var ab=$('ask-box'),aq=(!live&&ev&&data.askEval)||data.ask||[];ab.textContent='';
+  Object.keys(ASKN).forEach(function(k){var l=aq.filter(function(x){return x.kind===k;});if(!l.length)return;var bx=el('div','askg'),ul=el('ul');bx.appendChild(el('h4',null,ASKN[k]));
+    l.forEach(function(x){var li=el('li');li.appendChild(el('div','q',x.q));if(x.note)li.appendChild(el('p','n',x.note));ul.appendChild(li);});bx.appendChild(ul);ab.appendChild(bx);});
   drawVoices(data.voices,live);
   var me=$('meet-list');me.textContent='';
   data.meet.forEach(function(x){var li=el('li');li.appendChild(el('span','g',x.group));li.appendChild(el('span',null,x.question));me.appendChild(li);});
   $('must-note').hidden=!mustOf(data).length;
   var nn=$('nm-note');nn.hidden=true;
   var names=[];if(live){(c.subNames||[]).forEach(function(x){names.push(x);});splitTerms(c.facts).forEach(function(x){names.push(x);});
-    var k=markNames([$('gcards'),$('pains-list'),$('needs-list'),$('issue-list'),$('misread-list'),$('conf-list'),$('meet-list')],names);
+    var k=markNames([$('gcards'),$('pains-list'),$('needs-list'),$('issue-list'),$('misread-list'),$('conf-list'),$('tails-list'),$('silent-list'),$('ask-box'),$('meet-list')],names);
     if(k){nn.hidden=false;nn.textContent='밑줄 친 이름('+k+'곳)은 화면에 적은 내용이나 행정구역 목록에 있는 이름입니다. 이름에 붙은 불편과 바람은 그곳의 일반적인 특성으로 짐작한 것이어서 실제와 다를 수 있습니다.';}}
+  shown={c:c,data:data,live:live};applyFeat();
   lastRun=live&&c.ran?{c:c,data:data}:null;updateReport();waitExtra(data,names);
 }
 
@@ -1157,11 +1279,12 @@ function sendRest(id,ticket,read,all){
     var parts=[],total=0,done=0,told=savedNote(id);
     Object.keys(all).forEach(function(k){var l=all[k].filter(function(x){return !sentLines[k+'|'+x];});total+=l.length;for(var i=0;i<l.length;i+=PARTL)parts.push([k,l.slice(i,i+PARTL)]);});
     if(!parts.length){$('data-note').textContent=told+(restAt&&restAt!==id?' 앞에서 저장한 나머지 자료는 '+restAt+'에 있습니다.':'');return;}
-    function tell(){$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건을 저장하고 있습니다('+done.toLocaleString('ko-KR')+'건 완료). 끝날 때까지 화면을 닫지 말아 주세요.';}
+    function say(t){$('data-note').textContent=t;$('save-note').textContent=t;$('save-note').hidden=false;}
+    function tell(){say(told+' 나머지 '+total.toLocaleString('ko-KR')+'건을 저장하고 있습니다('+done.toLocaleString('ko-KR')+'건 완료). 끝날 때까지 화면을 닫지 말아 주세요.');}
     tell();
     return parts.reduce(function(p,x){return p.then(function(){return putPart(ticket,x[0],x[1],3);}).then(function(){x[1].forEach(function(l){sentLines[x[0]+'|'+l]=1;});done+=x[1].length;tell();});},Promise.resolve())
-      .then(function(){restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건도 모두 저장했습니다.';},
-        function(){if(done)restAt=id;$('data-note').textContent=told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.';});
+      .then(function(){restAt=id;say(told+' 나머지 '+total.toLocaleString('ko-KR')+'건도 모두 저장했습니다.');},
+        function(){if(done)restAt=id;say(told+' 나머지 '+total.toLocaleString('ko-KR')+'건 가운데 '+done.toLocaleString('ko-KR')+'건까지만 저장했습니다. 다시 시작하면 남은 자료를 이어서 저장합니다.');});
   });
 }
 function savedNote(id){return '넣은 자료를 저장했습니다. 접수번호는 '+id+'입니다.';}
@@ -1215,7 +1338,7 @@ function lockData(){SKEYS.forEach(function(k){$('d-'+k).disabled=running;$('f-'+
 function context(){
   var now=new Date(),s=sidoOf(state.sido),data=dataAsk();
   var nowText=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
-  return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:data,ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataRead(data),totals:dataTotals(data),code:code,consent:$('agree').checked}};
+  return {subNames:subItems().map(function(x){return x.n;}),subs2:subItems().map(function(x){return x.f;}),subsPop:subItems().map(function(x){return x.f+' '+manText(x.p);}),popTotal:regionPop(),subWord:subWord(),facts:S($('facts').value,150),typeName:TYPES[muniType()],typeHint:THINT[muniType()],agenda:agendaInfo(),gist:S($('gist').value,120),stage:stageInfo(),unitLabel:state.unit==='sido'?'광역 시·도':'기초 시·군·구',region:regionName(),subs:state.unit==='sido'?s.sgg.join(', '):'',n:state.n,nowText:nowText,ran:true,data:data,ask:{unit:state.unit,sido:state.sido,sgg:state.unit==='sgg'?state.sgg:'',stage:state.stage,agenda:state.agenda,text:state.agenda==='custom'?S($('ag-custom').value,30):state.agenda==='sensitive'?S($('ag-sensitive').value,40):'',gist:S($('gist').value,120),facts:S($('facts').value,150),data:dataRead(data),totals:dataTotals(data),feat:featNow(),code:code,consent:$('agree').checked}};
 }
 function savedText(){return lab?' 기관 코드에서는 이 자리에 저장 안내와 접수번호가 나옵니다.':receipt===null?'':receipt?' '+savedNote(receipt):' 넣은 자료는 저장하지 못했습니다.';}
 /* 시작하기를 눌렀는데 빠진 것이 있으면, 그 자리로 옮겨 가 바로 위에 무엇이 남았는지 적는다 */
@@ -1228,7 +1351,7 @@ function run(){
   if(!$('agree').checked){nudge($('agree').parentNode,'여기에 체크해 주세요.');return;}
   if(dataText())maskAll(); // 가리기를 누르지 않았어도 가린 내용만 보낸다
   $('go-hint').className='hint';$('go-hint').textContent=RELAY?'정리하는 데 1~3분쯤 걸릴 수 있습니다. 화면을 닫지 말고 기다려 주세요.':'지금은 고른 안건과 관계없이 미리 넣어 둔 예시가 나옵니다.';
-  running=true;var btn=$('btn-go');btn.disabled=true;btn.textContent='점검하는 중…';syncPick();
+  running=true;var btn=$('btn-go');btn.disabled=true;btn.textContent='점검하는 중…';$('save-note').hidden=true;syncPick();flow.start();
   var c=context();
   $('stage-title').textContent=stageTitle();
   $('st-line').textContent='하위 행정구역과 연령대로 층을 나누고, 층마다 페르소나를 뽑고 있습니다.';
@@ -1236,7 +1359,7 @@ function run(){
   var llmP=askLLM(c);
   animate(llmP).then(function(){return llmP;}).then(function(d){
     setStep(4);render(c,d||(isIdea(c)?FALLBACK_IDEA:FALLBACK),!!d);$('st-line').textContent=d?'정리를 마쳤습니다. 다시 누르면 새로 추출합니다.'+savedText():whyText()+' 예시 결과를 보여 드립니다.';$('go-hint').textContent=d?'누를 때마다 새로 추출해 다시 정리합니다. 찬반 비율은 내지 않습니다.'+savedText():whyText()+' 아래에 예시 결과를 보여 드립니다.';
-    running=false;btn.textContent='다시 시작하기';syncPick();
+    running=false;btn.textContent='다시 시작하기';syncPick();flow.end();
     var res=$('result');if(res.scrollIntoView)res.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
   });
 }
@@ -1246,29 +1369,31 @@ function readyHint(){$('go-hint').className='hint';$('go-hint').textContent=!$('
 $('agree').addEventListener('change',function(){unnudge();readyHint();syncPick();});
 
 /* ---------- 첫 화면: 고정 예시로 채워 둠 ---------- */
+flow=TrialFlow({keep:['report-card'],draw:function(){if(!running){setup();drawSeated(true);}}});
 syncPick();
 render({region:regionName(),agenda:agendaInfo(),stage:stageInfo(),gist:'',facts:'',n:state.n,nowText:'',ran:false},isIdea({stage:stageInfo()})?FALLBACK_IDEA:FALLBACK,false);
 $('res-meta').textContent=RELAY?'예시 화면 · 참여 코드를 넣고 시작하면 고른 안건으로 새로 정리합니다':'예시 화면 · 미리 넣어 둔 내용입니다';
+flow.reset();
 
 /* ---------- 참여 코드: 코드마다 기관이 하나로 정해져 있다 ---------- */
 var code='',lab=false,CODEWHY={code:'맞지 않는 코드입니다. 받으신 코드를 다시 확인해 주세요.',service:'다른 시스템의 코드입니다. AI 페르소나 인사이트: Civic의 코드를 넣어 주세요.',expired:'사용 기간이 지났거나 중지된 코드입니다. 새 코드를 신청해 주세요.',tries:'맞지 않는 코드를 여러 번 넣어 오늘은 확인할 수 없습니다.',off:'지금은 AI와 연결되지 않아 시작할 수 없습니다.',net:'코드를 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'};
 function keepCode(v){try{if(v)sessionStorage.setItem('code-civic',v);else sessionStorage.removeItem('code-civic');}catch(e){}}
 function codeMsg(t,bad){$('code-msg').textContent=t;$('code-msg').className='hint'+(bad?' code-warn':'');}
 function lockCode(msg){code='';keepCode('');document.body.classList.add('locked');$('code-in').hidden=false;$('apply').hidden=false;$('code-ok').hidden=true;codeMsg(msg||'',!!msg);}
-function checkCode(v){
+function checkCode(v,go){ // 코드를 직접 넣었을 때만 설정 화면으로 넘어간다
   if(!RELAY){codeMsg(CODEWHY.off,true);return;}
   if(!v.replace(/[^0-9a-z]/gi,'')){codeMsg('참여 코드를 넣어 주세요.',true);$('code').focus();return;}
   $('code-btn').disabled=true;codeMsg('확인하는 중입니다.');
   fetch(RELAY+'/code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service:'civic',code:v})}).then(function(res){return res.json().then(function(d){
     if(!res.ok){lockCode(CODEWHY[d.error]||CODEWHY.net);return;}
     var u=d.until.split('-');lab=!!d.lab;document.body.classList.toggle('lab',lab);code=v;keepCode(v);codeMsg('');$('code').value='';
-    $('code-org').textContent=d.label;$('code-until').textContent=lab?'기한 없이 쓸 수 있습니다. 아래에서 지역을 고르세요.':u[0]+'년 '+(+u[1])+'월 '+(+u[2])+'일까지 쓸 수 있습니다.';
+    $('code-org').textContent=d.label;$('code-until').textContent=lab?'기한 없이 쓸 수 있습니다. 설정에서 지역을 고르세요.':u[0]+'년 '+(+u[1])+'월 '+(+u[2])+'일까지 쓸 수 있습니다.';
     $('code-in').hidden=true;$('apply').hidden=true;$('code-ok').hidden=false;document.body.classList.remove('locked');
-    if(lab)unlockLab();else unlock(d.target.split('|'));});}).catch(function(){codeMsg(CODEWHY.net,true);}).then(function(){$('code-btn').disabled=false;});
+    if(lab)unlockLab();else unlock(d.target.split('|'));if(go)flow.go(2);});}).catch(function(){codeMsg(CODEWHY.net,true);}).then(function(){$('code-btn').disabled=false;});
 }
 function unlockLab(){$('agree').checked=false;syncPick();readyHint();}
 function unlock(t){state.sido=t[0];state.unit=t[1]?'sgg':'sido';selSido.value=t[0];fillSgg();if(t[1]){state.sgg=t[1];selSgg.value=t[1];}$('agree').checked=false;syncPick();}
-$('code-form').addEventListener('submit',function(e){e.preventDefault();checkCode($('code').value);});
+$('code-form').addEventListener('submit',function(e){e.preventDefault();checkCode($('code').value,true);});
 $('code-out').addEventListener('click',function(){if(running)return;lockCode('');location.reload();});
 (function(){
   var to=String(window.CIVIC_APPLY_EMAIL||''),sub='[참여 코드 신청] AI 페르소나 인사이트: Civic',body=['기관 이름: ','부서와 직위: ','이름: ','점검할 안건: ','','* 소속 확인을 위해 기관 메일 주소로 보내 주세요. 코드는 이 메일 주소로 답장해 드립니다.','* 적어 주신 정보는 소속 확인과 코드 안내에만 씁니다.'].join('\n');

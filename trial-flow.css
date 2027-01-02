@@ -1,0 +1,42 @@
+/* Civic, B2C, Forum 시작 화면이 함께 쓰는 모양: 소개 → 설정 → 결과 */
+.pgnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:6px 0;list-style:none;position:sticky;top:0;z-index:5;background:var(--bg)}
+.pgnav button{width:100%;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;color:var(--muted)}
+.pgnav button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pgnav button:disabled{opacity:.5;cursor:not-allowed}
+.page{display:flex;flex-direction:column;gap:16px;min-width:0}
+.page[hidden]{display:none}
+.page.busy>*:not(#sec-stage){display:none!important}
+.page [id],.nudge{scroll-margin-top:68px}
+.intro h2{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+.flist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:760px){.flist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flist li{padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.92rem}
+.flist b{display:block;font-weight:800}
+.flist .tg{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.72rem;font-weight:800;color:var(--muted);vertical-align:middle}
+.navrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:640px){.navrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.navrow button{padding:14px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-weight:800;cursor:pointer}
+.navrow button.main{background:var(--accent);color:var(--accent-ink)}
+.navrow button:disabled{opacity:.5;cursor:not-allowed}
+.navrow button[hidden]{display:none}
+.panel.fold>h3{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;margin-bottom:0!important}
+.panel.fold>h3::after{content:"펼치기";flex:none;font-size:.78rem;font-weight:800;color:var(--accent);padding:3px 10px;border-radius:999px;background:var(--soft)}
+.panel.fold.open>h3{margin-bottom:10px!important}
+.panel.fold.open>h3::after{content:"접기"}
+.panel.fold:not(.open)>*:not(h3){display:none!important}
+.panel[hidden],.gcards.shut{display:none!important}
+.stage.mini .steps,.stage.mini .canvas-box,.stage.mini .legend{display:none}
+.mini-btn,.foldall{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.mini-btn{margin-top:10px}.mini-btn[hidden]{display:none}
+.foldall{align-self:flex-end}
+.sil{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sil li{padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.sil .g{font-weight:800}.sil .y{margin:4px 0 8px;font-size:.92rem}
+.sil .ev,.issue-list .ev{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--news-bg);color:var(--news)}
+.sil .ev.has,.issue-list .ev.has{background:var(--soft);color:var(--accent)}
+.askg{margin:0 0 14px}
+.askg h4{margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--accent)}
+.askg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.askg li{padding:10px 12px;border-radius:10px;background:var(--soft)}
+.askg .q{font-weight:800}.askg .n{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+@media print{.pgnav,.navrow,.foldall,.mini-btn{display:none!important}}
